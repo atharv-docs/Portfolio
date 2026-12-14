@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PhaseZeroGate } from "@/components/intro/PhaseZeroGate";
 import { INTRO_STORAGE_KEY, TerminalProvider } from "@/components/terminal/TerminalProvider";
 
-describe("PhaseZeroGate CRT intro", () => {
+describe("PhaseZeroGate shvgvn-inspired CRT intro", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     window.sessionStorage.clear();
@@ -23,40 +23,44 @@ describe("PhaseZeroGate CRT intro", () => {
     vi.useRealTimers();
   });
 
-  it("renders boot logs, centerpiece, muted audio toggle, and holds without auto-advancing", () => {
+  it("runs Stage 1 boot + anomaly hijack, reveals Stage 2 prompt, and holds indefinitely for input", () => {
     render(
       <TerminalProvider>
         <PhaseZeroGate />
       </TerminalProvider>
     );
 
-    expect(screen.getByText(/ATHARV GUPTA/i)).toBeInTheDocument();
-    expect(screen.getByText(/CS & AI — BUILDER/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /enter system/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /skip intro/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /audio: off/i })).toBeInTheDocument();
+    expect(screen.getByText(/BIOS CHECK/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /skip/i })).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(1500);
+    });
+
+    expect(screen.getByText(/ANOMALY DETECTED/i)).toBeInTheDocument();
+    expect(screen.getByText(/CLICK OR PRESS ENTER TO INITIALIZE/i)).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(10000);
     });
 
-    expect(screen.getByRole("button", { name: /enter system/i })).toBeInTheDocument();
+    expect(screen.getByText(/CLICK OR PRESS ENTER TO INITIALIZE/i)).toBeInTheDocument();
     expect(window.sessionStorage.getItem(INTRO_STORAGE_KEY)).toBeNull();
   });
 
-  it("persists completion in sessionStorage and dismisses when [ ENTER SYSTEM ] or [ SKIP INTRO ] is triggered", () => {
+  it("dismisses immediately and persists sessionStorage on [ SKIP ]", () => {
     render(
       <TerminalProvider>
         <PhaseZeroGate />
       </TerminalProvider>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /skip intro/i }));
+    fireEvent.click(screen.getByRole("button", { name: /skip/i }));
     expect(window.sessionStorage.getItem(INTRO_STORAGE_KEY)).toBe("1");
-    expect(screen.queryByRole("button", { name: /enter system/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("collapses cleanly and persists sessionStorage on Enter key", () => {
+  it("runs ~650ms CRT shutdown collapse and persists sessionStorage on Enter key", () => {
     render(
       <TerminalProvider>
         <PhaseZeroGate />
@@ -64,26 +68,28 @@ describe("PhaseZeroGate CRT intro", () => {
     );
 
     fireEvent.keyDown(window, { key: "Enter" });
+    expect(screen.getByTestId("crt-shutdown-beam")).toBeInTheDocument();
+
     act(() => {
-      vi.advanceTimersByTime(600);
+      vi.advanceTimersByTime(700);
     });
 
     expect(window.sessionStorage.getItem(INTRO_STORAGE_KEY)).toBe("1");
-    expect(screen.queryByRole("button", { name: /enter system/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("does not hijack Enter when focused on [ SKIP INTRO ] or [ AUDIO: OFF ]", () => {
+  it("does not hijack Enter when focused on [ SKIP ]", () => {
     render(
       <TerminalProvider>
         <PhaseZeroGate />
       </TerminalProvider>
     );
 
-    const audioBtn = screen.getByRole("button", { name: /audio: off/i });
-    audioBtn.focus();
-    fireEvent.keyDown(audioBtn, { key: "Enter" });
+    const skipBtn = screen.getByRole("button", { name: /skip/i });
+    skipBtn.focus();
+    fireEvent.keyDown(skipBtn, { key: "Enter" });
 
-    expect(screen.getByRole("button", { name: /enter system/i })).toBeInTheDocument();
+    expect(screen.queryByTestId("crt-shutdown-beam")).not.toBeInTheDocument();
     expect(window.sessionStorage.getItem(INTRO_STORAGE_KEY)).toBeNull();
   });
 });

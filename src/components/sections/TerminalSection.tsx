@@ -8,7 +8,7 @@ export function TerminalSection() {
     <section
       id="terminal"
       aria-labelledby="terminal-heading"
-      className="border-b border-[#1E2028] py-20 sm:py-24"
+      className="border-b border-white/[0.08] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

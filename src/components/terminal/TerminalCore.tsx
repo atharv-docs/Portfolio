@@ -162,16 +162,16 @@ export function TerminalCore({
   return (
     <div
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl border border-[#1E2028] bg-[#08080A] font-mono text-sm text-[#F4F4F6]",
+        "flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#08080A] font-mono text-sm text-[#ECECEF]",
         className
       )}
     >
-      <div className="flex items-center justify-between border-b border-[#1E2028] bg-[#111115] px-4 py-2.5">
-        <div className="flex items-center gap-2 text-xs text-[#9CA3AF]">
+      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#141417] px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs text-[#8E8E98]">
           <TerminalIcon className="h-4 w-4 text-[#3B82F6]" strokeWidth={1.5} />
           <span>atharv.sys — interactive shell</span>
         </div>
-        <span className="text-[11px] text-[#6B7280]">Tab · ↑/↓</span>
+        <span className="text-[11px] text-[#686872]">Tab · ↑/↓</span>
       </div>
 
       <div
@@ -184,7 +184,7 @@ export function TerminalCore({
             {entry.command !== null && (
               <div className="flex items-center gap-2 text-xs">
                 <span className="text-[#3B82F6]">atharv@sys:~$</span>
-                <span className="text-[#F4F4F6]">{entry.command}</span>
+                <span className="text-[#ECECEF]">{entry.command}</span>
               </div>
             )}
             {entry.lines.map((line, index) => (
@@ -192,7 +192,7 @@ export function TerminalCore({
                 key={`${entry.id}-${index}`}
                 className={cn(
                   "whitespace-pre-wrap text-xs leading-relaxed",
-                  entry.isError ? "text-red-400" : "text-[#9CA3AF]"
+                  entry.isError ? "text-red-400" : "text-[#8E8E98]"
                 )}
               >
                 {line || "\u00A0"}
@@ -202,20 +202,20 @@ export function TerminalCore({
         ))}
 
         {suggestions.length > 0 && (
-          <div className="pt-1 text-xs text-[#6B7280]">
+          <div className="pt-1 text-xs text-[#686872]">
             Matches: {suggestions.join("  ")}
           </div>
         )}
       </div>
 
-      <div className="border-t border-[#1E2028] bg-[#0B0B0D] px-4 py-2.5">
+      <div className="border-t border-white/[0.08] bg-[#0F0F11] px-4 py-2.5">
         <div className="mb-2.5 flex flex-wrap gap-1.5">
           {QUICK_CHIPS.map((chip) => (
             <button
               key={chip}
               type="button"
               onClick={() => runCommand(chip)}
-              className="pressable rounded-md border border-[#1E2028] bg-[#111115] px-2.5 py-1 text-[11px] text-[#9CA3AF] hover:border-[#3B82F6]/60 hover:text-[#F4F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+              className="pressable rounded-md border border-white/[0.08] bg-[#141417] px-2.5 py-1 text-[11px] text-[#8E8E98] hover:border-[#3B82F6]/60 hover:text-[#ECECEF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
             >
               {chip}
             </button>
@@ -243,7 +243,7 @@ export function TerminalCore({
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            className="w-full bg-transparent text-base text-[#F4F4F6] placeholder-[#6B7280] focus:outline-none sm:text-xs"
+            className="w-full bg-transparent text-base text-[#ECECEF] placeholder-[#686872] focus:outline-none sm:text-xs"
           />
         </form>
       </div>

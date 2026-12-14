@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { RotateCcw, Terminal } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { useTerminalUI } from "@/components/terminal/TerminalProvider";
 
@@ -11,20 +10,20 @@ export function Footer() {
   const { replayIntro, openDrawer } = useTerminalUI();
 
   return (
-    <footer className="border-t border-[#1E2028] bg-[#0B0B0D]">
+    <footer className="border-t border-white/[0.08] bg-[#0F0F11]">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#9CA3AF]">
-          <span className="font-medium text-[#F4F4F6]">{portfolio.identity.name}</span>
-          <span className="text-[#6B7280]">·</span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#8E8E98]">
+          <span className="font-medium text-[#ECECEF]">{portfolio.identity.name}</span>
+          <span className="text-[#686872]">·</span>
           <span>{portfolio.education[0]?.institution}</span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs text-[#9CA3AF]">
+        <div className="flex flex-wrap items-center gap-5 text-xs text-[#8E8E98]">
           <a
             href={portfolio.identity.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[#F4F4F6]"
+            className="transition-colors hover:text-[#ECECEF]"
           >
             GitHub
           </a>
@@ -32,39 +31,34 @@ export function Footer() {
             href={portfolio.identity.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[#F4F4F6]"
+            className="transition-colors hover:text-[#ECECEF]"
           >
             LinkedIn
           </a>
           <a
             href={`mailto:${portfolio.identity.email}`}
-            className="transition-colors hover:text-[#F4F4F6]"
+            className="transition-colors hover:text-[#ECECEF]"
           >
             Email
           </a>
           <button
             type="button"
             onClick={openDrawer}
-            className="inline-flex items-center gap-1 font-mono transition-colors hover:text-[#F4F4F6]"
+            className="font-mono text-[11px] transition-colors hover:text-[#ECECEF]"
           >
-            <Terminal className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span>Shell</span>
+            [ TERMINAL ]
           </button>
           {pathname === "/" ? (
             <button
               type="button"
               onClick={replayIntro}
-              className="inline-flex items-center gap-1 font-mono transition-colors hover:text-[#F4F4F6]"
+              className="font-mono text-[11px] transition-colors hover:text-[#ECECEF]"
             >
-              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Replay Intro</span>
+              [ REPLAY INTRO ]
             </button>
           ) : (
-            <Link
-              href="/"
-              className="font-mono transition-colors hover:text-[#F4F4F6]"
-            >
-              Back Home
+            <Link href="/" className="font-mono text-[11px] transition-colors hover:text-[#ECECEF]">
+              [ HOME ]
             </Link>
           )}
         </div>

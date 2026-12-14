@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { TerminalDrawer } from "@/components/terminal/TerminalDrawer";
@@ -7,9 +7,9 @@ import { TerminalProvider } from "@/components/terminal/TerminalProvider";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["700", "800", "900"],
   variable: "--font-display-face",
   display: "swap",
 });
@@ -68,12 +68,12 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${outfit.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_PREPAINT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-[#0B0B0D] text-[#F4F4F6] antialiased">
+      <body className="min-h-screen bg-[#0F0F11] text-[#ECECEF] antialiased">
         <TerminalProvider>
           <Navbar />
           <main>{children}</main>

@@ -21,16 +21,16 @@ export function SectionHeader({
         <span className="font-mono text-xs tabular-nums text-[#3B82F6]">
           {index}
         </span>
-        <span className="h-px w-8 bg-[#1E2028]" aria-hidden="true" />
+        <span className="h-px w-8 bg-white/[0.08]" aria-hidden="true" />
       </div>
       <h2
         id={headingId}
-        className="font-display text-2xl font-bold tracking-tight text-[#F4F4F6] sm:text-3xl"
+        className="font-display text-2xl font-bold tracking-tight text-[#ECECEF] sm:text-3xl"
       >
         {title}
       </h2>
       {description && (
-        <p className="max-w-2xl text-sm leading-relaxed text-[#9CA3AF] sm:text-base">
+        <p className="max-w-2xl text-sm leading-relaxed text-[#8E8E98] sm:text-base">
           {description}
         </p>
       )}

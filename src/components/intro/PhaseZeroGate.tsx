@@ -1,11 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { portfolio } from "@/data/portfolio";
 import { useTerminalUI } from "@/components/terminal/TerminalProvider";
 import { cn } from "@/lib/utils";
 
-const GLYPHS = " .,:;+░▒▓/\\01λ◈";
+const ENTITY_CHARS = " .:-=+*#%@▖▗▘▙▚▛▜▝▞▟░▒▓█";
+
+const BOOT_SEQUENCE = [
+  { delay: 0, text: "BIOS CHECK... OK", kind: "normal" as const },
+  { delay: 260, text: "MOUNTING NEURAL_CORE... OK", kind: "normal" as const },
+  { delay: 540, text: "LOADING ATHARV.SYS...", kind: "normal" as const },
+  {
+    delay: 900,
+    text: "[!] ANOMALY DETECTED // SIGNAL OVERRIDE",
+    kind: "anomaly" as const,
+  },
+];
 
 export function PhaseZeroGate() {
   const { introOpen, closeIntro } = useTerminalUI();
@@ -15,160 +25,94 @@ export function PhaseZeroGate() {
 
 function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const pointerRef = useRef({ x: 0.5, y: 0.5, vx: 0, vy: 0, burst: 0 });
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const humGainRef = useRef<GainNode | null>(null);
-  const collapseTimerRef = useRef<number | null>(null);
+  const pointerRef = useRef({
+    targetX: 0.5,
+    targetY: 0.48,
+    smoothX: 0.5,
+    smoothY: 0.48,
+    glitch: 0,
+  });
+  const stageRef = useRef<"boot" | "anomaly" | "entity">("boot");
+  const shutdownTimerRef = useRef<number | null>(null);
 
-  const [visibleLogs, setVisibleLogs] = useState(1);
-  const [collapsing, setCollapsing] = useState(false);
-  const [audioEnabled, setAudioEnabled] = useState(false);
+  const [visibleLines, setVisibleLines] = useState(1);
+  const [stage, setStage] = useState<"boot" | "anomaly" | "entity">("boot");
+  const [shuttingDown, setShuttingDown] = useState(false);
 
-  const playClickTone = useCallback(
-    (freq = 640, duration = 0.045) => {
-      if (!audioEnabled || typeof window === "undefined") return;
-      try {
-        const AudioCtor =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext?: typeof AudioContext })
-            .webkitAudioContext;
-        if (!AudioCtor) return;
-        const ctx = audioCtxRef.current ?? new AudioCtor();
-        audioCtxRef.current = ctx;
-        if (ctx.state === "suspended") {
-          void ctx.resume();
-        }
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "square";
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.025, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
-      } catch {
-        // Ignore audio errors when blocked by browser autoplay policy
-      }
-    },
-    [audioEnabled]
-  );
-
-  const stopAudio = useCallback(() => {
-    if (humGainRef.current && audioCtxRef.current) {
-      try {
-        humGainRef.current.gain.setTargetAtTime(
-          0,
-          audioCtxRef.current.currentTime,
-          0.03
-        );
-      } catch {
-        // Ignore cleanup errors
-      }
+  const handleSkip = useCallback(() => {
+    if (shutdownTimerRef.current !== null) {
+      window.clearTimeout(shutdownTimerRef.current);
+      shutdownTimerRef.current = null;
     }
-    if (audioCtxRef.current) {
-      void audioCtxRef.current.close().catch(() => {});
-      audioCtxRef.current = null;
-      humGainRef.current = null;
-    }
-  }, []);
-
-  const toggleAudio = useCallback(() => {
-    if (audioEnabled) {
-      stopAudio();
-      setAudioEnabled(false);
-      return;
-    }
-
-    try {
-      const AudioCtor =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext?: typeof AudioContext })
-          .webkitAudioContext;
-      if (AudioCtor) {
-        const ctx = new AudioCtor();
-        audioCtxRef.current = ctx;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(60, ctx.currentTime);
-        gain.gain.setValueAtTime(0.014, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        humGainRef.current = gain;
-      }
-    } catch {
-      // Ignore Web Audio initialization failures
-    }
-    setAudioEnabled(true);
-  }, [audioEnabled, stopAudio]);
-
-  const handleSkipImmediate = useCallback(() => {
-    if (collapseTimerRef.current !== null) {
-      window.clearTimeout(collapseTimerRef.current);
-      collapseTimerRef.current = null;
-    }
-    stopAudio();
     closeIntro();
-  }, [closeIntro, stopAudio]);
+  }, [closeIntro]);
 
-  const handleEnterSystem = useCallback(() => {
-    if (collapsing) return;
-    playClickTone(880, 0.08);
-    setCollapsing(true);
-    collapseTimerRef.current = window.setTimeout(() => {
-      collapseTimerRef.current = null;
-      stopAudio();
+  const handleInitialize = useCallback(() => {
+    if (shuttingDown) return;
+    pointerRef.current.glitch = 1;
+    setShuttingDown(true);
+    shutdownTimerRef.current = window.setTimeout(() => {
+      shutdownTimerRef.current = null;
       closeIntro();
-    }, 520);
-  }, [closeIntro, collapsing, playClickTone, stopAudio]);
+    }, 650);
+  }, [closeIntro, shuttingDown]);
 
+  // Stage 1 -> Stage 2 timeline (0.0s - 1.4s), then holds indefinitely for user input
   useEffect(() => {
-    const total = portfolio.phaseZero.bootLogs.length;
-    const interval = window.setInterval(() => {
-      setVisibleLogs((prev) => {
-        if (prev >= total) {
-          window.clearInterval(interval);
-          return total;
-        }
-        return prev + 1;
-      });
-    }, 220);
+    const timers: number[] = [];
+
+    BOOT_SEQUENCE.forEach((step, idx) => {
+      if (idx === 0) return;
+      timers.push(
+        window.setTimeout(() => {
+          setVisibleLines(idx + 1);
+          if (step.kind === "anomaly") {
+            stageRef.current = "anomaly";
+            pointerRef.current.glitch = 1;
+            setStage("anomaly");
+          }
+        }, step.delay)
+      );
+    });
+
+    timers.push(
+      window.setTimeout(() => {
+        stageRef.current = "entity";
+        pointerRef.current.glitch = 0.85;
+        setStage("entity");
+      }, 1400)
+    );
 
     return () => {
-      window.clearInterval(interval);
-      if (collapseTimerRef.current !== null) {
-        window.clearTimeout(collapseTimerRef.current);
-        collapseTimerRef.current = null;
+      timers.forEach((id) => window.clearTimeout(id));
+      if (shutdownTimerRef.current !== null) {
+        window.clearTimeout(shutdownTimerRef.current);
+        shutdownTimerRef.current = null;
       }
-      stopAudio();
     };
-  }, [stopAudio]);
+  }, []);
 
+  // Keyboard shortcuts: Enter initializes (unless focused on Skip), Escape skips
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        handleSkipImmediate();
+        handleSkip();
       } else if (event.key === "Enter") {
         const target = event.target;
-        if (
-          target instanceof Element &&
-          target.closest("button, a, input, textarea")
-        ) {
+        if (target instanceof Element && target.closest("button, a, input, textarea")) {
           return;
         }
         event.preventDefault();
-        handleEnterSystem();
+        handleInitialize();
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handleEnterSystem, handleSkipImmediate]);
+  }, [handleInitialize, handleSkip]);
 
+  // Procedural CRT + Giant ASCII Cybernetic Entity with Cursor-Tracking Eyes
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -179,11 +123,9 @@ function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let animationFrameId = 0;
+    let rafId = 0;
     let width = 0;
     let height = 0;
-    const cellW = 16;
-    const cellH = 20;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -200,73 +142,218 @@ function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
     window.addEventListener("resize", resize);
 
     const drawFrame = (now: number) => {
-      const t = now * 0.0012;
+      const t = now * 0.001;
+      const cellW = width < 640 ? 10 : 12;
+      const cellH = width < 640 ? 15 : 17;
       const cols = Math.ceil(width / cellW);
       const rows = Math.ceil(height / cellH);
-      const ptr = pointerRef.current;
-      ptr.burst *= 0.92;
 
-      ctx.fillStyle = "#08080A";
+      const ptr = pointerRef.current;
+      // Gentle idle drift when cursor hasn't moved recently (especially mobile)
+      const idleDriftX = 0.5 + Math.sin(t * 0.65) * 0.08;
+      const idleDriftY = 0.48 + Math.cos(t * 0.45) * 0.05;
+      const goalX = ptr.targetX || idleDriftX;
+      const goalY = ptr.targetY || idleDriftY;
+
+      ptr.smoothX += (goalX - ptr.smoothX) * 0.14;
+      ptr.smoothY += (goalY - ptr.smoothY) * 0.14;
+      ptr.glitch *= 0.91;
+
+      ctx.fillStyle = "#050507";
       ctx.fillRect(0, 0, width, height);
-      ctx.font = '12px "JetBrains Mono", ui-monospace, monospace';
+      ctx.font = `${cellH - 3}px "JetBrains Mono", ui-monospace, monospace`;
       ctx.textBaseline = "top";
 
-      const glitchSliceRow =
-        ptr.burst > 0.15 ? Math.floor((Math.sin(now * 0.09) * 0.5 + 0.5) * rows) : -1;
+      const currentStage = stageRef.current;
+      const entityOpacity =
+        currentStage === "boot" ? 0.08 : currentStage === "anomaly" ? 0.48 : 1;
+
+      // Occasional rapid blink (~every 4.2s)
+      const blinkCycle = t % 4.2;
+      const isBlinking = blinkCycle > 4.08;
+
+      // Normalized eye centers in viewport space
+      const aspect = width / Math.max(height, 1);
+      const scaleX = aspect < 1 ? 1.05 : 1.0 / Math.min(aspect, 1.85);
+      const cx = 0.5;
+      const cy = 0.44;
+      const eyeOffsetX = 0.105 / Math.max(scaleX, 0.55);
+      const eyeY = cy - 0.04;
+      const leftEye = { x: cx - eyeOffsetX, y: eyeY };
+      const rightEye = { x: cx + eyeOffsetX, y: eyeY };
+
+      // Cursor tracking pupil offset
+      const lookDx = Math.max(-1, Math.min(1, (ptr.smoothX - 0.5) * 2.2));
+      const lookDy = Math.max(-1, Math.min(1, (ptr.smoothY - 0.46) * 2.2));
+      const pupilShiftX = lookDx * (0.016 / Math.max(scaleX, 0.55));
+      const pupilShiftY = lookDy * 0.014;
+
+      const glitchRow =
+        ptr.glitch > 0.12
+          ? Math.floor(((Math.sin(now * 0.13) + 1) * 0.5) * rows)
+          : -10;
 
       for (let r = 0; r < rows; r++) {
         const ny = r / Math.max(rows, 1);
-        const isGlitchRow = Math.abs(r - glitchSliceRow) <= 1;
+        const isGlitchBand = Math.abs(r - glitchRow) <= 2;
+        const rowShift = isGlitchBand ? (Math.sin(r * 9 + now * 0.2) * ptr.glitch * 14) : 0;
 
         for (let c = 0; c < cols; c++) {
           const nx = c / Math.max(cols, 1);
-          const dx = nx - ptr.x;
-          const dy = ny - ptr.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
 
-          const wave =
-            Math.sin(c * 0.22 + t * 1.4 + Math.cos(r * 0.18 - t * 0.9)) * 0.5 +
+          // Pointer hover ripple disturbance
+          const mdx = (nx - ptr.smoothX) * aspect;
+          const mdy = ny - ptr.smoothY;
+          const mDist = Math.hypot(mdx, mdy);
+          const ripple =
+            Math.exp(-mDist * 6.5) * Math.sin(mDist * 34 - t * 8) * 0.35;
+
+          // Eye socket check
+          const dLeft = Math.hypot((nx - leftEye.x) * scaleX, (ny - leftEye.y) * 1.35);
+          const dRight = Math.hypot((nx - rightEye.x) * scaleX, (ny - rightEye.y) * 1.35);
+          const inSocket = dLeft < 0.046 || dRight < 0.046;
+
+          if (inSocket && currentStage !== "boot") {
+            const eyeCenter = dLeft < dRight ? leftEye : rightEye;
+            const dPupil = Math.hypot(
+              (nx - (eyeCenter.x + pupilShiftX)) * scaleX,
+              (ny - (eyeCenter.y + pupilShiftY)) * 1.35
+            );
+            const px = c * cellW + rowShift;
+            const py = r * cellH;
+
+            if (isBlinking) {
+              if (Math.abs(ny - eyeCenter.y) < 0.012) {
+                ctx.fillStyle = `rgba(236, 236, 239, ${0.9 * entityOpacity})`;
+                ctx.fillText("▀", px, py);
+              }
+              continue;
+            }
+
+            if (dPupil < 0.017) {
+              // Glowing cybernetic pupil core
+              if (ptr.glitch > 0.25) {
+                ctx.fillStyle = "rgba(239, 68, 68, 0.7)";
+                ctx.fillText("█", px - 2, py);
+              }
+              ctx.fillStyle = `rgba(56, 189, 248, ${0.98 * entityOpacity})`;
+              ctx.fillText("█", px, py);
+              continue;
+            }
+
+            const socketDist = Math.min(dLeft, dRight);
+            if (socketDist > 0.032) {
+              ctx.fillStyle = `rgba(236, 236, 239, ${0.88 * entityOpacity})`;
+              ctx.fillText("▓", px, py);
+            } else {
+              ctx.fillStyle = `rgba(20, 20, 28, ${0.95 * entityOpacity})`;
+              ctx.fillText("░", px, py);
+            }
+            continue;
+          }
+
+          // Procedural monumental ASCII entity field: head + visor + neck + broad shoulders
+          const ex = (nx - cx) * scaleX;
+          const ey = ny - cy;
+
+          const headField =
+            1.0 -
+            Math.hypot(ex / 0.21, (ey + 0.02) / 0.26) +
+            Math.sin(ex * 24 + t * 1.2) * 0.03;
+          const crownField =
+            1.0 - Math.hypot(ex / 0.25, (ey + 0.14) / 0.13);
+          const torsoField =
+            ny > cy + 0.16
+              ? 1.0 - Math.hypot(ex / 0.44, (ey - 0.34) / 0.28)
+              : 0;
+
+          const bodyMask = Math.max(headField, crownField * 0.85, torsoField);
+
+          // Circuit contour ribs inside entity
+          const ribPattern =
+            Math.sin(ex * 55 + Math.cos(ey * 38) * 1.8 + t * 1.6) * 0.5 + 0.5;
+          const ambientStatic =
+            (Math.sin(c * 0.43 + t * 2.1) * Math.cos(r * 0.37 - t * 1.7) + 1) *
             0.5;
-          const ripple = Math.exp(-dist * 5.2) * Math.sin(dist * 28 - t * 6) * 0.5;
-          const density = Math.max(
+
+          const isEntity = bodyMask > 0.12 && currentStage !== "boot";
+
+          let density = 0;
+          if (isEntity) {
+            density = Math.min(
+              0.999,
+              Math.max(0.18, bodyMask * 0.85 + ribPattern * 0.28 + ripple)
+            );
+          } else {
+            const bgNoise = ambientStatic * 0.32 + Math.abs(ripple) * 0.9;
+            if (currentStage === "anomaly") {
+              density = Math.min(0.95, bgNoise + 0.25);
+            } else if (bgNoise > 0.24) {
+              density = bgNoise;
+            } else {
+              continue;
+            }
+          }
+
+          const charIdx = Math.max(
             0,
-            Math.min(0.999, wave * 0.55 + Math.exp(-dist * 4) * 0.42 + ripple * 0.25)
+            Math.min(
+              ENTITY_CHARS.length - 1,
+              Math.floor(density * (ENTITY_CHARS.length - 1))
+            )
           );
-
-          if (density < 0.22) continue;
-
-          const glyphIdx = Math.floor(density * (GLYPHS.length - 1));
-          const glyph = GLYPHS[glyphIdx];
-          const px = c * cellW + (isGlitchRow ? ptr.burst * 6 : 0);
+          const glyph = ENTITY_CHARS[charIdx];
+          const px = c * cellW + rowShift;
           const py = r * cellH;
 
-          if (isGlitchRow && ptr.burst > 0.25) {
-            ctx.fillStyle = "rgba(59, 130, 246, 0.42)";
+          // Chromatic aberration RGB split on glitch spikes or anomaly stage
+          if ((isGlitchBand || currentStage === "anomaly") && ptr.glitch > 0.2) {
+            ctx.fillStyle = "rgba(239, 68, 68, 0.35)";
             ctx.fillText(glyph, px - 2, py);
-            ctx.fillStyle = "rgba(124, 58, 237, 0.35)";
+            ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
             ctx.fillText(glyph, px + 2, py);
           }
 
-          const alpha = 0.08 + density * 0.36;
-          ctx.fillStyle =
-            dist < 0.18
-              ? `rgba(244, 244, 246, ${Math.min(0.68, alpha + 0.2)})`
-              : `rgba(156, 163, 175, ${alpha})`;
+          if (isEntity) {
+            const scanWave = Math.sin(ny * 28 - t * 4) * 0.08;
+            const alpha = Math.min(
+              0.92,
+              (0.24 + bodyMask * 0.62 + scanWave) * entityOpacity
+            );
+            ctx.fillStyle =
+              mDist < 0.16
+                ? `rgba(236, 236, 239, ${Math.min(0.98, alpha + 0.22)})`
+                : currentStage === "anomaly"
+                  ? `rgba(74, 222, 128, ${alpha})`
+                  : `rgba(212, 212, 224, ${alpha})`;
+          } else {
+            const alpha = Math.min(
+              0.38,
+              0.08 + density * 0.24 + Math.max(0, ripple) * 0.35
+            );
+            ctx.fillStyle =
+              currentStage === "anomaly"
+                ? `rgba(248, 113, 113, ${alpha})`
+                : mDist < 0.14
+                  ? `rgba(59, 130, 246, ${alpha + 0.2})`
+                  : `rgba(142, 142, 152, ${alpha})`;
+          }
+
           ctx.fillText(glyph, px, py);
         }
       }
 
       if (!reducedMotion) {
-        animationFrameId = window.requestAnimationFrame(drawFrame);
+        rafId = window.requestAnimationFrame(drawFrame);
       }
     };
 
-    animationFrameId = window.requestAnimationFrame(drawFrame);
+    rafId = window.requestAnimationFrame(drawFrame);
 
     return () => {
       window.removeEventListener("resize", resize);
-      if (animationFrameId) {
-        window.cancelAnimationFrame(animationFrameId);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
       }
     };
   }, []);
@@ -276,102 +363,129 @@ function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="System boot introduction"
+      onClick={handleInitialize}
       onPointerMove={(e) => {
         const nx = e.clientX / Math.max(window.innerWidth, 1);
         const ny = e.clientY / Math.max(window.innerHeight, 1);
-        const dx = nx - pointerRef.current.x;
-        const dy = ny - pointerRef.current.y;
-        pointerRef.current = {
-          x: nx,
-          y: ny,
-          vx: dx,
-          vy: dy,
-          burst: Math.min(1, pointerRef.current.burst + Math.hypot(dx, dy) * 3.5),
-        };
+        const dx = nx - pointerRef.current.targetX;
+        const dy = ny - pointerRef.current.targetY;
+        const speed = Math.hypot(dx, dy);
+        pointerRef.current.targetX = nx;
+        pointerRef.current.targetY = ny;
+        if (speed > 0.025) {
+          pointerRef.current.glitch = Math.min(
+            1,
+            pointerRef.current.glitch + speed * 4.5
+          );
+        }
       }}
-      className={cn(
-        "fixed inset-0 z-100 h-dvh w-full overflow-hidden bg-[#08080A] font-mono text-[#F4F4F6] select-none",
-        collapsing && "crt-collapse-active"
-      )}
+      className="fixed inset-0 z-100 h-dvh w-full cursor-pointer overflow-hidden bg-[#050507] font-mono text-[#ECECEF] select-none"
     >
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      />
-      <div className="crt-scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="crt-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
+      {/* CRT Screen Container (collapses vertically into horizontal beam on shutdown) */}
+      <div
+        className={cn(
+          "relative h-full w-full origin-center",
+          shuttingDown && "crt-shutdown-screen"
+        )}
+      >
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        />
+        <div
+          className="crt-scanlines pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        />
+        <div
+          className="crt-vignette pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        />
 
-      <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-8 lg:p-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-wider text-[#9CA3AF]">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#3B82F6]" />
-            <span>CRT-NODE // 60HZ PHOSPHOR</span>
-          </div>
+        <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-8">
+          {/* Top-left telemetry & top-right [ SKIP ] */}
+          <div className="flex items-center justify-between gap-4 text-[11px] tracking-wider">
+            <div className="flex items-center gap-2 text-[#8E8E98]">
+              <span
+                className={cn(
+                  "inline-block h-1.5 w-1.5 rounded-full",
+                  stage === "anomaly"
+                    ? "bg-red-500"
+                    : stage === "entity"
+                      ? "bg-[#38BDF8]"
+                      : "bg-emerald-400"
+                )}
+              />
+              <span>
+                {stage === "anomaly"
+                  ? "SIGNAL OVERRIDE // ANOMALY"
+                  : "ATHARV.SYS // CRT-00"}
+              </span>
+            </div>
 
-          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={toggleAudio}
-              className="pressable rounded border border-[#1E2028] bg-[#0B0B0D]/80 px-2.5 py-1 text-[11px] text-[#9CA3AF] hover:border-[#3B82F6]/60 hover:text-[#F4F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
-            >
-              {audioEnabled ? "[ AUDIO: ON ]" : "[ AUDIO: OFF ]"}
-            </button>
-            <button
-              type="button"
-              onClick={handleSkipImmediate}
-              className="pressable rounded border border-[#1E2028] bg-[#0B0B0D]/80 px-2.5 py-1 text-[11px] text-[#F4F4F6] hover:border-[#3B82F6]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
-            >
-              {portfolio.phaseZero.skipLabel}
-            </button>
-          </div>
-        </div>
-
-        <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-6 rounded-xl border border-[#1E2028]/90 bg-[#08080A]/80 p-6 backdrop-blur-xs sm:p-10">
-          <div className="w-full space-y-1.5 text-xs text-[#9CA3AF]">
-            {portfolio.phaseZero.bootLogs.slice(0, visibleLogs).map((line) => (
-              <div key={line} className="flex items-center gap-2">
-                <span className="text-[#3B82F6]">[OK]</span>
-                <span>{line}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="h-px w-full bg-[#1E2028]" />
-
-          <div className="space-y-2">
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#F4F4F6] sm:text-5xl">
-              {portfolio.phaseZero.headline}
-            </h1>
-            <p className="text-xs tracking-[0.18em] text-[#9CA3AF] sm:text-sm">
-              {"// "}
-              {portfolio.phaseZero.subtitle}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <button
-              type="button"
-              onClick={handleEnterSystem}
-              onMouseEnter={() => {
-                pointerRef.current.burst = 0.65;
-                playClickTone(520, 0.03);
+              onClick={(e) => {
+                e.stopPropagation();
+                handleSkip();
               }}
-              className="pressable rounded-md border border-[#F4F4F6]/80 bg-[#F4F4F6] px-5 py-2.5 text-xs font-medium tracking-wider text-[#08080A] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+              className="pressable rounded border border-white/15 bg-[#050507]/80 px-2.5 py-1 text-[11px] text-[#ECECEF] hover:border-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
             >
-              {portfolio.phaseZero.enterLabel}
+              [ SKIP ]
             </button>
-            <span className="text-[11px] text-[#6B7280]">
-              Press Enter to boot · Esc to skip
-            </span>
           </div>
-        </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B7280]">
-          <span>ATHARV.SYS // SESSION READY</span>
-          <span>MOVE POINTER TO PERTURB FIELD</span>
+          {/* Stage 1 Boot + Anomaly Hijack Log Overlay */}
+          <div
+            className={cn(
+              "pointer-events-none mx-auto w-full max-w-xl transition-opacity duration-300",
+              stage === "entity" ? "opacity-0" : "opacity-100"
+            )}
+          >
+            <div className="space-y-1.5 rounded border border-white/10 bg-[#050507]/85 p-4 text-xs sm:p-5">
+              {BOOT_SEQUENCE.slice(0, visibleLines).map((line) => (
+                <p
+                  key={line.text}
+                  className={cn(
+                    "tracking-wide",
+                    line.kind === "anomaly"
+                      ? "font-medium text-red-400"
+                      : "text-[#8E8E98]"
+                  )}
+                >
+                  {line.text}
+                </p>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom HUD Prompt */}
+          <div className="flex flex-col items-center gap-2 pb-2 text-center">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleInitialize();
+              }}
+              className={cn(
+                "pressable rounded border border-white/20 bg-[#050507]/85 px-4 py-2 text-[11px] tracking-[0.16em] text-[#ECECEF] transition-opacity duration-200 hover:border-white/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]",
+                stage === "entity" ? "opacity-100" : "opacity-80"
+              )}
+            >
+              [ CLICK OR PRESS ENTER TO INITIALIZE ]
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Stage 3 Razor-Thin Phosphor Shutdown Beam */}
+      {shuttingDown && (
+        <div
+          data-testid="crt-shutdown-beam"
+          aria-hidden="true"
+          className="crt-shutdown-beam pointer-events-none absolute inset-x-0 top-1/2 z-20 h-[2px] -translate-y-1/2 bg-gradient-to-r from-cyan-300 via-white to-cyan-300 shadow-[0_0_24px_4px_rgba(236,236,239,0.9)]"
+        />
+      )}
     </div>
   );
 }

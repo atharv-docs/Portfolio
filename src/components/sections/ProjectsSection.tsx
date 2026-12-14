@@ -25,7 +25,7 @@ export function ProjectsSection() {
     <section
       id="work"
       aria-labelledby="projects-heading"
-      className="border-b border-[#1E2028] py-20 sm:py-24"
+      className="border-b border-white/[0.08] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -54,8 +54,8 @@ export function ProjectsSection() {
                   className={cn(
                     "pressable rounded-lg border px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]",
                     active
-                      ? "border-[#3B82F6]/60 bg-[#111115] text-[#F4F4F6]"
-                      : "border-[#1E2028] bg-transparent text-[#9CA3AF] hover:text-[#F4F4F6]"
+                      ? "border-[#3B82F6]/60 bg-[#141417] text-[#ECECEF]"
+                      : "border-white/[0.08] bg-transparent text-[#8E8E98] hover:text-[#ECECEF]"
                   )}
                 >
                   {category}
@@ -71,35 +71,35 @@ export function ProjectsSection() {
               key={project.slug}
               href={`/projects/${project.slug}`}
               className={cn(
-                "hover-lift group flex flex-col justify-between rounded-xl border border-[#1E2028] bg-[#111115] p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]",
+                "hover-lift group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#141417] p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]",
                 idx === 0 && selectedCategory === "All" && "md:col-span-2"
               )}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-[#9CA3AF]">
+                  <span className="font-mono text-xs text-[#8E8E98]">
                     {project.shortLabel}
                   </span>
                   <ArrowUpRight
-                    className="h-4 w-4 text-[#6B7280] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F4F4F6]"
+                    className="h-4 w-4 text-[#686872] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ECECEF]"
                     strokeWidth={1.5}
                   />
                 </div>
 
-                <h3 className="mt-3 font-display text-xl font-bold text-[#F4F4F6]">
+                <h3 className="mt-3 font-display text-xl font-bold text-[#ECECEF]">
                   {project.title}
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-[#9CA3AF]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#8E8E98]">
                   {project.summary}
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-1.5 border-t border-[#1E2028] pt-4">
+              <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-4">
                 {project.techStack.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-[#1E2028] bg-[#0B0B0D] px-2 py-0.5 font-mono text-[11px] text-[#9CA3AF]"
+                    className="rounded-md border border-white/[0.08] bg-[#0F0F11] px-2 py-0.5 font-mono text-[11px] text-[#8E8E98]"
                   >
                     {tag}
                   </span>
