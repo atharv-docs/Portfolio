@@ -1,109 +1,122 @@
 "use client";
 
-import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { portfolio } from "@/data/portfolio";
-import { HeroIntroStrip } from "@/components/sections/HeroIntroStrip";
 
 gsap.registerPlugin(useGSAP);
 
-interface HeroSectionProps {
-  hasPortraitFile?: boolean;
-  hasResumeFile?: boolean;
-}
-
-export function HeroSection({
-  hasPortraitFile = true,
-  hasResumeFile = false,
-}: HeroSectionProps) {
-  const containerRef = useRef<HTMLElement>(null);
-  const [portraitFailed, setPortraitFailed] = useState(false);
-  const showFallback = !hasPortraitFile || portraitFailed;
+export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const redGhostRef = useRef<HTMLSpanElement>(null);
+  const cyanGhostRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".hero-display-text", {
-          y: 16,
-          duration: 0.7,
+        gsap.from(".hero-reveal", {
+          y: 20,
+          duration: 0.75,
           ease: "power3.out",
-          clearProps: "transform",
-        });
-        gsap.from(".hero-cutout", {
-          y: 18,
-          duration: 0.8,
-          ease: "power3.out",
-          delay: 0.06,
+          stagger: 0.09,
           clearProps: "transform",
         });
       });
       return () => mm.revert();
     },
-    { scope: containerRef }
+    { scope: sectionRef }
   );
 
+  useEffect(() => {
+    const reduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reduced) return;
+
+    const onMove = (e: PointerEvent) => {
+      const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+      const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+
+      if (redGhostRef.current) {
+        redGhostRef.current.style.transform = `translate3d(${nx * -7 - 4}px, ${
+          ny * -4
+        }px, 0)`;
+      }
+      if (cyanGhostRef.current) {
+        cyanGhostRef.current.style.transform = `translate3d(${nx * 7 + 4}px, ${
+          ny * 4
+        }px, 0)`;
+      }
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
   return (
-    <section ref={containerRef} aria-label="Hero" className="border-b border-white/[0.08] bg-[#0F0F11]">
-      <h1 className="sr-only">{portfolio.identity.name} — {portfolio.identity.role}</h1>
-
-      {/* Pure 100dvh Editorial Portrait Stage */}
-      <div className="relative flex h-[calc(100dvh-3.5rem)] min-h-[540px] w-full items-end justify-center overflow-hidden">
-        {/* Background Layer (z-10): Monumental ATHARV GUPTA */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-20 z-10 flex justify-center px-3 select-none md:top-1/2 md:-translate-y-1/2 md:px-6"
-        >
-          <p className="hero-display-text w-full text-center font-display text-[clamp(3.5rem,13.2vw,15rem)] font-black uppercase leading-[0.88] tracking-[-0.03em] text-[#ECECEF] md:whitespace-nowrap">
-            ATHARV <span className="block md:inline">GUPTA</span>
-          </p>
+    <section
+      id="index"
+      ref={sectionRef}
+      aria-label="Hero"
+      className="relative flex min-h-dvh flex-col justify-between overflow-hidden border-b border-white/[0.08] px-4 pt-20 pb-8 sm:px-6 lg:px-10"
+    >
+      {/* Top System Status Indicator */}
+      <div className="hero-reveal flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-[#A0A0AB]">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-block h-2 w-2 rounded-full bg-[#22FF66] shadow-[0_0_8px_#22FF66]" />
+          <span>SYS // ONLINE · CH-03 · 60HZ</span>
         </div>
-
-        {/* Corner Accent (z-10) */}
-        <svg
-          aria-hidden="true"
-          width="36"
-          height="36"
-          viewBox="0 0 36 36"
-          fill="none"
-          className="pointer-events-none absolute right-6 bottom-8 z-10 text-[#45454B] sm:right-12 sm:bottom-12"
-        >
-          <path
-            d="M18 0C18.6 11.4 24.6 17.4 36 18C24.6 18.6 18.6 24.6 18 36C17.4 24.6 11.4 18.6 0 18C11.4 17.4 17.4 11.4 18 0Z"
-            fill="currentColor"
-          />
-        </svg>
-
-        {/* Foreground Layer (z-20): Cutout Portrait flush to bottom edge */}
-        <div className="hero-cutout relative z-20 flex h-full w-full items-end justify-center">
-          {!showFallback ? (
-            <Image
-              src={portfolio.identity.portraitPath}
-              alt={portfolio.identity.name}
-              width={560}
-              height={620}
-              priority
-              unoptimized
-              onError={() => setPortraitFailed(true)}
-              className="block max-h-[76%] w-auto object-contain object-bottom sm:max-h-[84%]"
-            />
-          ) : (
-            <div
-              data-testid="hero-portrait-fallback"
-              aria-label={`${portfolio.identity.name} portrait placeholder`}
-              className="flex h-[68%] w-[260px] flex-col items-center justify-end rounded-t-[130px] border border-b-0 border-white/[0.08] bg-[#141417] pb-10 sm:w-[320px]"
-            >
-              <span className="font-mono text-sm tracking-[0.2em] text-[#8E8E98]">
-                {portfolio.identity.initials}
-              </span>
-            </div>
-          )}
-        </div>
+        <span className="hidden sm:inline text-[#686872]">
+          N 28.98° / E 77.09°
+        </span>
       </div>
 
-      <HeroIntroStrip hasResumeFile={hasResumeFile} />
+      {/* Massive Oversized Brutalist Typography with RGB Chromatic Ghosting */}
+      <div className="my-auto flex flex-col items-start py-12">
+        <div className="hero-reveal relative w-full select-none">
+          <span
+            ref={redGhostRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 font-display text-[clamp(4.25rem,20vw,18rem)] font-black uppercase leading-[0.86] tracking-[-0.05em] text-[#FF2A2A]/55 mix-blend-screen"
+            style={{ transform: "translate3d(-4px, 0, 0)" }}
+          >
+            ATHARV
+          </span>
+          <span
+            ref={cyanGhostRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 font-display text-[clamp(4.25rem,20vw,18rem)] font-black uppercase leading-[0.86] tracking-[-0.05em] text-[#00F0FF]/55 mix-blend-screen"
+            style={{ transform: "translate3d(4px, 0, 0)" }}
+          >
+            ATHARV
+          </span>
+          <h1
+            className="relative font-display text-[clamp(4.25rem,20vw,18rem)] font-black uppercase leading-[0.86] tracking-[-0.05em] text-[#F5F5F7]"
+            style={{
+              textShadow:
+                "-3px 0 0 rgba(255,42,42,0.45), 3px 0 0 rgba(0,240,255,0.45), 0 0 28px rgba(34,255,102,0.16)",
+            }}
+          >
+            ATHARV
+          </h1>
+        </div>
+
+        <p className="hero-reveal mt-6 max-w-2xl text-lg font-medium leading-snug text-[#F5F5F7] sm:text-2xl">
+          Building at the intersection of AI, engineering and imagination.
+        </p>
+      </div>
+
+      {/* Bottom Signal Footer */}
+      <div className="hero-reveal flex items-center justify-between border-t border-white/[0.08] pt-4 font-mono text-[11px] tracking-[0.18em] text-[#8E8E98]">
+        <span>SIGNAL: ANALOG-DIGITAL // RGB STREAK</span>
+        <a
+          href="#about"
+          className="rgb-hover text-[#F5F5F7] hover:text-cyan-300"
+        >
+          [ SCROLL ↓ ]
+        </a>
+      </div>
     </section>
   );
 }

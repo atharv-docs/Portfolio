@@ -55,7 +55,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
   ];
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <article className="mx-auto max-w-5xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 lg:px-8">
       <Link
         href="/#work"
         className="pressable inline-flex items-center gap-2 font-mono text-xs text-[#8E8E98] hover:text-[#ECECEF]"

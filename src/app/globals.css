@@ -1,17 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #0f0f11;
-  --bg-elevated: #141417;
-  --bg-phase0: #050507;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --text-primary: #ececef;
-  --text-secondary: #8e8e98;
+  --bg-canvas: #070709;
+  --bg-elevated: #0b0b0e;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a0a0ab;
   --text-muted: #686872;
-  --accent-blue: #3b82f6;
-  --accent-violet: #7c3aed;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
@@ -25,7 +20,6 @@
 html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  scroll-behavior: smooth;
   color-scheme: dark;
 }
 
@@ -39,11 +33,11 @@ body {
 }
 
 ::selection {
-  background-color: rgba(59, 130, 246, 0.28);
-  color: #ececef;
+  background-color: rgba(0, 240, 255, 0.25);
+  color: #f5f5f7;
 }
 
-/* Pre-hydration cover so first-time visitors see Phase 0 without a Hero flash */
+/* Pre-hydration cover so first-time visitors see boot sequence without a Hero flash */
 html[data-intro="pending"] body::before {
   content: "";
   position: fixed;
@@ -52,10 +46,9 @@ html[data-intro="pending"] body::before {
   background-color: #050507;
 }
 
-/* Subtle interactive press feedback (emil-design-eng) */
 .pressable {
   transition:
-    transform 160ms var(--ease-out),
+    transform 150ms var(--ease-out),
     background-color 180ms var(--ease-out),
     border-color 180ms var(--ease-out),
     color 180ms var(--ease-out);
@@ -66,24 +59,24 @@ html[data-intro="pending"] body::before {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hover-lift {
+  .rgb-hover {
     transition:
-      transform 200ms var(--ease-out),
-      border-color 200ms var(--ease-out),
-      background-color 200ms var(--ease-out);
+      text-shadow 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out);
   }
-  .hover-lift:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.16);
+  .rgb-hover:hover {
+    text-shadow:
+      -2px 0 0 rgba(255, 42, 42, 0.72),
+      2px 0 0 rgba(0, 240, 255, 0.72);
   }
 }
 
-/* Phase 0 CRT Scanlines & Barrel Curvature Vignette */
 .crt-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.035) 0px,
-    rgba(255, 255, 255, 0.035) 1px,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -96,80 +89,19 @@ html[data-intro="pending"] body::before {
     rgba(0, 0, 0, 0.65) 85%,
     rgba(0, 0, 0, 0.94) 100%
   );
-  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.85);
 }
 
-/* Authentic Stage 3 CRT TV Power-Off (~650ms) */
-@keyframes crtScreenSquash {
-  0% {
-    transform: scaleY(1) scaleX(1);
-    filter: brightness(1);
-    opacity: 1;
+@keyframes bootProgress {
+  from {
+    transform: scaleX(0);
   }
-  12% {
-    transform: scaleY(1) scaleX(1);
-    filter: brightness(2.4);
-    opacity: 1;
+  to {
+    transform: scaleX(1);
   }
-  52% {
-    transform: scaleY(0.004) scaleX(1.02);
-    filter: brightness(3.2);
-    opacity: 1;
-  }
-  88% {
-    transform: scaleY(0.004) scaleX(0.012);
-    filter: brightness(3.5);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0) scaleX(0);
-    filter: brightness(1);
-    opacity: 0;
-  }
-}
-
-@keyframes crtPhosphorBeam {
-  0% {
-    opacity: 0;
-    transform: scaleY(0.8) scaleX(1);
-  }
-  15% {
-    opacity: 0.95;
-    transform: scaleY(1) scaleX(1);
-  }
-  52% {
-    opacity: 1;
-    transform: scaleY(1) scaleX(1);
-  }
-  88% {
-    opacity: 1;
-    transform: scaleY(1.2) scaleX(0.012);
-  }
-  100% {
-    opacity: 0;
-    transform: scaleY(0) scaleX(0);
-  }
-}
-
-.crt-shutdown-screen {
-  animation: crtScreenSquash 650ms var(--ease-in-out) forwards;
-}
-
-.crt-shutdown-beam {
-  animation: crtPhosphorBeam 650ms var(--ease-in-out) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .crt-shutdown-screen,
-  .crt-shutdown-beam {
-    animation: none;
-    opacity: 0;
-    transition: opacity 150ms ease-out;
-  }
-  .hover-lift:hover {
-    transform: none;
+  .rgb-hover:hover {
+    text-shadow: none;
   }
 }
