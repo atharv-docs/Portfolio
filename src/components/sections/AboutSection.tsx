@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { portfolio } from "@/data/portfolio";
-import { GrainDissolve } from "@/components/ui/grain-dissolve";
+import { AsciiInk } from "@/components/ui/ascii-ink";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -86,17 +86,25 @@ export function AboutSection() {
           <aside className="about-reveal border border-white/[0.08] bg-[#0B0B0E]/90 font-mono text-xs lg:col-span-5">
             <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5 text-[11px] text-[#8E8E98]">
               <span>CH_00 · Operator</span>
-              <span className="text-[#686872]">Move through · Click to pulse</span>
+              <span className="text-[#686872]">Move cursor across photo</span>
             </div>
 
-            <div className="relative h-[440px] w-full overflow-hidden border-b border-white/[0.08] bg-[#050507] sm:h-[520px]">
-              <GrainDissolve
+            <div className="relative h-[460px] w-full overflow-hidden border-b border-white/[0.08] bg-[#070709] sm:h-[540px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={portfolio.identity.portraitPath}
                 alt={portfolio.identity.name}
-                mode="photo"
-                density={1.35}
-                force={1.15}
-                focus={[0.5, 0.44]}
+                crossOrigin="anonymous"
+                className="absolute inset-0 size-full object-cover object-top"
+              />
+              <AsciiInk
+                image={portfolio.identity.portraitPath}
+                colors={["#5c5c68", "#00F0FF", "#ffffff"]}
+                ground="#070709"
+                cell={10}
+                reach={7}
+                trail={0.78}
+                sweep={0.35}
               />
             </div>
 

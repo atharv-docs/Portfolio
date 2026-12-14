@@ -1,18 +1,20 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { GrainDissolve } from "@/components/ui/grain-dissolve";
+import { AsciiInk } from "@/components/ui/ascii-ink";
 
-describe("GrainDissolve portrait component", () => {
-  it("renders accessible role, fallback image, and canvas and handles pointer interaction", () => {
+describe("AsciiInk fluid portrait component", () => {
+  it("renders canvas inside host container and handles pointer strokes cleanly", () => {
     const { container } = render(
-      <GrainDissolve src="/images/atharv-hero.webp" alt="Atharv Gupta" mode="photo" />
+      <div className="relative h-64 w-64">
+        <AsciiInk image="/images/atharv-hero.webp" />
+      </div>
     );
 
-    expect(screen.getByRole("img", { name: "Atharv Gupta" })).toBeInTheDocument();
+    const host = container.firstElementChild!;
     const canvas = container.querySelector("canvas");
     expect(canvas).toBeInTheDocument();
 
-    fireEvent.pointerMove(window, { clientX: 120, clientY: 120 });
-    fireEvent.pointerDown(window, { clientX: 120, clientY: 120 });
+    fireEvent.pointerMove(host, { clientX: 80, clientY: 80, pointerType: "mouse" });
+    fireEvent.pointerLeave(host);
   });
 });
