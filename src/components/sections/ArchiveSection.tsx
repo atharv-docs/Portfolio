@@ -53,10 +53,7 @@ export function ArchiveSection() {
                 <article key={item.id} className="py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h4 className="text-base font-semibold text-[#F5F5F7]">
-                      {item.title} —{" "}
-                      <span className="font-normal text-[#A0A0AB]">
-                        {item.recognition}
-                      </span>
+                      {item.title}
                     </h4>
                     {item.year && (
                       <span className="font-mono text-xs tabular-nums text-[#686872]">
@@ -64,7 +61,7 @@ export function ArchiveSection() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-sm leading-relaxed text-[#8E8E98]">
+                  <p className="mt-1 text-sm leading-relaxed text-[#A0A0AB]">
                     {item.description}
                   </p>
                 </article>

@@ -55,7 +55,7 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           {filtered.map((project, idx) => {
             const isLead = idx === 0 && selected === "All";
             return (
@@ -67,17 +67,15 @@ export function ProjectsSection() {
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between font-mono text-xs text-[#686872]">
-                    <span>{project.shortLabel}</span>
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="text-xl font-semibold tracking-tight text-[#F5F5F7] sm:text-2xl">
+                      {project.title}
+                    </h3>
                     <ArrowUpRight
-                      className="h-4 w-4 text-[#686872] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5F5F7]"
+                      className="mt-1 h-4 w-4 shrink-0 text-[#686872] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5F5F7]"
                       strokeWidth={1.5}
                     />
                   </div>
-
-                  <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#F5F5F7] sm:text-2xl">
-                    {project.title}
-                  </h3>
 
                   <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#A0A0AB]">
                     {project.summary}

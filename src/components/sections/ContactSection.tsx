@@ -23,14 +23,9 @@ export function ContactSection({ hasResumeFile = false }: { hasResumeFile?: bool
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative z-10 overflow-hidden bg-[#070709] px-4 py-28 sm:px-6 sm:py-36 lg:px-10"
+      className="relative z-10 overflow-hidden bg-[#070709] px-4 py-20 sm:px-6 sm:py-28 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex items-center justify-between border-b border-white/[0.07] pb-4 font-mono text-xs text-[#8E8E98]">
-          <span>Contact</span>
-          <span>Open to collaborations &amp; internships</span>
-        </div>
-
         <h2
           id="contact-heading"
           className="max-w-5xl font-display text-4xl uppercase leading-[0.94] tracking-[-0.04em] text-[#F5F5F7] sm:text-6xl lg:text-7xl"
