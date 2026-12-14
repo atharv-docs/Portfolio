@@ -18,6 +18,7 @@ function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
   const pointerRef = useRef({ x: 0.5, y: 0.5, vx: 0, vy: 0, burst: 0 });
   const audioCtxRef = useRef<AudioContext | null>(null);
   const humGainRef = useRef<GainNode | null>(null);
+  const collapseTimerRef = useRef<number | null>(null);
 
   const [visibleLogs, setVisibleLogs] = useState(1);
   const [collapsing, setCollapsing] = useState(false);
@@ -74,38 +75,41 @@ function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
   }, []);
 
   const toggleAudio = useCallback(() => {
-    setAudioEnabled((prev) => {
-      const next = !prev;
-      if (!next) {
-        stopAudio();
-        return false;
+    if (audioEnabled) {
+      stopAudio();
+      setAudioEnabled(false);
+      return;
+    }
+
+    try {
+      const AudioCtor =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext })
+          .webkitAudioContext;
+      if (AudioCtor) {
+        const ctx = new AudioCtor();
+        audioCtxRef.current = ctx;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(60, ctx.currentTime);
+        gain.gain.setValueAtTime(0.014, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        humGainRef.current = gain;
       }
-      try {
-        const AudioCtor =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext?: typeof AudioContext })
-            .webkitAudioContext;
-        if (AudioCtor) {
-          const ctx = new AudioCtor();
-          audioCtxRef.current = ctx;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(60, ctx.currentTime);
-          gain.gain.setValueAtTime(0.014, ctx.currentTime);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          humGainRef.current = gain;
-        }
-      } catch {
-        // Ignore Web Audio initialization failures
-      }
-      return true;
-    });
-  }, [stopAudio]);
+    } catch {
+      // Ignore Web Audio initialization failures
+    }
+    setAudioEnabled(true);
+  }, [audioEnabled, stopAudio]);
 
   const handleSkipImmediate = useCallback(() => {
+    if (collapseTimerRef.current !== null) {
+      window.clearTimeout(collapseTimerRef.current);
+      collapseTimerRef.current = null;
+    }
     stopAudio();
     closeIntro();
   }, [closeIntro, stopAudio]);
@@ -114,7 +118,8 @@ function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
     if (collapsing) return;
     playClickTone(880, 0.08);
     setCollapsing(true);
-    window.setTimeout(() => {
+    collapseTimerRef.current = window.setTimeout(() => {
+      collapseTimerRef.current = null;
       stopAudio();
       closeIntro();
     }, 520);
@@ -134,6 +139,10 @@ function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
 
     return () => {
       window.clearInterval(interval);
+      if (collapseTimerRef.current !== null) {
+        window.clearTimeout(collapseTimerRef.current);
+        collapseTimerRef.current = null;
+      }
       stopAudio();
     };
   }, [stopAudio]);
@@ -144,6 +153,13 @@ function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
         event.preventDefault();
         handleSkipImmediate();
       } else if (event.key === "Enter") {
+        const target = event.target;
+        if (
+          target instanceof Element &&
+          target.closest("button, a, input, textarea")
+        ) {
+          return;
+        }
         event.preventDefault();
         handleEnterSystem();
       }

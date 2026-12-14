@@ -27,16 +27,14 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="11"
+          headingId="contact-heading"
           title="Contact"
           description={portfolio.contact.heading}
         />
-        <h2 id="contact-heading" className="sr-only">
-          Contact Atharv Gupta
-        </h2>
 
         <div className="rounded-xl border border-[#1E2028] bg-[#111115] p-6 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-4 lg:col-span-7">
+            <div className="min-w-0 space-y-4 lg:col-span-7">
               <p className="max-w-2xl text-base leading-relaxed text-[#9CA3AF]">
                 {portfolio.contact.note}
               </p>

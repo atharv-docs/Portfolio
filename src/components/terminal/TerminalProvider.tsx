@@ -11,6 +11,7 @@ import {
 } from "react";
 
 export const INTRO_STORAGE_KEY = "portfolio_intro_seen";
+const INTRO_REPLAY_KEY = "portfolio_intro_replay";
 const INTRO_EVENT = "portfolio:intro-change";
 
 interface TerminalUIContextValue {
@@ -36,6 +37,7 @@ function subscribeIntro(callback: () => void) {
 
 function getIntroSnapshot(): boolean {
   if (typeof window === "undefined") return false;
+  if (window.sessionStorage.getItem(INTRO_REPLAY_KEY) === "1") return true;
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return false;
   return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== "1";
@@ -57,12 +59,17 @@ export function TerminalProvider({ children }: { children: ReactNode }) {
     delete document.documentElement.dataset.intro;
   }, []);
 
-  const openDrawer = useCallback(() => setDrawerOpen(true), []);
+  const openDrawer = useCallback(() => {
+    if (!introOpen) setDrawerOpen(true);
+  }, [introOpen]);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
-  const toggleDrawer = useCallback(() => setDrawerOpen((prev) => !prev), []);
+  const toggleDrawer = useCallback(() => {
+    if (!introOpen) setDrawerOpen((prev) => !prev);
+  }, [introOpen]);
 
   const closeIntro = useCallback(() => {
     if (typeof window !== "undefined") {
+      window.sessionStorage.removeItem(INTRO_REPLAY_KEY);
       window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
       delete document.documentElement.dataset.intro;
       window.dispatchEvent(new Event(INTRO_EVENT));
@@ -72,6 +79,7 @@ export function TerminalProvider({ children }: { children: ReactNode }) {
   const replayIntro = useCallback(() => {
     if (typeof window !== "undefined") {
       window.sessionStorage.removeItem(INTRO_STORAGE_KEY);
+      window.sessionStorage.setItem(INTRO_REPLAY_KEY, "1");
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       window.dispatchEvent(new Event(INTRO_EVENT));
     }
@@ -80,6 +88,8 @@ export function TerminalProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (introOpen) return;
+
       const target = event.target as HTMLElement | null;
       const isTypingField =
         target?.tagName === "INPUT" ||
@@ -107,7 +117,7 @@ export function TerminalProvider({ children }: { children: ReactNode }) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [drawerOpen]);
+  }, [drawerOpen, introOpen]);
 
   return (
     <TerminalUIContext.Provider

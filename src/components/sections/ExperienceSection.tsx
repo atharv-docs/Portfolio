@@ -11,12 +11,10 @@ export function ExperienceSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="06"
+          headingId="experience-heading"
           title="Experience & Leadership"
           description="Roles focused on digital infrastructure, robotics labs, technical communities, and execution."
         />
-        <h2 id="experience-heading" className="sr-only">
-          Experience and Leadership
-        </h2>
 
         <ol className="relative space-y-6 border-l border-[#1E2028] pl-6 sm:pl-8">
           {portfolio.experience.map((item) => (

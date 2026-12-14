@@ -16,7 +16,7 @@ export function Footer() {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#9CA3AF]">
           <span className="font-medium text-[#F4F4F6]">{portfolio.identity.name}</span>
           <span className="text-[#6B7280]">·</span>
-          <span>Newton School of Technology, Rishihood University</span>
+          <span>{portfolio.education[0]?.institution}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-xs text-[#9CA3AF]">

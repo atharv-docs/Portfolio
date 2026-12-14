@@ -13,12 +13,10 @@ export function TerminalSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="10"
+          headingId="terminal-heading"
           title="Interactive Terminal"
           description="Query projects, skills, achievements, lab notes, or jump directly to any project via `open <slug>`. Toggle anytime with ` or Cmd/Ctrl+K."
         />
-        <h2 id="terminal-heading" className="sr-only">
-          Interactive Developer Terminal
-        </h2>
 
         <TerminalCore />
       </div>

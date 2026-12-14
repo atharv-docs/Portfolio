@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, FolderGit2 } from "lucide-react";
+import { NotFoundTerminalButton } from "@/components/terminal/NotFoundTerminalButton";
 
 export default function NotFound() {
   return (
@@ -19,7 +20,7 @@ export default function NotFound() {
         </h1>
 
         <p className="mt-3 font-sans text-sm leading-relaxed text-[#9CA3AF]">
-          The requested route is not mounted on atharv.sys. Return to the main portfolio or browse featured projects directly.
+          The requested route is not mounted on atharv.sys. Return to the main portfolio, open the interactive shell, or browse featured projects directly.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3 font-sans">
@@ -38,6 +39,8 @@ export default function NotFound() {
             <FolderGit2 className="h-4 w-4 text-[#9CA3AF]" strokeWidth={1.5} />
             <span>Browse Projects</span>
           </Link>
+
+          <NotFoundTerminalButton />
         </div>
       </div>
     </div>

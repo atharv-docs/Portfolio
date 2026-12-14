@@ -296,15 +296,17 @@ export async function fetchGitHubSnapshot(
     fetchImpl?: typeof fetch;
     token?: string;
     bypassCache?: boolean;
+    forceRefresh?: boolean;
   }
 ): Promise<GitHubSnapshot> {
   const fetchImpl = options?.fetchImpl ?? fetch;
   const token = options?.token ?? process.env.GITHUB_TOKEN;
   const bypassCache = options?.bypassCache ?? false;
+  const forceRefresh = options?.forceRefresh ?? false;
   const profileUrl = `https://github.com/${username}`;
 
   const cached = cache.get(username);
-  if (!bypassCache && cached && cached.expiresAt > Date.now()) {
+  if (!bypassCache && !forceRefresh && cached && cached.expiresAt > Date.now()) {
     return cached.snapshot;
   }
 
@@ -317,6 +319,8 @@ export async function fetchGitHubSnapshot(
             snapshot: gqlSnapshot,
             expiresAt: Date.now() + CACHE_TTL_MS,
           });
+        } else if (!bypassCache && cached) {
+          return cached.snapshot;
         }
         return gqlSnapshot;
       }

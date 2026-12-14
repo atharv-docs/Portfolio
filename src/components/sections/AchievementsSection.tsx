@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Award, Image as ImageIcon, Trophy, X } from "lucide-react";
 import { portfolio, type Achievement } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -9,6 +9,17 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 export function AchievementsSection() {
   const [selectedCertificate, setSelectedCertificate] =
     useState<Achievement | null>(null);
+
+  useEffect(() => {
+    if (!selectedCertificate) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedCertificate(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedCertificate]);
 
   const featured = portfolio.achievements.filter((a) => a.featured);
   const additional = portfolio.achievements.filter((a) => !a.featured);
@@ -22,12 +33,10 @@ export function AchievementsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="05"
+          headingId="achievements-heading"
           title="Achievements & Recognition"
           description="National competitions, research honors, startup grants, and mathematical olympiads."
         />
-        <h2 id="achievements-heading" className="sr-only">
-          Achievements and Recognition
-        </h2>
 
         {/* Tier-1 Featured Recognitions */}
         <div className="grid gap-4 md:grid-cols-2">
@@ -44,9 +53,11 @@ export function AchievementsSection() {
                     <Trophy className="h-4 w-4" strokeWidth={1.5} />
                     <span>Featured Recognition</span>
                   </div>
-                  <span className="font-mono text-xs tabular-nums text-[#6B7280]">
-                    {item.year ?? "Year editable in portfolio.ts"}
-                  </span>
+                  {item.year && (
+                    <span className="font-mono text-xs tabular-nums text-[#6B7280]">
+                      {item.year}
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="mt-3 font-display text-xl font-bold text-[#F4F4F6]">

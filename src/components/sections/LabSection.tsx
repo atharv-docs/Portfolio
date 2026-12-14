@@ -12,12 +12,10 @@ export function LabSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="09"
+          headingId="lab-heading"
           title="Currently Exploring / My Lab"
           description="Ongoing experiments, self-hosted infrastructure, and hardware-software prototypes."
         />
-        <h2 id="lab-heading" className="sr-only">
-          Currently Exploring and My Lab
-        </h2>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {portfolio.lab.map((item) => (

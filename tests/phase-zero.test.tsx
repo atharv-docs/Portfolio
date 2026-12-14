@@ -71,4 +71,19 @@ describe("PhaseZeroGate CRT intro", () => {
     expect(window.sessionStorage.getItem(INTRO_STORAGE_KEY)).toBe("1");
     expect(screen.queryByRole("button", { name: /enter system/i })).not.toBeInTheDocument();
   });
+
+  it("does not hijack Enter when focused on [ SKIP INTRO ] or [ AUDIO: OFF ]", () => {
+    render(
+      <TerminalProvider>
+        <PhaseZeroGate />
+      </TerminalProvider>
+    );
+
+    const audioBtn = screen.getByRole("button", { name: /audio: off/i });
+    audioBtn.focus();
+    fireEvent.keyDown(audioBtn, { key: "Enter" });
+
+    expect(screen.getByRole("button", { name: /enter system/i })).toBeInTheDocument();
+    expect(window.sessionStorage.getItem(INTRO_STORAGE_KEY)).toBeNull();
+  });
 });

@@ -31,6 +31,7 @@ export function ProjectsSection() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeader
             index="03"
+            headingId="projects-heading"
             title="Featured Projects"
             description="Hardware prototypes, applied AI tools, voice assistants, and event web systems."
             className="mb-0"
@@ -63,9 +64,6 @@ export function ProjectsSection() {
             })}
           </div>
         </div>
-        <h2 id="projects-heading" className="sr-only">
-          Featured Projects
-        </h2>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, idx) => (

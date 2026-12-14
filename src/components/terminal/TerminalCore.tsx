@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Terminal as TerminalIcon } from "lucide-react";
 import { autocompleteTerminalInput, executeTerminalCommand } from "@/lib/terminal";
 import { cn } from "@/lib/utils";
@@ -55,6 +55,7 @@ export function TerminalCore({
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
   const [suggestions, setSuggestions] = useState<string[]>([]);
+  const inputId = useId();
   const nextIdRef = useRef(1);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -222,7 +223,7 @@ export function TerminalCore({
         </div>
 
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
-          <label htmlFor="terminal-command-input" className="sr-only">
+          <label htmlFor={inputId} className="sr-only">
             Terminal command
           </label>
           <span className="shrink-0 text-xs text-[#3B82F6]" aria-hidden="true">
@@ -230,7 +231,7 @@ export function TerminalCore({
           </span>
           <input
             ref={inputRef}
-            id="terminal-command-input"
+            id={inputId}
             type="text"
             value={input}
             onChange={(e) => {
@@ -242,7 +243,7 @@ export function TerminalCore({
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            className="w-full bg-transparent text-xs text-[#F4F4F6] placeholder-[#6B7280] focus:outline-none"
+            className="w-full bg-transparent text-base text-[#F4F4F6] placeholder-[#6B7280] focus:outline-none sm:text-xs"
           />
         </form>
       </div>

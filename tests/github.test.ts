@@ -177,4 +177,70 @@ describe("github integration loader", () => {
     expect(snapshot.profile).toBeNull();
     expect(snapshot.repos).toEqual([]);
   });
+
+  it("supports GraphQL path when token is provided and falls back to stale cache on 403", async () => {
+    const okFetch: typeof fetch = async () =>
+      jsonResponse({
+        data: {
+          user: {
+            login: "atharv-docs",
+            name: "Atharv Gupta",
+            avatarUrl: "https://avatars.githubusercontent.com/u/1?v=4",
+            bio: "Builder",
+            followers: { totalCount: 10 },
+            following: { totalCount: 5 },
+            repositories: {
+              totalCount: 2,
+              nodes: [
+                {
+                  name: "beatiq",
+                  description: "Wearable",
+                  url: "https://github.com/atharv-docs/beatiq",
+                  primaryLanguage: { name: "Python" },
+                  stargazerCount: 3,
+                  forkCount: 0,
+                  updatedAt: "2026-12-01T00:00:00Z",
+                  isFork: false,
+                },
+              ],
+            },
+            contributionsCollection: {
+              contributionCalendar: {
+                totalContributions: 88,
+                weeks: [
+                  {
+                    contributionDays: [
+                      {
+                        date: "2026-12-01",
+                        contributionCount: 4,
+                        contributionLevel: "THIRD_QUARTILE",
+                      },
+                    ],
+                  },
+                ],
+              },
+            },
+          },
+        },
+      });
+
+    const first = await fetchGitHubSnapshot("atharv-docs-gql-test", {
+      fetchImpl: okFetch,
+      token: "fake-token",
+    });
+    expect(first.status).toBe("ok");
+    expect(first.contributions?.totalLastYear).toBe(88);
+
+    // Expire cache artificially or force a fresh GraphQL 403 while cache holds stale entry
+    const rateLimitedFetch: typeof fetch = async () =>
+      jsonResponse({ message: "rate limit" }, 403);
+
+    const fallback = await fetchGitHubSnapshot("atharv-docs-gql-test", {
+      fetchImpl: rateLimitedFetch,
+      token: "fake-token",
+      forceRefresh: true,
+    });
+    expect(fallback.status).toBe("ok");
+    expect(fallback.contributions?.totalLastYear).toBe(88);
+  });
 });

@@ -34,9 +34,35 @@ export function GitHubSection({ initialSnapshot }: GitHubSectionProps) {
       if (res.ok) {
         const data = (await res.json()) as GitHubSnapshot;
         setSnapshot(data);
+      } else {
+        setSnapshot((prev) =>
+          prev ?? {
+            status: "error",
+            username: portfolio.identity.githubUsername,
+            profileUrl: portfolio.identity.githubUrl,
+            fetchedAt: new Date().toISOString(),
+            profile: null,
+            repos: [],
+            languages: [],
+            contributions: null,
+            message: "Unable to load GitHub telemetry right now.",
+          }
+        );
       }
     } catch {
-      // Retain existing snapshot or show degraded message
+      setSnapshot((prev) =>
+        prev ?? {
+          status: "error",
+          username: portfolio.identity.githubUsername,
+          profileUrl: portfolio.identity.githubUrl,
+          fetchedAt: new Date().toISOString(),
+          profile: null,
+          repos: [],
+          languages: [],
+          contributions: null,
+          message: "Network error while loading GitHub activity.",
+        }
+      );
     } finally {
       setLoading(false);
     }
@@ -48,9 +74,36 @@ export function GitHubSection({ initialSnapshot }: GitHubSectionProps) {
     fetch("/api/github")
       .then((res) => (res.ok ? (res.json() as Promise<GitHubSnapshot>) : null))
       .then((data) => {
-        if (!cancelled && data) setSnapshot(data);
+        if (cancelled) return;
+        setSnapshot(
+          data ?? {
+            status: "error",
+            username: portfolio.identity.githubUsername,
+            profileUrl: portfolio.identity.githubUrl,
+            fetchedAt: new Date().toISOString(),
+            profile: null,
+            repos: [],
+            languages: [],
+            contributions: null,
+            message: "Unable to load GitHub telemetry right now.",
+          }
+        );
       })
-      .catch(() => {})
+      .catch(() => {
+        if (!cancelled) {
+          setSnapshot({
+            status: "error",
+            username: portfolio.identity.githubUsername,
+            profileUrl: portfolio.identity.githubUrl,
+            fetchedAt: new Date().toISOString(),
+            profile: null,
+            repos: [],
+            languages: [],
+            contributions: null,
+            message: "Network error while loading GitHub activity.",
+          });
+        }
+      })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
@@ -69,6 +122,7 @@ export function GitHubSection({ initialSnapshot }: GitHubSectionProps) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeader
             index="08"
+            headingId="github-heading"
             title="GitHub & Open Source"
             description={`Live repositories, language distribution, and activity from @${portfolio.identity.githubUsername}.`}
             className="mb-0"
@@ -99,9 +153,6 @@ export function GitHubSection({ initialSnapshot }: GitHubSectionProps) {
             </a>
           </div>
         </div>
-        <h2 id="github-heading" className="sr-only">
-          GitHub Activity for {portfolio.identity.githubUsername}
-        </h2>
 
         <div className="mt-10">
           {loading && !snapshot && (

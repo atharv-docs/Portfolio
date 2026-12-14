@@ -27,12 +27,10 @@ export function SkillsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="04"
+          headingId="skills-heading"
           title="Technical Skills & Stack"
           description="Tools, languages, and hardware platforms I work with regularly."
         />
-        <h2 id="skills-heading" className="sr-only">
-          Technical Skills and Technology Stack
-        </h2>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {portfolio.skills.map((group) => {

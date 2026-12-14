@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 interface SectionHeaderProps {
   index: string;
   title: string;
+  headingId?: string;
   description?: string;
   className?: string;
 }
@@ -10,6 +11,7 @@ interface SectionHeaderProps {
 export function SectionHeader({
   index,
   title,
+  headingId,
   description,
   className,
 }: SectionHeaderProps) {
@@ -21,7 +23,10 @@ export function SectionHeader({
         </span>
         <span className="h-px w-8 bg-[#1E2028]" aria-hidden="true" />
       </div>
-      <h2 className="font-display text-2xl font-bold tracking-tight text-[#F4F4F6] sm:text-3xl">
+      <h2
+        id={headingId}
+        className="font-display text-2xl font-bold tracking-tight text-[#F4F4F6] sm:text-3xl"
+      >
         {title}
       </h2>
       {description && (

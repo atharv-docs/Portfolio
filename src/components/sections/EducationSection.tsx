@@ -12,12 +12,10 @@ export function EducationSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="07"
+          headingId="education-heading"
           title="Education"
           description="Academic foundation in computer science, artificial intelligence, and competitive mathematics."
         />
-        <h2 id="education-heading" className="sr-only">
-          Education
-        </h2>
 
         <div className="grid gap-4">
           {portfolio.education.map((edu) => (

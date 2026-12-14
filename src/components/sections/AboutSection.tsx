@@ -11,12 +11,10 @@ export function AboutSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="02"
+          headingId="about-heading"
           title="About"
           description={portfolio.about.lead}
         />
-        <h2 id="about-heading" className="sr-only">
-          About Atharv Gupta
-        </h2>
 
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-5 text-sm leading-relaxed text-[#9CA3AF] sm:text-base lg:col-span-8">
