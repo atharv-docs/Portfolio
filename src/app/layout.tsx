@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Archivo_Black, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
-import { TerminalDrawer } from "@/components/terminal/TerminalDrawer";
 import { TerminalProvider } from "@/components/terminal/TerminalProvider";
 import { CrtShaderCanvas } from "@/components/webgl/CrtShaderCanvas";
 import { portfolio } from "@/data/portfolio";
@@ -67,7 +66,6 @@ export default function RootLayout({
             <CrtShaderCanvas />
             <Navbar />
             <main className="relative z-10">{children}</main>
-            <TerminalDrawer />
           </SmoothScrollProvider>
         </TerminalProvider>
       </body>

@@ -5,7 +5,6 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -15,10 +14,6 @@ const INTRO_REPLAY_KEY = "portfolio_intro_replay";
 const INTRO_EVENT = "portfolio:intro-change";
 
 interface TerminalUIContextValue {
-  drawerOpen: boolean;
-  openDrawer: () => void;
-  closeDrawer: () => void;
-  toggleDrawer: () => void;
   introOpen: boolean;
   closeIntro: () => void;
   replayIntro: () => void;
@@ -48,7 +43,6 @@ function getIntroServerSnapshot(): boolean {
 }
 
 export function TerminalProvider({ children }: { children: ReactNode }) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const introOpen = useSyncExternalStore(
     subscribeIntro,
     getIntroSnapshot,
@@ -58,14 +52,6 @@ export function TerminalProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     delete document.documentElement.dataset.intro;
   }, []);
-
-  const openDrawer = useCallback(() => {
-    if (!introOpen) setDrawerOpen(true);
-  }, [introOpen]);
-  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
-  const toggleDrawer = useCallback(() => {
-    if (!introOpen) setDrawerOpen((prev) => !prev);
-  }, [introOpen]);
 
   const closeIntro = useCallback(() => {
     if (typeof window !== "undefined") {
@@ -83,49 +69,11 @@ export function TerminalProvider({ children }: { children: ReactNode }) {
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       window.dispatchEvent(new Event(INTRO_EVENT));
     }
-    setDrawerOpen(false);
   }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (introOpen) return;
-
-      const target = event.target as HTMLElement | null;
-      const isTypingField =
-        target?.tagName === "INPUT" ||
-        target?.tagName === "TEXTAREA" ||
-        target?.isContentEditable;
-
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setDrawerOpen((prev) => !prev);
-        return;
-      }
-
-      if (event.key === "`" && !event.metaKey && !event.ctrlKey && !event.altKey) {
-        if (isTypingField) return;
-        event.preventDefault();
-        setDrawerOpen((prev) => !prev);
-        return;
-      }
-
-      if (event.key === "Escape" && drawerOpen) {
-        event.preventDefault();
-        setDrawerOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [drawerOpen, introOpen]);
 
   return (
     <TerminalUIContext.Provider
       value={{
-        drawerOpen,
-        openDrawer,
-        closeDrawer,
-        toggleDrawer,
         introOpen,
         closeIntro,
         replayIntro,

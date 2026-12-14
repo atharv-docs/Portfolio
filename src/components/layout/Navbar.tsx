@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, Terminal, X } from "lucide-react";
-import { useTerminalUI } from "@/components/terminal/TerminalProvider";
+import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Index", href: "/#index" },
@@ -15,7 +14,6 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { openDrawer } = useTerminalUI();
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 h-14 border-b border-white/[0.08] bg-[#070709]/85 backdrop-blur-md">
@@ -39,17 +37,6 @@ export function Navbar() {
               </Link>
             ))}
           </nav>
-
-          <button
-            type="button"
-            onClick={openDrawer}
-            aria-label="Open interactive terminal"
-            title="Open shell (` or Cmd/Ctrl+K)"
-            className="pressable hidden h-8 items-center gap-1.5 border border-white/[0.12] bg-[#0B0B0E] px-2.5 font-mono text-xs text-[#A0A0AB] hover:border-white/25 hover:text-[#F5F5F7] md:inline-flex"
-          >
-            <Terminal className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span>Shell</span>
-          </button>
 
           <button
             type="button"
@@ -80,17 +67,6 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                openDrawer();
-              }}
-              className="mt-1 flex items-center gap-2 border-t border-white/[0.08] pt-3 text-left font-mono text-xs text-[#F5F5F7]"
-            >
-              <Terminal className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Open Shell</span>
-            </button>
           </nav>
         </div>
       )}

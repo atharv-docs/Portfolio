@@ -7,7 +7,7 @@ import { useTerminalUI } from "@/components/terminal/TerminalProvider";
 
 export function Footer() {
   const pathname = usePathname();
-  const { replayIntro, openDrawer } = useTerminalUI();
+  const { replayIntro } = useTerminalUI();
 
   return (
     <footer className="border-t border-white/[0.08] bg-[#0F0F11]">
@@ -41,13 +41,6 @@ export function Footer() {
           >
             Email
           </a>
-          <button
-            type="button"
-            onClick={openDrawer}
-            className="font-mono text-[11px] transition-colors hover:text-[#ECECEF]"
-          >
-            [ TERMINAL ]
-          </button>
           {pathname === "/" ? (
             <button
               type="button"
