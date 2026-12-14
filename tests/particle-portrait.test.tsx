@@ -1,18 +1,18 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ParticlePortrait } from "@/components/ui/ParticlePortrait";
+import { GrainDissolve } from "@/components/ui/grain-dissolve";
 
-describe("ParticlePortrait interactive canvas", () => {
-  it("renders canvas and handles pointer move/leave without errors", () => {
+describe("GrainDissolve portrait component", () => {
+  it("renders accessible role, fallback image, and canvas and handles pointer interaction", () => {
     const { container } = render(
-      <ParticlePortrait src="/images/atharv-hero.webp" alt="Atharv Gupta" />
+      <GrainDissolve src="/images/atharv-hero.webp" alt="Atharv Gupta" mode="photo" />
     );
 
+    expect(screen.getByRole("img", { name: "Atharv Gupta" })).toBeInTheDocument();
     const canvas = container.querySelector("canvas");
     expect(canvas).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Atharv Gupta" })).toBeInTheDocument();
 
-    fireEvent.pointerMove(canvas!, { clientX: 120, clientY: 120 });
-    fireEvent.pointerLeave(canvas!);
+    fireEvent.pointerMove(window, { clientX: 120, clientY: 120 });
+    fireEvent.pointerDown(window, { clientX: 120, clientY: 120 });
   });
 });

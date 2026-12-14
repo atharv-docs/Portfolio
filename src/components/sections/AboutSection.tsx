@@ -1,17 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { portfolio } from "@/data/portfolio";
-import { ParticlePortrait } from "@/components/ui/ParticlePortrait";
+import { GrainDissolve } from "@/components/ui/grain-dissolve";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [portraitErr, setPortraitErr] = useState(false);
 
   useGSAP(
     () => {
@@ -50,7 +49,7 @@ export function AboutSection() {
         </div>
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="about-reveal space-y-8 lg:col-span-8">
+          <div className="about-reveal space-y-8 lg:col-span-7">
             <h2
               id="about-heading"
               className="max-w-3xl text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F5F7] sm:text-5xl"
@@ -70,7 +69,6 @@ export function AboutSection() {
               </p>
             </div>
 
-            {/* Clean Typographic Skill Index (no boxes, no pills) */}
             <dl className="grid gap-6 border-t border-white/[0.07] pt-8 sm:grid-cols-2 lg:grid-cols-3">
               {portfolio.skills.map((group) => (
                 <div key={group.category}>
@@ -85,34 +83,31 @@ export function AboutSection() {
             </dl>
           </div>
 
-          <aside className="about-reveal border border-white/[0.08] bg-[#0B0B0E]/90 font-mono text-xs lg:col-span-4">
-            {!portraitErr && (
-              <div className="relative overflow-hidden border-b border-white/[0.08] bg-[#050507]">
-                <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5 text-[11px] text-[#8E8E98]">
-                  <span>CH_00 · Operator</span>
-                  <span className="text-[#22FF66]">Online</span>
-                </div>
-                <div className="relative overflow-hidden bg-[#050507]">
-                  <ParticlePortrait
-                    src={portfolio.identity.portraitPath}
-                    alt={portfolio.identity.name}
-                    onError={() => setPortraitErr(true)}
-                  />
-                  <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-50" />
-                </div>
-              </div>
-            )}
+          <aside className="about-reveal border border-white/[0.08] bg-[#0B0B0E]/90 font-mono text-xs lg:col-span-5">
+            <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5 text-[11px] text-[#8E8E98]">
+              <span>CH_00 · Operator</span>
+              <span className="text-[#686872]">Move through · Click to pulse</span>
+            </div>
 
-            <div className="space-y-4 p-6">
-              <div>
-                <p className="text-[11px] text-[#686872]">Institution</p>
-                <p className="mt-1 text-[#F5F5F7]">
-                  {portfolio.education[0]?.institution}
-                </p>
-                <p className="mt-0.5 text-[#8E8E98]">
-                  {portfolio.education[0]?.degree}
-                </p>
-              </div>
+            <div className="relative h-[440px] w-full overflow-hidden border-b border-white/[0.08] bg-[#050507] sm:h-[520px]">
+              <GrainDissolve
+                src={portfolio.identity.portraitPath}
+                alt={portfolio.identity.name}
+                mode="photo"
+                density={1.35}
+                force={1.15}
+                focus={[0.5, 0.44]}
+              />
+            </div>
+
+            <div className="p-6">
+              <p className="text-[11px] text-[#686872]">Institution</p>
+              <p className="mt-1 text-[#F5F5F7]">
+                {portfolio.education[0]?.institution}
+              </p>
+              <p className="mt-0.5 text-[#8E8E98]">
+                {portfolio.education[0]?.degree}
+              </p>
             </div>
           </aside>
         </div>
