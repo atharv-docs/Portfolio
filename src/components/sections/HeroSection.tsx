@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ArrowDown } from "lucide-react";
 
 gsap.registerPlugin(useGSAP);
 
@@ -10,17 +11,16 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const redGhostRef = useRef<HTMLSpanElement>(null);
   const cyanGhostRef = useRef<HTMLSpanElement>(null);
-  const [frameTick, setFrameTick] = useState(0);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".hero-reveal", {
-          y: 20,
-          duration: 0.75,
+          y: 18,
+          duration: 0.7,
           ease: "power3.out",
-          stagger: 0.09,
+          stagger: 0.08,
           clearProps: "transform",
         });
       });
@@ -34,10 +34,6 @@ export function HeroSection() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (reduced) return;
-
-    const timer = window.setInterval(() => {
-      setFrameTick((prev) => (prev + 1) % 3600);
-    }, 1000);
 
     const onMove = (e: PointerEvent) => {
       const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
@@ -56,30 +52,24 @@ export function HeroSection() {
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener("pointermove", onMove);
-    };
+    return () => window.removeEventListener("pointermove", onMove);
   }, []);
-
-  const mm = String(Math.floor(frameTick / 60)).padStart(2, "0");
-  const ss = String(frameTick % 60).padStart(2, "0");
 
   return (
     <section
       id="index"
       ref={sectionRef}
       aria-label="Hero"
-      className="relative flex min-h-dvh flex-col justify-between overflow-hidden border-b border-white/[0.08] px-4 pt-20 pb-8 sm:px-6 lg:px-10"
+      className="relative flex min-h-dvh flex-col justify-between overflow-hidden border-b border-white/[0.07] px-4 pt-20 pb-8 sm:px-6 lg:px-10"
     >
-      {/* Top Broadcast Telemetry */}
-      <div className="hero-reveal flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-[#A0A0AB]">
+      {/* Top Broadcast Status */}
+      <div className="hero-reveal flex items-center justify-between font-mono text-xs text-[#A0A0AB]">
         <div className="flex items-center gap-2.5">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#22FF66] shadow-[0_0_8px_#22FF66]" />
-          <span>SYS // ONLINE · CH-03 · 60HZ</span>
+          <span className="inline-block h-2 w-2 rounded-full bg-[#22FF66]" />
+          <span>SYS // ONLINE · B.Tech CS &amp; AI</span>
         </div>
-        <span className="hidden tabular-nums text-[#8E8E98] sm:inline">
-          REC 00:{mm}:{ss} · N 28.98° / E 77.09°
+        <span className="hidden text-[#8E8E98] sm:inline">
+          Newton School of Technology
         </span>
       </div>
 
@@ -113,34 +103,38 @@ export function HeroSection() {
           </h1>
         </div>
 
-        {/* Asymmetric Editorial Lower Grid */}
-        <div className="hero-reveal mt-8 grid gap-6 border-t border-white/[0.1] pt-6 lg:grid-cols-12 lg:items-end">
+        {/* Calm Editorial Lower Strip */}
+        <div className="hero-reveal mt-8 grid gap-6 border-t border-white/[0.08] pt-6 lg:grid-cols-12 lg:items-end">
           <p className="max-w-xl text-base font-medium leading-snug tracking-[-0.015em] text-[#F5F5F7] sm:text-xl lg:col-span-7">
             Building at the intersection of AI, engineering and imagination.
           </p>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] tracking-[0.16em] text-[#8E8E98] lg:col-span-5 lg:justify-end">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[#8E8E98] lg:col-span-5 lg:justify-end">
             <a href="#about" className="rgb-hover hover:text-[#F5F5F7]">
-              01 ABOUT
+              01 About
             </a>
             <a href="#projects" className="rgb-hover hover:text-[#F5F5F7]">
-              02 SYSTEMS
+              02 Projects
             </a>
             <a href="#experience" className="rgb-hover hover:text-[#F5F5F7]">
-              03 ARCHIVE
+              03 Archive
             </a>
             <a href="#contact" className="rgb-hover hover:text-[#F5F5F7]">
-              04 SIGNAL
+              04 Contact
             </a>
           </div>
         </div>
       </div>
 
-      {/* Bottom Signal Footer */}
-      <div className="hero-reveal flex items-center justify-between border-t border-white/[0.08] pt-4 font-mono text-[11px] tracking-[0.18em] text-[#8E8E98]">
-        <span>SIGNAL: ANALOG-DIGITAL // RGB STREAK</span>
-        <a href="#about" className="rgb-hover text-[#F5F5F7] hover:text-cyan-300">
-          [ SCROLL ↓ ]
+      {/* Bottom Scroll Cue */}
+      <div className="hero-reveal flex items-center justify-between border-t border-white/[0.07] pt-4 font-mono text-xs text-[#8E8E98]">
+        <span>AI · Robotics · Embedded Systems</span>
+        <a
+          href="#about"
+          className="rgb-hover inline-flex items-center gap-1.5 text-[#F5F5F7] hover:text-cyan-300"
+        >
+          <span>Scroll</span>
+          <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />
         </a>
       </div>
     </section>

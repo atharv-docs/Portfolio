@@ -31,7 +31,7 @@ describe("contact transmission and project detail view", () => {
         <ContactSection hasResumeFile={true} />
       </TerminalProvider>
     );
-    expect(screen.getByRole("link", { name: /resume\.pdf/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^resume$/i })).toHaveAttribute(
       "href",
       "/resume.pdf"
     );

@@ -9,15 +9,15 @@ function SignalPreview({ slug }: { slug: string }) {
   switch (slug) {
     case "beatiq":
       return (
-        <svg viewBox="0 0 240 80" className="h-20 w-full" aria-hidden="true">
+        <svg viewBox="0 0 420 96" className="h-24 w-full" aria-hidden="true">
           <path
-            d="M0 44 H55 L68 44 L76 16 L86 68 L96 28 L104 44 H160 L168 22 L176 58 L184 44 H240"
+            d="M0 52 H90 L108 52 L118 18 L130 80 L142 32 L152 52 H250 L262 24 L274 70 L284 52 H420"
             fill="none"
             stroke="#22FF66"
             strokeWidth="1.5"
           />
           <path
-            d="M0 45 H55 L68 45 L76 17 L86 69 L96 29 L104 45 H160 L168 23 L176 59 L184 45 H240"
+            d="M0 53 H90 L108 53 L118 19 L130 81 L142 33 L152 53 H250 L262 25 L274 71 L284 53 H420"
             fill="none"
             stroke="#00F0FF"
             strokeWidth="0.75"
@@ -111,23 +111,25 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative z-10 border-b border-white/[0.08] bg-[#070709]/85 px-4 py-24 sm:px-6 sm:py-32 lg:px-10"
+      className="relative z-10 border-b border-white/[0.07] bg-[#070709]/88 px-4 py-24 sm:px-6 sm:py-32 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex items-center justify-between border-b border-white/[0.08] pb-4 font-mono text-[11px] tracking-[0.2em] text-[#8E8E98]">
-          <span>02 // DIGITAL DISPLAY PANELS</span>
-          <span>CHANNELS: {String(filtered.length).padStart(2, "0")}</span>
+        <div className="mb-10 flex items-center justify-between border-b border-white/[0.07] pb-4 font-mono text-xs text-[#8E8E98]">
+          <span>02 · Digital Display Panels</span>
+          <span className="tabular-nums">
+            {String(filtered.length).padStart(2, "0")} Systems
+          </span>
         </div>
 
         <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h2
             id="projects-heading"
-            className="font-display text-3xl uppercase tracking-[-0.03em] text-[#F5F5F7] sm:text-5xl"
+            className="text-3xl font-semibold tracking-[-0.03em] text-[#F5F5F7] sm:text-5xl"
           >
-            Selected Systems &amp; Prototypes
+            Selected systems &amp; prototypes
           </h2>
 
-          <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+          <div className="flex flex-wrap gap-1.5 font-mono text-xs">
             {PROJECT_CATEGORIES.map((category) => {
               const active = selected === category;
               return (
@@ -136,10 +138,10 @@ export function ProjectsSection() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelected(category)}
-                  className={`pressable border px-2.5 py-1 uppercase tracking-wider transition-colors ${
+                  className={`pressable border px-3 py-1.5 transition-colors ${
                     active
-                      ? "border-cyan-400 bg-cyan-400/10 text-[#F5F5F7]"
-                      : "border-white/[0.1] bg-[#0B0B0E] text-[#8E8E98] hover:text-[#F5F5F7]"
+                      ? "border-cyan-400/80 bg-cyan-400/10 text-[#F5F5F7]"
+                      : "border-white/[0.08] bg-[#0B0B0E] text-[#8E8E98] hover:text-[#F5F5F7]"
                   }`}
                 >
                   {category}
@@ -150,51 +152,52 @@ export function ProjectsSection() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project, idx) => (
-            <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              className="group relative flex flex-col justify-between overflow-hidden border border-white/[0.12] bg-[#0B0B0E]/95 p-5 transition-colors duration-200 hover:border-cyan-400/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              <div
-                aria-hidden="true"
-                className="crt-scanlines pointer-events-none absolute inset-0 opacity-40 transition-opacity group-hover:opacity-75"
-              />
+          {filtered.map((project, idx) => {
+            const isLead = idx === 0 && selected === "All";
+            return (
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className={`group relative flex flex-col justify-between overflow-hidden border border-white/[0.09] bg-[#0B0B0E]/95 transition-colors duration-200 hover:border-cyan-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                  isLead ? "md:col-span-2" : ""
+                }`}
+              >
+                {/* Top Signal Screen (no nested border box—flush to panel edges) */}
+                <div>
+                  <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-3 font-mono text-xs text-[#8E8E98]">
+                    <span>CH_{String(idx + 1).padStart(2, "0")}</span>
+                    <span className="inline-flex items-center gap-1 text-[#686872] transition-colors group-hover:text-cyan-300">
+                      <span>Inspect</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    </span>
+                  </div>
 
-              <div className="relative z-10">
-                <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[#8E8E98]">
-                  <span>CH_{String(idx + 1).padStart(2, "0")}</span>
-                  <span className="inline-flex items-center gap-1 text-[10px] text-[#686872] transition-colors group-hover:text-cyan-300">
-                    <span>INSPECT</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  </span>
+                  <div className="relative border-b border-white/[0.07] bg-[#050507] px-5 py-6">
+                    <SignalPreview slug={project.slug} />
+                    <div
+                      aria-hidden="true"
+                      className="crt-scanlines pointer-events-none absolute inset-0 opacity-45 transition-opacity group-hover:opacity-75"
+                    />
+                  </div>
                 </div>
 
-                <div className="my-4 border border-white/[0.08] bg-[#050507] p-3 transition-colors group-hover:border-white/20">
-                  <SignalPreview slug={project.slug} />
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <h3 className="rgb-hover text-xl font-semibold tracking-tight text-[#F5F5F7] sm:text-2xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#A0A0AB]">
+                      {project.summary}
+                    </p>
+                  </div>
+
+                  <p className="mt-6 border-t border-white/[0.07] pt-4 font-mono text-xs text-[#8E8E98]">
+                    {project.techStack.join(" · ")}
+                  </p>
                 </div>
-
-                <h3 className="rgb-hover font-display text-2xl tracking-tight text-[#F5F5F7]">
-                  {project.title}
-                </h3>
-
-                <p className="mt-2 text-sm leading-relaxed text-[#A0A0AB]">
-                  {project.summary}
-                </p>
-              </div>
-
-              <div className="relative z-10 mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-4 font-mono text-[10px] tracking-wider text-[#8E8E98]">
-                {project.techStack.map((tag) => (
-                  <span
-                    key={tag}
-                    className="border border-white/[0.1] bg-[#070709] px-2 py-0.5 uppercase"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
