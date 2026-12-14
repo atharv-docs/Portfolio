@@ -91,16 +91,16 @@ export function HeroSection({
         {/* z-10 Mid-Layer: Monumental Display Typography */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 select-none px-4 sm:px-6 lg:px-8"
+          className="pointer-events-none absolute inset-x-0 top-12 z-10 select-none px-4 sm:px-6 md:top-1/2 md:-translate-y-1/2 lg:px-8"
         >
           {/* Desktop / Tablet: single monumental edge-to-edge lockup */}
-          <div className="hidden md:flex w-full items-center justify-between font-display text-[clamp(4.4rem,10.6vw,9.75rem)] font-extrabold leading-[0.88] tracking-[-0.04em] text-[#F4F4F6]">
+          <div className="hidden md:flex w-full items-center justify-between gap-8 font-display text-[clamp(3.2rem,8.1vw,7.4rem)] font-extrabold leading-[0.9] tracking-[-0.03em] text-[#F4F4F6]">
             <span className="hero-backdrop-word">ATHARV</span>
             <span className="hero-backdrop-word">GUPTA</span>
           </div>
 
-          {/* Mobile: clean stacked layout preventing horizontal overflow */}
-          <div className="flex flex-col items-center text-center md:hidden font-display text-[clamp(3.25rem,17vw,5.25rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-[#F4F4F6]">
+          {/* Mobile: clean stacked layout framing the portrait without horizontal overflow */}
+          <div className="flex flex-col items-center text-center md:hidden font-display text-[clamp(3.1rem,16.5vw,4.6rem)] font-extrabold leading-[0.88] tracking-[-0.03em] text-[#F4F4F6]">
             <span className="hero-backdrop-word">ATHARV</span>
             <span className="hero-backdrop-word">GUPTA</span>
           </div>
@@ -165,7 +165,7 @@ export function HeroSection({
       <div className="border-t border-[#1E2028] bg-[#0B0B0D]">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="hero-strip-item space-y-4 lg:col-span-7">
+            <div className="hero-strip-item min-w-0 space-y-4 lg:col-span-7">
               <h1 className="sr-only">
                 {portfolio.identity.name} — {portfolio.identity.role}
               </h1>
@@ -177,7 +177,7 @@ export function HeroSection({
               </p>
             </div>
 
-            <div className="hero-strip-item flex flex-col gap-4 lg:col-span-5 lg:items-end">
+            <div className="hero-strip-item min-w-0 flex flex-col gap-4 lg:col-span-5 lg:items-end">
               {/* Availability & Currently Exploring Ticker */}
               <div className="flex w-full flex-col gap-2.5 lg:items-end">
                 {portfolio.identity.availability.active && (
