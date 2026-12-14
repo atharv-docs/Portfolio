@@ -168,7 +168,7 @@ Categories for filter tabs: `'All' | 'AI/ML' | 'Hardware & Robotics' | 'Web Deve
 
 Each project object stores: `slug`, `title`, `summary`, `categories`, `techStack` (only explicitly stated technologies/domains), `overview`, `problemStatement: string | null`, `solution: string | null`, `architecture: string | null`, `developmentProcess: string | null`, `screenshots: { src: string; alt: string }[]` (initially `[]` -> clean placeholder gallery frames), and `links: { github: string | null; demo: string | null; docs: string | null }` (cleanly hidden or labeled `"Coming Soon"` when `null`).
 
-1. **`beatiq-heart-guard-glove`** — **BeatIQ / Heart Guard Glove**
+1. **`beatiq`** — **BeatIQ / Heart Guard Glove**
    - Categories: `['AI/ML', 'Hardware & Robotics', 'IoT']`
    - Summary / Overview: An AI and IoT-based wearable health monitoring system focused on preventive healthcare (also recognized with a Special Award at IEEE YESIST12 2024).
    - Stated Stack Tags: `['AI/ML', 'IoT', 'Wearable Sensors']`
