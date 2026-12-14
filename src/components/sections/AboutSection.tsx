@@ -95,15 +95,15 @@ export function AboutSection() {
                 src={portfolio.identity.portraitPath}
                 alt={portfolio.identity.name}
                 crossOrigin="anonymous"
-                className="absolute inset-0 size-full object-cover object-top"
+                className="absolute inset-0 size-full object-cover object-top grayscale contrast-115"
               />
               <AsciiInk
                 image={portfolio.identity.portraitPath}
                 colors={["#5c5c68", "#00F0FF", "#ffffff"]}
                 ground="#070709"
-                cell={10}
-                reach={7}
-                trail={0.78}
+                cell={8}
+                reach={3}
+                trail={0.55}
                 sweep={0.35}
               />
             </div>
