@@ -62,18 +62,13 @@ export function HeroSection() {
       aria-label="Hero"
       className="relative flex min-h-dvh flex-col justify-between overflow-hidden border-b border-white/[0.07] px-4 pt-20 pb-8 sm:px-6 lg:px-10"
     >
-      {/* Top Broadcast Status */}
       <div className="hero-reveal flex items-center justify-between font-mono text-xs text-[#A0A0AB]">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#22FF66]" />
-          <span>SYS // ONLINE · B.Tech CS &amp; AI</span>
-        </div>
+        <span>B.Tech CS &amp; AI</span>
         <span className="hidden text-[#8E8E98] sm:inline">
           Newton School of Technology
         </span>
       </div>
 
-      {/* Massive Oversized Editorial Broadcast Typography */}
       <div className="my-auto flex flex-col justify-center py-10">
         <div className="hero-reveal relative w-full select-none">
           <span
@@ -103,35 +98,16 @@ export function HeroSection() {
           </h1>
         </div>
 
-        {/* Calm Editorial Lower Strip */}
-        <div className="hero-reveal mt-8 grid gap-6 border-t border-white/[0.08] pt-6 lg:grid-cols-12 lg:items-end">
-          <p className="max-w-xl text-base font-medium leading-snug tracking-[-0.015em] text-[#F5F5F7] sm:text-xl lg:col-span-7">
-            Building at the intersection of AI, engineering and imagination.
-          </p>
-
-          <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[#8E8E98] lg:col-span-5 lg:justify-end">
-            <a href="#about" className="rgb-hover hover:text-[#F5F5F7]">
-              01 About
-            </a>
-            <a href="#projects" className="rgb-hover hover:text-[#F5F5F7]">
-              02 Projects
-            </a>
-            <a href="#experience" className="rgb-hover hover:text-[#F5F5F7]">
-              03 Archive
-            </a>
-            <a href="#contact" className="rgb-hover hover:text-[#F5F5F7]">
-              04 Contact
-            </a>
-          </div>
-        </div>
+        <p className="hero-reveal mt-8 max-w-xl border-t border-white/[0.08] pt-6 text-base font-medium leading-snug tracking-[-0.015em] text-[#F5F5F7] sm:text-xl">
+          Building at the intersection of AI, engineering and imagination.
+        </p>
       </div>
 
-      {/* Bottom Scroll Cue */}
       <div className="hero-reveal flex items-center justify-between border-t border-white/[0.07] pt-4 font-mono text-xs text-[#8E8E98]">
         <span>AI · Robotics · Embedded Systems</span>
         <a
           href="#about"
-          className="rgb-hover inline-flex items-center gap-1.5 text-[#F5F5F7] hover:text-cyan-300"
+          className="inline-flex items-center gap-1.5 text-[#F5F5F7] transition-colors hover:text-white"
         >
           <span>Scroll</span>
           <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />

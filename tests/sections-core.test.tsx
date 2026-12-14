@@ -28,7 +28,7 @@ describe("redesigned portfolio sections", () => {
     expect(
       screen.getByText("Building at the intersection of AI, engineering and imagination.")
     ).toBeInTheDocument();
-    expect(screen.getByText(/SYS \/\/ ONLINE/i)).toBeInTheDocument();
+    expect(screen.getByText(/B\.Tech CS & AI/i)).toBeInTheDocument();
   });
 
   it("renders About section with exact editorial copy", () => {

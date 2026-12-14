@@ -62,20 +62,6 @@ html[data-intro="pending"] body::before {
   transform: scale(0.97);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .rgb-hover {
-    transition:
-      text-shadow 180ms var(--ease-out),
-      color 180ms var(--ease-out),
-      border-color 180ms var(--ease-out);
-  }
-  .rgb-hover:hover {
-    text-shadow:
-      -2px 0 0 rgba(255, 42, 42, 0.72),
-      2px 0 0 rgba(0, 240, 255, 0.72);
-  }
-}
-
 .crt-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
@@ -101,11 +87,5 @@ html[data-intro="pending"] body::before {
   }
   to {
     transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rgb-hover:hover {
-    text-shadow: none;
   }
 }

@@ -6,11 +6,11 @@ import { Menu, Terminal, X } from "lucide-react";
 import { useTerminalUI } from "@/components/terminal/TerminalProvider";
 
 const NAV_LINKS = [
-  { label: "INDEX", href: "/#index" },
-  { label: "ABOUT", href: "/#about" },
-  { label: "PROJECTS", href: "/#projects" },
-  { label: "EXPERIENCE", href: "/#experience" },
-  { label: "CONTACT", href: "/#contact" },
+  { label: "Index", href: "/#index" },
+  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export function Navbar() {
@@ -18,13 +18,13 @@ export function Navbar() {
   const { openDrawer } = useTerminalUI();
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 h-14 border-b border-white/[0.08] bg-[#070709]/80 backdrop-blur-md">
+    <header className="fixed top-0 inset-x-0 z-40 h-14 border-b border-white/[0.08] bg-[#070709]/85 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link
           href="/#index"
-          className="rgb-hover font-mono text-xs tracking-[0.22em] text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="text-sm font-medium tracking-tight text-[#F5F5F7] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
-          ATHARV // 00
+          Atharv Gupta
         </Link>
 
         <div className="flex items-center gap-6">
@@ -33,7 +33,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rgb-hover font-mono text-[11px] tracking-[0.18em] text-[#A0A0AB] transition-colors hover:text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="text-xs text-[#A0A0AB] transition-colors hover:text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 {item.label}
               </Link>
@@ -45,10 +45,10 @@ export function Navbar() {
             onClick={openDrawer}
             aria-label="Open interactive terminal"
             title="Open shell (` or Cmd/Ctrl+K)"
-            className="pressable hidden h-8 items-center gap-1.5 border border-white/15 bg-[#0B0B0E]/80 px-2.5 font-mono text-[11px] text-[#A0A0AB] hover:border-cyan-400/60 hover:text-[#F5F5F7] md:inline-flex"
+            className="pressable hidden h-8 items-center gap-1.5 border border-white/[0.12] bg-[#0B0B0E] px-2.5 font-mono text-xs text-[#A0A0AB] hover:border-white/25 hover:text-[#F5F5F7] md:inline-flex"
           >
-            <Terminal className="h-3.5 w-3.5 text-cyan-400" strokeWidth={1.5} />
-            <span>SHELL</span>
+            <Terminal className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>Shell</span>
           </button>
 
           <button
@@ -56,7 +56,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="pressable inline-flex h-8 w-8 items-center justify-center border border-white/15 text-[#A0A0AB] hover:text-[#F5F5F7] md:hidden"
+            className="pressable inline-flex h-8 w-8 items-center justify-center border border-white/[0.12] text-[#A0A0AB] hover:text-[#F5F5F7] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" strokeWidth={1.5} />
@@ -75,7 +75,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="font-mono text-xs tracking-[0.18em] text-[#A0A0AB] hover:text-[#F5F5F7]"
+                className="text-sm text-[#A0A0AB] hover:text-[#F5F5F7]"
               >
                 {item.label}
               </Link>
@@ -86,10 +86,10 @@ export function Navbar() {
                 setMobileOpen(false);
                 openDrawer();
               }}
-              className="mt-1 flex items-center gap-2 border-t border-white/[0.08] pt-3 text-left font-mono text-xs tracking-[0.18em] text-cyan-300"
+              className="mt-1 flex items-center gap-2 border-t border-white/[0.08] pt-3 text-left font-mono text-xs text-[#F5F5F7]"
             >
               <Terminal className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>OPEN SHELL</span>
+              <span>Open Shell</span>
             </button>
           </nav>
         </div>

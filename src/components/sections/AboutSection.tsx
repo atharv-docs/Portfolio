@@ -40,24 +40,19 @@ export function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative z-10 border-b border-white/[0.07] bg-[#070709]/88 px-4 py-24 backdrop-blur-[2px] sm:px-6 sm:py-32 lg:px-10"
+      className="relative z-10 border-b border-white/[0.07] bg-[#070709] px-4 py-24 sm:px-6 sm:py-32 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="about-reveal mb-12 flex items-center justify-between border-b border-white/[0.07] pb-4 font-mono text-xs text-[#8E8E98]">
-          <span>01 · About</span>
-          <span>{portfolio.identity.name}</span>
-        </div>
-
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="about-reveal space-y-8 lg:col-span-7">
             <h2
               id="about-heading"
-              className="max-w-3xl text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F5F7] sm:text-5xl"
+              className="text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F5F7] sm:text-5xl"
             >
-              Connecting software, intelligence, and the physical world.
+              About
             </h2>
 
-            <div className="max-w-[62ch] space-y-5 text-base leading-[1.68] text-[#A0A0AB] sm:text-lg">
+            <div className="max-w-[60ch] space-y-5 text-base leading-[1.68] text-[#A0A0AB] sm:text-lg">
               <p>
                 I&apos;m Atharv, a Computer Science and Artificial Intelligence student
                 interested in building things that connect software, intelligence
@@ -83,12 +78,7 @@ export function AboutSection() {
             </dl>
           </div>
 
-          <aside className="about-reveal border border-white/[0.08] bg-[#0B0B0E]/90 font-mono text-xs lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5 text-[11px] text-[#8E8E98]">
-              <span>CH_00 · Operator</span>
-              <span className="text-[#686872]">Move cursor across photo</span>
-            </div>
-
+          <aside className="about-reveal border border-white/[0.08] bg-[#0B0B0E] font-mono text-xs lg:col-span-5">
             <div className="relative h-[460px] w-full overflow-hidden border-b border-white/[0.08] bg-[#070709] sm:h-[540px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -108,14 +98,18 @@ export function AboutSection() {
               />
             </div>
 
-            <div className="p-6">
-              <p className="text-[11px] text-[#686872]">Institution</p>
-              <p className="mt-1 text-[#F5F5F7]">
-                {portfolio.education[0]?.institution}
-              </p>
-              <p className="mt-0.5 text-[#8E8E98]">
-                {portfolio.education[0]?.degree}
-              </p>
+            <div className="flex items-center justify-between gap-4 p-5">
+              <div>
+                <p className="text-[#F5F5F7]">
+                  {portfolio.education[0]?.institution}
+                </p>
+                <p className="mt-0.5 text-[#8E8E98]">
+                  {portfolio.education[0]?.degree}
+                </p>
+              </div>
+              <span className="shrink-0 text-[11px] text-[#686872]">
+                Move cursor across photo
+              </span>
             </div>
           </aside>
         </div>
