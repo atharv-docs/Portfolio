@@ -60,7 +60,7 @@ function TVBootOverlay({ closeIntro }: { closeIntro: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="Television signal boot sequence"
-      className={`fixed inset-0 z-100 flex h-dvh w-full flex-col justify-between bg-[#050507] p-6 font-mono text-[#F5F5F7] transition-opacity duration-200 sm:p-10 ${
+      className={`fixed inset-0 z-[100] flex h-dvh w-full flex-col justify-between bg-[#050507] p-6 font-mono text-[#F5F5F7] transition-opacity duration-200 sm:p-10 ${
         fading ? "opacity-0" : "opacity-100"
       }`}
     >
@@ -71,20 +71,20 @@ function TVBootOverlay({ closeIntro }: { closeIntro: () => void }) {
         <button
           type="button"
           onClick={closeIntro}
-          className="rgb-hover border border-white/20 px-2.5 py-1 text-[11px] text-[#F5F5F7] hover:border-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="pressable border border-white/20 px-2.5 py-1 text-[11px] text-[#F5F5F7] hover:border-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
           [ SKIP ]
         </button>
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-md space-y-2 border-l border-cyan-400/60 pl-4">
+      <div className="relative z-10 mx-auto w-full max-w-md space-y-2 border border-white/[0.12] bg-[#070709] p-5">
         {BOOT_STEPS.slice(0, stepCount).map((step) => (
           <p key={step.line} className="text-xs tracking-[0.16em] text-[#ECECEF]">
             {step.line}
           </p>
         ))}
         <div className="mt-3 h-[2px] w-full overflow-hidden bg-white/10">
-          <div className="h-full w-full origin-left animate-[bootProgress_1.4s_ease-out_forwards] bg-gradient-to-r from-emerald-400 via-cyan-400 to-fuchsia-500" />
+          <div className="h-full w-full origin-left animate-[bootProgress_1.4s_ease-out_forwards] bg-[#F5F5F7]" />
         </div>
       </div>
 

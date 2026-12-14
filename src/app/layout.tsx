@@ -65,7 +65,7 @@ export default function RootLayout({
           <SmoothScrollProvider>
             <CrtShaderCanvas />
             <Navbar />
-            <main className="relative z-10">{children}</main>
+            <main className="relative">{children}</main>
           </SmoothScrollProvider>
         </TerminalProvider>
       </body>
