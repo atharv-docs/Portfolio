@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { portfolio } from "@/data/portfolio";
+import { ParticlePortrait } from "@/components/ui/ParticlePortrait";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -92,17 +92,13 @@ export function AboutSection() {
                   <span>CH_00 · Operator</span>
                   <span className="text-[#22FF66]">Online</span>
                 </div>
-                <div className="relative flex h-60 items-end justify-center overflow-hidden bg-[#050507]">
-                  <Image
+                <div className="relative overflow-hidden bg-[#050507]">
+                  <ParticlePortrait
                     src={portfolio.identity.portraitPath}
                     alt={portfolio.identity.name}
-                    width={320}
-                    height={360}
-                    unoptimized
                     onError={() => setPortraitErr(true)}
-                    className="h-56 w-auto object-contain object-bottom grayscale contrast-125"
                   />
-                  <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-60" />
+                  <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-50" />
                 </div>
               </div>
             )}
