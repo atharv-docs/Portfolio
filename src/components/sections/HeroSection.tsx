@@ -78,7 +78,7 @@ export function HeroSection() {
           <span
             ref={redGhostRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 font-display text-[clamp(4.25rem,20vw,18rem)] font-black uppercase leading-[0.86] tracking-[-0.05em] text-[#FF2A2A]/55 mix-blend-screen"
+            className="pointer-events-none absolute inset-0 font-display text-[clamp(4rem,18.5vw,18.5rem)] uppercase leading-[0.82] tracking-[-0.06em] text-[#FF2A2A]/55 mix-blend-screen"
             style={{ transform: "translate3d(-4px, 0, 0)" }}
           >
             ATHARV
@@ -86,13 +86,13 @@ export function HeroSection() {
           <span
             ref={cyanGhostRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 font-display text-[clamp(4.25rem,20vw,18rem)] font-black uppercase leading-[0.86] tracking-[-0.05em] text-[#00F0FF]/55 mix-blend-screen"
+            className="pointer-events-none absolute inset-0 font-display text-[clamp(4rem,18.5vw,18.5rem)] uppercase leading-[0.82] tracking-[-0.06em] text-[#00F0FF]/55 mix-blend-screen"
             style={{ transform: "translate3d(4px, 0, 0)" }}
           >
             ATHARV
           </span>
           <h1
-            className="relative font-display text-[clamp(4.25rem,20vw,18rem)] font-black uppercase leading-[0.86] tracking-[-0.05em] text-[#F5F5F7]"
+            className="relative font-display text-[clamp(4rem,18.5vw,18.5rem)] uppercase leading-[0.82] tracking-[-0.06em] text-[#F5F5F7]"
             style={{
               textShadow:
                 "-3px 0 0 rgba(255,42,42,0.45), 3px 0 0 rgba(0,240,255,0.45), 0 0 28px rgba(34,255,102,0.16)",
@@ -102,7 +102,7 @@ export function HeroSection() {
           </h1>
         </div>
 
-        <p className="hero-reveal mt-6 max-w-2xl text-lg font-medium leading-snug text-[#F5F5F7] sm:text-2xl">
+        <p className="hero-reveal mt-7 max-w-xl text-base font-medium leading-snug tracking-[-0.015em] text-[#F5F5F7] sm:text-xl">
           Building at the intersection of AI, engineering and imagination.
         </p>
       </div>
