@@ -78,7 +78,7 @@ export function AboutSection() {
             </dl>
           </div>
 
-          <aside className="about-reveal border border-white/[0.08] bg-[#0B0B0E] font-mono text-xs lg:col-span-5">
+          <aside className="about-reveal apple-surface overflow-hidden font-mono text-xs lg:col-span-5">
             <div className="relative h-[460px] w-full overflow-hidden border-b border-white/[0.08] bg-[#070709] sm:h-[540px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

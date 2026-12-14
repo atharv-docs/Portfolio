@@ -15,12 +15,12 @@ export function ArchiveSection() {
           Experience &amp; achievements
         </h2>
 
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="apple-surface p-6 sm:p-8 lg:col-span-6">
             <h3 className="mb-4 font-mono text-xs text-[#8E8E98]">
               Experience &amp; Leadership
             </h3>
-            <ol className="divide-y divide-white/[0.07] border-t border-b border-white/[0.07]">
+            <ol className="divide-y divide-white/[0.07]">
               {portfolio.experience.map((exp) => (
                 <li key={exp.id} className="py-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -44,11 +44,11 @@ export function ArchiveSection() {
             </ol>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="apple-surface p-6 sm:p-8 lg:col-span-6">
             <h3 className="mb-4 font-mono text-xs text-[#8E8E98]">
               Hackathons, Olympiads &amp; Honors
             </h3>
-            <div className="divide-y divide-white/[0.07] border-t border-b border-white/[0.07]">
+            <div className="divide-y divide-white/[0.07]">
               {portfolio.achievements.map((item) => (
                 <article key={item.id} className="py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">

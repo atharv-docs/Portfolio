@@ -16,7 +16,7 @@ function DetailSlot({
   content: string | null;
 }) {
   return (
-    <section className="border border-white/[0.08] bg-[#0B0B0E] p-6">
+    <section className="apple-surface p-6">
       <h2 className="text-lg font-semibold tracking-tight text-[#F5F5F7]">
         {title}
       </h2>
@@ -85,7 +85,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
             <DetailSlot title="Architecture" content={project.architecture} />
             <DetailSlot title="Development Process" content={project.developmentProcess} />
 
-            <section className="border border-white/[0.08] bg-[#0B0B0E] p-6">
+            <section className="apple-surface p-6">
               <h2 className="text-lg font-semibold tracking-tight text-[#F5F5F7]">
                 Screenshots Gallery
               </h2>
@@ -134,7 +134,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </div>
 
           <aside className="space-y-4 lg:col-span-4">
-            <section className="border border-white/[0.08] bg-[#0B0B0E] p-6">
+            <section className="apple-surface p-6">
               <h2 className="text-base font-semibold tracking-tight text-[#F5F5F7]">
                 Technology Stack
               </h2>
@@ -143,7 +143,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               </p>
             </section>
 
-            <section className="border border-white/[0.08] bg-[#0B0B0E] p-6">
+            <section className="apple-surface p-6">
               <h2 className="text-base font-semibold tracking-tight text-[#F5F5F7]">
                 Relevant Links
               </h2>

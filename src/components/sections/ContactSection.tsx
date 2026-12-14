@@ -40,7 +40,7 @@ export function ContactSection({ hasResumeFile = false }: { hasResumeFile?: bool
         <div className="mt-10 flex flex-wrap items-center gap-3 font-mono text-xs">
           <a
             href={`mailto:${portfolio.identity.email}`}
-            className="pressable inline-flex items-center gap-2 border border-white/25 bg-[#F5F5F7] px-4 py-2.5 font-medium text-[#050507] hover:bg-white"
+            className="pressable inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] px-5 py-2.5 font-medium text-[#070709] shadow-[0_1px_12px_rgba(255,255,255,0.12)] hover:bg-white"
           >
             <Mail className="h-4 w-4" strokeWidth={1.5} />
             <span>{portfolio.identity.email}</span>
@@ -49,7 +49,7 @@ export function ContactSection({ hasResumeFile = false }: { hasResumeFile?: bool
           <button
             type="button"
             onClick={handleCopy}
-            className="pressable inline-flex items-center gap-1.5 border border-white/[0.12] bg-[#0B0B0E] px-3.5 py-2.5 text-[#F5F5F7] hover:border-white/25"
+            className="apple-glass pressable inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] px-4 py-2.5 text-[#F5F5F7] hover:border-white/25"
           >
             {copied ? (
               <>
@@ -68,7 +68,7 @@ export function ContactSection({ hasResumeFile = false }: { hasResumeFile?: bool
             href={portfolio.identity.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="pressable inline-flex items-center gap-1.5 border border-white/[0.12] bg-[#0B0B0E] px-3.5 py-2.5 text-[#F5F5F7] hover:border-white/25"
+            className="apple-glass pressable inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] px-4 py-2.5 text-[#F5F5F7] hover:border-white/25"
           >
             <GitHubIcon className="h-4 w-4 text-[#8E8E98]" />
             <span>GitHub</span>
@@ -79,7 +79,7 @@ export function ContactSection({ hasResumeFile = false }: { hasResumeFile?: bool
             href={portfolio.identity.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="pressable inline-flex items-center gap-1.5 border border-white/[0.12] bg-[#0B0B0E] px-3.5 py-2.5 text-[#F5F5F7] hover:border-white/25"
+            className="apple-glass pressable inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] px-4 py-2.5 text-[#F5F5F7] hover:border-white/25"
           >
             <LinkedInIcon className="h-4 w-4 text-[#8E8E98]" />
             <span>LinkedIn</span>
@@ -90,7 +90,7 @@ export function ContactSection({ hasResumeFile = false }: { hasResumeFile?: bool
             <a
               href={portfolio.identity.resumePath}
               download
-              className="pressable inline-flex items-center gap-1.5 border border-white/[0.12] bg-[#0B0B0E] px-3.5 py-2.5 text-[#F5F5F7] hover:border-white/25"
+              className="apple-glass pressable inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] px-4 py-2.5 text-[#F5F5F7] hover:border-white/25"
             >
               <Download className="h-4 w-4 text-[#8E8E98]" strokeWidth={1.5} />
               <span>Resume</span>
@@ -100,7 +100,7 @@ export function ContactSection({ hasResumeFile = false }: { hasResumeFile?: bool
               type="button"
               disabled
               aria-disabled="true"
-              className="inline-flex cursor-not-allowed items-center gap-1.5 border border-white/[0.07] bg-[#0B0B0E] px-3.5 py-2.5 text-[#686872]"
+              className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/[0.07] bg-[#0B0B0E] px-4 py-2.5 text-[#686872]"
             >
               <Download className="h-4 w-4" strokeWidth={1.5} />
               <span>Resume (Pending)</span>

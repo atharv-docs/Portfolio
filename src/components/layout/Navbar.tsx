@@ -16,7 +16,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 h-14 border-b border-white/[0.08] bg-[#070709]/85 backdrop-blur-md">
+    <header className="apple-glass fixed top-0 inset-x-0 z-40 h-14 border-b border-white/[0.08]">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link
           href="/#index"
@@ -26,12 +26,12 @@ export function Navbar() {
         </Link>
 
         <div className="flex items-center gap-6">
-          <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-xs text-[#A0A0AB] transition-colors hover:text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="rounded-full px-3 py-1.5 text-xs text-[#A0A0AB] transition-colors hover:bg-white/[0.07] hover:text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 {item.label}
               </Link>
@@ -43,7 +43,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="pressable inline-flex h-8 w-8 items-center justify-center border border-white/[0.12] text-[#A0A0AB] hover:text-[#F5F5F7] md:hidden"
+            className="pressable inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.12] text-[#A0A0AB] hover:text-[#F5F5F7] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" strokeWidth={1.5} />
