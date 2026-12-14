@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { portfolio } from "@/data/portfolio";
+import { PROJECT_CATEGORIES, portfolio, type ProjectCategory } from "@/data/portfolio";
 
 function SignalPreview({ slug }: { slug: string }) {
   switch (slug) {
@@ -99,6 +100,13 @@ function SignalPreview({ slug }: { slug: string }) {
 }
 
 export function ProjectsSection() {
+  const [selected, setSelected] = useState<ProjectCategory>("All");
+
+  const filtered =
+    selected === "All"
+      ? portfolio.projects
+      : portfolio.projects.filter((p) => p.categories.includes(selected));
+
   return (
     <section
       id="projects"
@@ -108,24 +116,46 @@ export function ProjectsSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex items-center justify-between border-b border-white/[0.08] pb-4 font-mono text-[11px] tracking-[0.2em] text-[#8E8E98]">
           <span>02 // DIGITAL DISPLAY PANELS</span>
-          <span>CHANNELS: {String(portfolio.projects.length).padStart(2, "0")}</span>
+          <span>CHANNELS: {String(filtered.length).padStart(2, "0")}</span>
         </div>
 
-        <h2
-          id="projects-heading"
-          className="mb-12 font-display text-3xl font-black uppercase tracking-[-0.03em] text-[#F5F5F7] sm:text-5xl"
-        >
-          Selected Systems &amp; Prototypes
-        </h2>
+        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <h2
+            id="projects-heading"
+            className="font-display text-3xl uppercase tracking-[-0.03em] text-[#F5F5F7] sm:text-5xl"
+          >
+            Selected Systems &amp; Prototypes
+          </h2>
+
+          <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            {PROJECT_CATEGORIES.map((category) => {
+              const active = selected === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelected(category)}
+                  className={`pressable border px-2.5 py-1 uppercase tracking-wider transition-colors ${
+                    active
+                      ? "border-cyan-400 bg-cyan-400/10 text-[#F5F5F7]"
+                      : "border-white/[0.1] bg-[#0B0B0E] text-[#8E8E98] hover:text-[#F5F5F7]"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {portfolio.projects.map((project, idx) => (
+          {filtered.map((project, idx) => (
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
               className="group relative flex flex-col justify-between overflow-hidden border border-white/[0.12] bg-[#0B0B0E]/95 p-5 transition-colors duration-200 hover:border-cyan-400/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              {/* Subtle CRT scanline overlay inside each panel */}
               <div
                 aria-hidden="true"
                 className="crt-scanlines pointer-events-none absolute inset-0 opacity-40 transition-opacity group-hover:opacity-75"
@@ -134,18 +164,17 @@ export function ProjectsSection() {
               <div className="relative z-10">
                 <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[#8E8E98]">
                   <span>CH_{String(idx + 1).padStart(2, "0")}</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[#8E8E98] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300"
-                    strokeWidth={1.5}
-                  />
+                  <span className="inline-flex items-center gap-1 text-[10px] text-[#686872] transition-colors group-hover:text-cyan-300">
+                    <span>INSPECT</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </span>
                 </div>
 
-                {/* Procedural Visual Preview */}
                 <div className="my-4 border border-white/[0.08] bg-[#050507] p-3 transition-colors group-hover:border-white/20">
                   <SignalPreview slug={project.slug} />
                 </div>
 
-                <h3 className="rgb-hover font-display text-2xl font-bold tracking-tight text-[#F5F5F7]">
+                <h3 className="rgb-hover font-display text-2xl tracking-tight text-[#F5F5F7]">
                   {project.title}
                 </h3>
 
