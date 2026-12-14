@@ -4,7 +4,6 @@ import { Navbar } from "@/components/layout/Navbar";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { TerminalDrawer } from "@/components/terminal/TerminalDrawer";
 import { TerminalProvider } from "@/components/terminal/TerminalProvider";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { CrtShaderCanvas } from "@/components/webgl/CrtShaderCanvas";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
@@ -66,7 +65,6 @@ export default function RootLayout({
         <TerminalProvider>
           <SmoothScrollProvider>
             <CrtShaderCanvas />
-            <CustomCursor />
             <Navbar />
             <main className="relative z-10">{children}</main>
             <TerminalDrawer />
