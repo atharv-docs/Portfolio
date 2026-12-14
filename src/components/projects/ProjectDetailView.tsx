@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, FileText, Globe, Image as ImageIcon } from "lucide-react";
 import type { Project } from "@/data/portfolio";
@@ -119,9 +120,12 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                     key={shot.src}
                     className="overflow-hidden rounded-lg border border-[#1E2028] bg-[#0B0B0D]"
                   >
-                    <img
+                    <Image
                       src={shot.src}
                       alt={shot.alt}
+                      width={800}
+                      height={450}
+                      unoptimized
                       className="aspect-video w-full object-cover"
                     />
                     {shot.caption && (

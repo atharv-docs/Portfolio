@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, GitFork, RefreshCw, Star } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
@@ -42,9 +43,20 @@ export function GitHubSection({ initialSnapshot }: GitHubSectionProps) {
   };
 
   useEffect(() => {
-    if (!initialSnapshot) {
-      void loadSnapshot();
-    }
+    if (initialSnapshot) return;
+    let cancelled = false;
+    fetch("/api/github")
+      .then((res) => (res.ok ? (res.json() as Promise<GitHubSnapshot>) : null))
+      .then((data) => {
+        if (!cancelled && data) setSnapshot(data);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [initialSnapshot]);
 
   return (
@@ -133,9 +145,12 @@ export function GitHubSection({ initialSnapshot }: GitHubSectionProps) {
               <div className="grid gap-4 lg:grid-cols-12">
                 <div className="flex flex-col justify-between rounded-xl border border-[#1E2028] bg-[#111115] p-6 lg:col-span-5">
                   <div className="flex items-start gap-4">
-                    <img
+                    <Image
                       src={snapshot.profile.avatarUrl}
                       alt={snapshot.profile.login}
+                      width={56}
+                      height={56}
+                      unoptimized
                       className="h-14 w-14 rounded-full border border-[#1E2028] object-cover"
                     />
                     <div className="min-w-0">

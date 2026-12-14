@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Award, Image as ImageIcon, Trophy, X } from "lucide-react";
 import { portfolio, type Achievement } from "@/data/portfolio";
@@ -151,10 +152,13 @@ export function AchievementsSection() {
                 <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
-            <img
+            <Image
               src={selectedCertificate.certificateImage}
               alt={`${selectedCertificate.title} certificate`}
-              className="max-h-[75vh] w-full rounded-lg object-contain bg-[#0B0B0D]"
+              width={900}
+              height={640}
+              unoptimized
+              className="max-h-[75vh] w-full rounded-lg bg-[#0B0B0D] object-contain"
             />
           </div>
         </div>

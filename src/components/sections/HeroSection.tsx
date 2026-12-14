@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -127,9 +128,13 @@ export function HeroSection({
         {/* z-20 Foreground Layer: Centered Cutout Portrait overlapping the middle characters */}
         <div className="hero-portrait-stage relative z-20 mx-auto flex w-full max-w-[360px] items-end justify-center sm:max-w-[430px] lg:max-w-[470px]">
           {!showFallback ? (
-            <img
+            <Image
               src={portfolio.identity.portraitPath}
               alt={portfolio.identity.name}
+              width={520}
+              height={560}
+              priority
+              unoptimized
               onError={() => setPortraitFailed(true)}
               className="block h-[360px] w-auto object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)] sm:h-[430px] lg:h-[480px]"
             />

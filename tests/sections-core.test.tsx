@@ -24,7 +24,7 @@ describe("core portfolio sections 01-05", () => {
     );
 
     const img = screen.getByRole("img", { name: /atharv gupta/i });
-    expect(img).toHaveAttribute("src", "/images/atharv-hero.webp");
+    expect(img.getAttribute("src")).toMatch(/\/images\/atharv-hero\.webp$/);
     expect(screen.getByRole("link", { name: /download resume/i })).toHaveAttribute(
       "href",
       "/resume.pdf"

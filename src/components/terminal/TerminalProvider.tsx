@@ -6,10 +6,12 @@ import {
   useContext,
   useEffect,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
 export const INTRO_STORAGE_KEY = "portfolio_intro_seen";
+const INTRO_EVENT = "portfolio:intro-change";
 
 interface TerminalUIContextValue {
   drawerOpen: boolean;
@@ -23,24 +25,35 @@ interface TerminalUIContextValue {
 
 const TerminalUIContext = createContext<TerminalUIContextValue | null>(null);
 
+function subscribeIntro(callback: () => void) {
+  window.addEventListener(INTRO_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(INTRO_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getIntroSnapshot(): boolean {
+  if (typeof window === "undefined") return false;
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) return false;
+  return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== "1";
+}
+
+function getIntroServerSnapshot(): boolean {
+  return false;
+}
+
 export function TerminalProvider({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [introOpen, setIntroOpen] = useState(false);
+  const introOpen = useSyncExternalStore(
+    subscribeIntro,
+    getIntroSnapshot,
+    getIntroServerSnapshot
+  );
 
   useEffect(() => {
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const seen =
-      typeof window !== "undefined" &&
-      window.sessionStorage.getItem(INTRO_STORAGE_KEY) === "1";
-
-    if (!seen && !reduced) {
-      setIntroOpen(true);
-    } else if (typeof window !== "undefined") {
-      window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
-    }
-
     delete document.documentElement.dataset.intro;
   }, []);
 
@@ -51,18 +64,18 @@ export function TerminalProvider({ children }: { children: ReactNode }) {
   const closeIntro = useCallback(() => {
     if (typeof window !== "undefined") {
       window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+      delete document.documentElement.dataset.intro;
+      window.dispatchEvent(new Event(INTRO_EVENT));
     }
-    delete document.documentElement.dataset.intro;
-    setIntroOpen(false);
   }, []);
 
   const replayIntro = useCallback(() => {
     if (typeof window !== "undefined") {
       window.sessionStorage.removeItem(INTRO_STORAGE_KEY);
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      window.dispatchEvent(new Event(INTRO_EVENT));
     }
     setDrawerOpen(false);
-    setIntroOpen(true);
   }, []);
 
   useEffect(() => {

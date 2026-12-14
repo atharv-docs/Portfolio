@@ -9,12 +9,17 @@ const GLYPHS = " .,:;+░▒▓/\\01λ◈";
 
 export function PhaseZeroGate() {
   const { introOpen, closeIntro } = useTerminalUI();
+  if (!introOpen) return null;
+  return <PhaseZeroOverlay closeIntro={closeIntro} />;
+}
+
+function PhaseZeroOverlay({ closeIntro }: { closeIntro: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerRef = useRef({ x: 0.5, y: 0.5, vx: 0, vy: 0, burst: 0 });
   const audioCtxRef = useRef<AudioContext | null>(null);
   const humGainRef = useRef<GainNode | null>(null);
 
-  const [visibleLogs, setVisibleLogs] = useState(0);
+  const [visibleLogs, setVisibleLogs] = useState(1);
   const [collapsing, setCollapsing] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
 
@@ -102,7 +107,6 @@ export function PhaseZeroGate() {
 
   const handleSkipImmediate = useCallback(() => {
     stopAudio();
-    setCollapsing(false);
     closeIntro();
   }, [closeIntro, stopAudio]);
 
@@ -112,20 +116,12 @@ export function PhaseZeroGate() {
     setCollapsing(true);
     window.setTimeout(() => {
       stopAudio();
-      setCollapsing(false);
       closeIntro();
     }, 520);
   }, [closeIntro, collapsing, playClickTone, stopAudio]);
 
   useEffect(() => {
-    if (!introOpen) {
-      setVisibleLogs(0);
-      setCollapsing(false);
-      return;
-    }
-
     const total = portfolio.phaseZero.bootLogs.length;
-    setVisibleLogs(1);
     const interval = window.setInterval(() => {
       setVisibleLogs((prev) => {
         if (prev >= total) {
@@ -140,11 +136,9 @@ export function PhaseZeroGate() {
       window.clearInterval(interval);
       stopAudio();
     };
-  }, [introOpen, stopAudio]);
+  }, [stopAudio]);
 
   useEffect(() => {
-    if (!introOpen) return;
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -157,10 +151,9 @@ export function PhaseZeroGate() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [introOpen, handleEnterSystem, handleSkipImmediate]);
+  }, [handleEnterSystem, handleSkipImmediate]);
 
   useEffect(() => {
-    if (!introOpen) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -260,9 +253,7 @@ export function PhaseZeroGate() {
         window.cancelAnimationFrame(animationFrameId);
       }
     };
-  }, [introOpen]);
-
-  if (!introOpen) return null;
+  }, []);
 
   return (
     <div
@@ -296,7 +287,6 @@ export function PhaseZeroGate() {
       <div className="crt-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-8 lg:p-10">
-        {/* Top CRT Telemetry & Skip Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-wider text-[#9CA3AF]">
           <div className="flex items-center gap-2.5">
             <span className="inline-block h-2 w-2 rounded-full bg-[#3B82F6]" />
@@ -321,7 +311,6 @@ export function PhaseZeroGate() {
           </div>
         </div>
 
-        {/* Center Boot Log & Typographic Centerpiece */}
         <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-6 rounded-xl border border-[#1E2028]/90 bg-[#08080A]/80 p-6 backdrop-blur-xs sm:p-10">
           <div className="w-full space-y-1.5 text-xs text-[#9CA3AF]">
             {portfolio.phaseZero.bootLogs.slice(0, visibleLogs).map((line) => (
@@ -362,7 +351,6 @@ export function PhaseZeroGate() {
           </div>
         </div>
 
-        {/* Bottom Status Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B7280]">
           <span>ATHARV.SYS // SESSION READY</span>
           <span>MOVE POINTER TO PERTURB FIELD</span>
