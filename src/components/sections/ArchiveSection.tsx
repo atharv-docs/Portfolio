@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 
 function getDistinctionLabel(item: (typeof portfolio.achievements)[number]): {
@@ -139,6 +140,51 @@ export function ArchiveSection() {
               </article>
             );
           })}
+        </div>
+
+        {/* 03 // Open Source & Repository Contributions */}
+        <div className="border-y border-[#1F1F1F] px-6 py-4 sm:px-10">
+          <h3
+            className="text-xs uppercase tracking-[0.06em] text-[#71717A]"
+            style={{ fontFamily: "var(--font-jetbrains)" }}
+          >
+            03 {"//"} OPEN SOURCE CONTRIBUTIONS
+          </h3>
+        </div>
+
+        <div className="divide-y divide-[#1F1F1F]">
+          {portfolio.contributions.map((item, idx) => (
+            <a
+              key={item.id}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group grid items-baseline gap-2 px-6 py-3.5 transition-colors hover:bg-white/[0.02] sm:grid-cols-[44px_minmax(220px,1.1fr)_2fr_140px] sm:gap-6 sm:px-10"
+            >
+              <span
+                className="text-[11px] tabular-nums text-[#52525B]"
+                style={{ fontFamily: "var(--font-jetbrains)" }}
+              >
+                {`C-${String(idx + 1).padStart(2, "0")}`}
+              </span>
+
+              <span className="text-sm font-medium text-[#F4F4F5] group-hover:underline">
+                {item.repo}
+              </span>
+
+              <span className="text-xs leading-relaxed text-[#A1A1AA]">
+                {item.description}
+              </span>
+
+              <span
+                className="inline-flex items-center justify-end gap-1 text-[11px] text-[#71717A] group-hover:text-[#F4F4F5]"
+                style={{ fontFamily: "var(--font-jetbrains)" }}
+              >
+                <span>{item.language}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

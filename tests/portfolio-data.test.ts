@@ -29,7 +29,16 @@ describe("portfolio central data schema", () => {
       "valetos",
       "festum-informaticae",
       "mindmantra",
+      "who-touched-my-tarball",
+      "urvara",
     ]);
+
+    const expectedGithubLinks: Record<string, string | null> = {
+      medsimplify: "https://github.com/atharv-docs/Medical-Report-Summarizer",
+      "who-touched-my-tarball":
+        "https://github.com/atharv-docs/who-touched-my-tarball",
+      urvara: "https://github.com/atharv-docs/laalkabutar-urvara-hackoween",
+    };
 
     for (const project of portfolio.projects) {
       expect(project.title.length).toBeGreaterThan(0);
@@ -37,13 +46,9 @@ describe("portfolio central data schema", () => {
       expect(project.categories.length).toBeGreaterThan(0);
       expect(Array.isArray(project.techStack)).toBe(true);
       expect(Array.isArray(project.screenshots)).toBe(true);
-      if (project.slug === "medsimplify") {
-        expect(project.links.github).toBe(
-          "https://github.com/atharv-docs/Medical-Report-Summarizer"
-        );
-      } else {
-        expect(project.links.github).toBeNull();
-      }
+      expect(project.links.github).toBe(
+        expectedGithubLinks[project.slug] ?? null
+      );
       expect(project.links.demo).toBeNull();
       expect(project.links.docs).toBeNull();
     }

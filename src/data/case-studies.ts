@@ -214,6 +214,52 @@ const CASE_STUDY_META: Record<
     ],
     architectureComment: "// Self-hosted AI chatbot built for Arogyam Foundation.",
   },
+  "who-touched-my-tarball": {
+    phosphorColor: "#4ADE80",
+    crtTelemetry: {
+      pipelineId: "TARBALL_AUDIT",
+      mode: "HACKTOBERFEST_26",
+      subtitle: "Team HardCarry · PS-4",
+      steps: ["ARCHIVE", "INSPECT", "VERIFY", "REPORT"],
+      path: "M 0 76 L 55 76 L 55 48 L 125 48 L 125 28 L 210 28 L 210 52 L 285 52 L 285 22 L 360 22",
+      secondaryPath: "M 0 24 L 30 18 L 60 26 L 90 12 L 120 16",
+      metricLeft: "TEAM: HARDCARRY",
+      metricRight: "EVENT: HACKTOBERFEST_26",
+      wireframeKind: "grid",
+    },
+    architectureNodes: [
+      { title: "Tarball Input", sub: "Archive stream" },
+      { title: "Integrity Check", sub: "Layer inspection" },
+      { title: "Diff Tracker", sub: "Change detection" },
+      { title: "Audit Logic", sub: "PS-4 pipeline" },
+      { title: "Status Output", sub: "Verification log" },
+      { title: "Team Report", sub: "HardCarry build" },
+    ],
+    architectureComment: "// Team HardCarry Hacktoberfest 2026 Problem Statement 4.",
+  },
+  urvara: {
+    phosphorColor: "#38BDF8",
+    crtTelemetry: {
+      pipelineId: "URVARA_TS",
+      mode: "HACKOWEEN_BUILD",
+      subtitle: "TypeScript project",
+      steps: ["INPUT", "PROCESS", "ENGINE", "OUTPUT"],
+      path: "M 0 72 L 60 66 L 120 42 L 180 48 L 240 26 L 300 32 L 360 20",
+      secondaryPath: "M 0 22 L 30 16 L 60 20 L 90 10 L 120 14",
+      metricLeft: "LANG: TYPESCRIPT",
+      metricRight: "EVENT: HACKOWEEN",
+      wireframeKind: "grid",
+    },
+    architectureNodes: [
+      { title: "Client Entry", sub: "TypeScript UI" },
+      { title: "State Layer", sub: "Typed models" },
+      { title: "Core Logic", sub: "Hackoween flow" },
+      { title: "Data Handler", sub: "App routing" },
+      { title: "View Layer", sub: "Responsive render" },
+      { title: "Build Output", sub: "Urvara app" },
+    ],
+    architectureComment: "// Built for Hackoween in TypeScript.",
+  },
 };
 
 export function getProjectCaseStudy(project: Project): ProjectCaseStudy {

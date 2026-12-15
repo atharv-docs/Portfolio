@@ -60,6 +60,18 @@ const PALETTES: Record<string, Palette> = {
     dim: "#78350F",
     glow: "rgba(251, 191, 36, 0.6)",
   },
+  "who-touched-my-tarball": {
+    bg: "#031008",
+    fg: "#4EFF86",
+    dim: "#1A6434",
+    glow: "rgba(56, 255, 122, 0.65)",
+  },
+  urvara: {
+    bg: "#030E14",
+    fg: "#4AE8FF",
+    dim: "#145D73",
+    glow: "rgba(34, 230, 255, 0.65)",
+  },
 };
 
 function drawGrid(ctx: CanvasRenderingContext2D, color: string, step = 16) {

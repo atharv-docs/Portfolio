@@ -85,6 +85,14 @@ export interface LabItem {
   status: string;
 }
 
+export interface ContributionItem {
+  id: string;
+  repo: string;
+  language: string;
+  description: string;
+  url: string;
+}
+
 export interface PortfolioData {
   identity: {
     name: string;
@@ -117,6 +125,7 @@ export interface PortfolioData {
   };
   projects: Project[];
   skills: SkillCategory[];
+  contributions: ContributionItem[];
   achievements: Achievement[];
   experience: ExperienceItem[];
   education: EducationItem[];
@@ -342,6 +351,54 @@ export const portfolio: PortfolioData = {
         docs: null,
       },
     },
+    {
+      slug: "who-touched-my-tarball",
+      title: "who-touched-my-tarball",
+      shortLabel: "Hacktoberfest 2026",
+      summary:
+        "Team HardCarry project built for Hacktoberfest 2026 (Problem Statement 4).",
+      categories: ["Web Development"],
+      techStack: ["GitHub", "Team HardCarry", "Hacktoberfest 2026"],
+      overview:
+        "Collaborative project by Team HardCarry created for Hacktoberfest 2026 under Problem Statement 4.",
+      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+      problemStatement: null,
+      solution: null,
+      architecture: null,
+      developmentProcess: null,
+      // TODO: Add project screenshots under public/images/projects/who-touched-my-tarball/.
+      screenshots: [],
+      links: {
+        // TODO: Add verified live demo and documentation URLs.
+        github: "https://github.com/atharv-docs/who-touched-my-tarball",
+        demo: null,
+        docs: null,
+      },
+    },
+    {
+      slug: "urvara",
+      title: "Urvara",
+      shortLabel: "Hackoween Project",
+      summary:
+        "Urvara — Hackoween hackathon project built with TypeScript.",
+      categories: ["Web Development"],
+      techStack: ["TypeScript", "Hackoween"],
+      overview:
+        "Built Urvara (laalkabutar-urvara-hackoween) in TypeScript for the Hackoween hackathon.",
+      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+      problemStatement: null,
+      solution: null,
+      architecture: null,
+      developmentProcess: null,
+      // TODO: Add project screenshots under public/images/projects/urvara/.
+      screenshots: [],
+      links: {
+        // TODO: Add verified live demo and documentation URLs.
+        github: "https://github.com/atharv-docs/laalkabutar-urvara-hackoween",
+        demo: null,
+        docs: null,
+      },
+    },
   ],
   skills: [
     {
@@ -412,7 +469,33 @@ export const portfolio: PortfolioData = {
         { name: "Pi-hole" },
         { name: "FFmpeg" },
         { name: "Networking" },
+        { name: "Jellyfin" },
+        { name: "Plex" },
+        { name: "Notion" },
+        { name: "Tampermonkey" },
+        { name: "Blender" },
+        { name: "Adobe After Effects" },
+        { name: "Adobe Photoshop" },
+        { name: "Adobe Illustrator" },
+        { name: "Canva" },
+        { name: "NVIDIA" },
       ],
+    },
+  ],
+  contributions: [
+    {
+      id: "newtonbotics-frontend",
+      repo: "Newtonbotics-frontend",
+      language: "JavaScript",
+      description: "Frontend contributions for the NewtonBotics robotics lab web platform.",
+      url: "https://github.com/atharv-docs/Newtonbotics-frontend",
+    },
+    {
+      id: "sangam",
+      repo: "sangam",
+      language: "JavaScript",
+      description: "JavaScript project contributions in the sangam repository.",
+      url: "https://github.com/atharv-docs/sangam",
     },
   ],
   achievements: [
