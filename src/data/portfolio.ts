@@ -209,6 +209,54 @@ export const portfolio: PortfolioData = {
       },
     },
     {
+      slug: "who-touched-my-tarball",
+      title: "who-touched-my-tarball",
+      shortLabel: "Hacktoberfest 2026",
+      summary:
+        "Team HardCarry project built for Hacktoberfest 2026 (Problem Statement 4).",
+      categories: ["Web Development"],
+      techStack: ["GitHub", "Team HardCarry", "Hacktoberfest 2026"],
+      overview:
+        "Collaborative project by Team HardCarry created for Hacktoberfest 2026 under Problem Statement 4.",
+      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+      problemStatement: null,
+      solution: null,
+      architecture: null,
+      developmentProcess: null,
+      // TODO: Add project screenshots under public/images/projects/who-touched-my-tarball/.
+      screenshots: [],
+      links: {
+        // TODO: Add verified live demo and documentation URLs.
+        github: "https://github.com/atharv-docs/who-touched-my-tarball",
+        demo: null,
+        docs: null,
+      },
+    },
+    {
+      slug: "urvara",
+      title: "Urvara",
+      shortLabel: "Hackoween Project",
+      summary:
+        "Urvara — Hackoween hackathon project built with TypeScript.",
+      categories: ["Web Development"],
+      techStack: ["TypeScript", "Hackoween"],
+      overview:
+        "Built Urvara (laalkabutar-urvara-hackoween) in TypeScript for the Hackoween hackathon.",
+      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+      problemStatement: null,
+      solution: null,
+      architecture: null,
+      developmentProcess: null,
+      // TODO: Add project screenshots under public/images/projects/urvara/.
+      screenshots: [],
+      links: {
+        // TODO: Add verified live demo and documentation URLs.
+        github: "https://github.com/atharv-docs/laalkabutar-urvara-hackoween",
+        demo: null,
+        docs: null,
+      },
+    },
+    {
       slug: "medsimplify",
       title: "MedSimplify",
       shortLabel: "Medical Report Analyzer",
@@ -347,54 +395,6 @@ export const portfolio: PortfolioData = {
       links: {
         // TODO: Add verified GitHub repository, live demo, and documentation URLs.
         github: null,
-        demo: null,
-        docs: null,
-      },
-    },
-    {
-      slug: "who-touched-my-tarball",
-      title: "who-touched-my-tarball",
-      shortLabel: "Hacktoberfest 2026",
-      summary:
-        "Team HardCarry project built for Hacktoberfest 2026 (Problem Statement 4).",
-      categories: ["Web Development"],
-      techStack: ["GitHub", "Team HardCarry", "Hacktoberfest 2026"],
-      overview:
-        "Collaborative project by Team HardCarry created for Hacktoberfest 2026 under Problem Statement 4.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
-      problemStatement: null,
-      solution: null,
-      architecture: null,
-      developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/who-touched-my-tarball/.
-      screenshots: [],
-      links: {
-        // TODO: Add verified live demo and documentation URLs.
-        github: "https://github.com/atharv-docs/who-touched-my-tarball",
-        demo: null,
-        docs: null,
-      },
-    },
-    {
-      slug: "urvara",
-      title: "Urvara",
-      shortLabel: "Hackoween Project",
-      summary:
-        "Urvara — Hackoween hackathon project built with TypeScript.",
-      categories: ["Web Development"],
-      techStack: ["TypeScript", "Hackoween"],
-      overview:
-        "Built Urvara (laalkabutar-urvara-hackoween) in TypeScript for the Hackoween hackathon.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
-      problemStatement: null,
-      solution: null,
-      architecture: null,
-      developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/urvara/.
-      screenshots: [],
-      links: {
-        // TODO: Add verified live demo and documentation URLs.
-        github: "https://github.com/atharv-docs/laalkabutar-urvara-hackoween",
         demo: null,
         docs: null,
       },

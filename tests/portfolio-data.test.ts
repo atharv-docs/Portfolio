@@ -23,14 +23,14 @@ describe("portfolio central data schema", () => {
 
     expect(portfolio.projects.map((p) => p.slug)).toEqual([
       "beatiq",
+      "who-touched-my-tarball",
+      "urvara",
       "medsimplify",
       "emotion-buddy",
       "karigar",
       "valetos",
       "festum-informaticae",
       "mindmantra",
-      "who-touched-my-tarball",
-      "urvara",
     ]);
 
     const expectedGithubLinks: Record<string, string | null> = {
