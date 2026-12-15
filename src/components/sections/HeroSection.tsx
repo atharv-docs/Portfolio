@@ -62,52 +62,70 @@ export function HeroSection() {
       aria-label="Hero"
       className="relative flex min-h-dvh flex-col justify-between overflow-hidden border-b border-white/[0.07] px-4 pt-20 pb-8 sm:px-6 lg:px-10"
     >
-      <div className="hero-reveal flex items-center justify-between font-mono text-xs text-[#A0A0AB]">
+      <div className="hero-reveal flex items-center justify-between font-mono text-[11px] tracking-[0.06em] text-[#8E8E98]/75">
         <span>B.Tech CS &amp; AI</span>
-        <span className="hidden text-[#8E8E98] sm:inline">
-          Newton School of Technology
-        </span>
+        <span className="hidden sm:inline">Newton School of Technology</span>
       </div>
 
-      <div className="my-auto flex flex-col justify-center py-10">
+      <div className="my-auto flex flex-col items-center justify-center py-8 text-center">
         <div className="hero-reveal relative w-full select-none">
           <span
             ref={redGhostRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 font-display text-[clamp(4.2rem,20vw,20rem)] uppercase leading-[0.8] tracking-[-0.06em] text-[#FF2A2A]/55 mix-blend-screen"
-            style={{ transform: "translate3d(-4px, 0, 0)" }}
+            className="pointer-events-none absolute inset-0 font-pixel text-[clamp(3.3rem,16.5vw,16.5rem)] uppercase leading-[0.86] tracking-[-0.04em] text-[#FF5226]/60 blur-[0.6px] mix-blend-screen"
+            style={{
+              transform: "translate3d(-4px, 0, 0)",
+              maskImage:
+                "repeating-linear-gradient(to bottom, #000 0px, #000 2px, transparent 2px, transparent 4px)",
+              WebkitMaskImage:
+                "repeating-linear-gradient(to bottom, #000 0px, #000 2px, transparent 2px, transparent 4px)",
+            }}
           >
             ATHARV
           </span>
           <span
             ref={cyanGhostRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 font-display text-[clamp(4.2rem,20vw,20rem)] uppercase leading-[0.8] tracking-[-0.06em] text-[#00F0FF]/55 mix-blend-screen"
-            style={{ transform: "translate3d(4px, 0, 0)" }}
+            className="pointer-events-none absolute inset-0 font-pixel text-[clamp(3.3rem,16.5vw,16.5rem)] uppercase leading-[0.86] tracking-[-0.04em] text-[#00E5FF]/65 blur-[0.6px] mix-blend-screen"
+            style={{
+              transform: "translate3d(4px, 0, 0)",
+              maskImage:
+                "repeating-linear-gradient(to bottom, #000 0px, #000 2px, transparent 2px, transparent 4px)",
+              WebkitMaskImage:
+                "repeating-linear-gradient(to bottom, #000 0px, #000 2px, transparent 2px, transparent 4px)",
+            }}
           >
             ATHARV
           </span>
           <h1
-            className="relative font-display text-[clamp(4.2rem,20vw,20rem)] uppercase leading-[0.8] tracking-[-0.06em] text-[#F5F5F7]"
+            className="relative font-pixel text-[clamp(3.3rem,16.5vw,16.5rem)] uppercase leading-[0.86] tracking-[-0.04em] text-[#B4FFE5]"
             style={{
               textShadow:
-                "-3px 0 0 rgba(255,42,42,0.45), 3px 0 0 rgba(0,240,255,0.45), 0 0 28px rgba(34,255,102,0.16)",
+                "-3px 0 2px rgba(255,82,38,0.65), 3px 0 2px rgba(0,229,255,0.68), 0 0 18px rgba(127,255,212,0.62), 0 0 46px rgba(0,240,180,0.34), 0 0 92px rgba(0,220,255,0.2)",
+              filter: "blur(0.25px)",
+              maskImage:
+                "repeating-linear-gradient(to bottom, #000 0px, #000 2px, transparent 2px, transparent 4px)",
+              WebkitMaskImage:
+                "repeating-linear-gradient(to bottom, #000 0px, #000 2px, transparent 2px, transparent 4px)",
             }}
           >
             ATHARV
           </h1>
         </div>
-
-        <p className="hero-reveal mt-8 max-w-xl border-t border-white/[0.08] pt-6 text-base font-medium leading-snug tracking-[-0.015em] text-[#F5F5F7] sm:text-xl">
-          Building at the intersection of AI, engineering and imagination.
-        </p>
       </div>
 
-      <div className="hero-reveal flex items-center justify-between border-t border-white/[0.07] pt-4 font-mono text-xs text-[#8E8E98]">
-        <span>AI · Robotics · Embedded Systems</span>
+      <div className="hero-reveal flex flex-col gap-4 border-t border-white/[0.07] pt-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="max-w-xl text-sm font-normal leading-snug tracking-[-0.01em] text-[#E2E2EA] sm:text-base">
+            Building at the intersection of AI, engineering and imagination.
+          </p>
+          <p className="mt-1.5 font-mono text-[11px] tracking-[0.04em] text-[#686872]">
+            AI • Robotics • Embedded Systems
+          </p>
+        </div>
         <a
           href="#about"
-          className="inline-flex items-center gap-1.5 text-[#F5F5F7] transition-colors hover:text-white"
+          className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-[#A0A0AB] transition-colors hover:text-[#B4FFE5]"
         >
           <span>Scroll</span>
           <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />

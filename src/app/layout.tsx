@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo_Black, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import { Archivo_Black, IBM_Plex_Mono, Silkscreen, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { TerminalProvider } from "@/components/terminal/TerminalProvider";
@@ -25,6 +25,13 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-mono-face",
+  display: "swap",
+});
+
+const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-pixel-face",
   display: "swap",
 });
 
@@ -55,7 +62,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
+      className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${silkscreen.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_PREPAINT_SCRIPT }} />
