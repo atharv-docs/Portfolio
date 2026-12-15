@@ -9,6 +9,7 @@ function getDistinctionLabel(item: (typeof portfolio.achievements)[number]): {
   if (item.title.includes("UDAY")) return { text: "₹50,000 GRANT", featured: true };
   if (item.title.includes("Olympiad")) return { text: "INMO", featured: true };
   if (item.title.includes("AUNO")) return { text: "AIR 28", featured: true };
+  if (item.title.includes("Fencing")) return { text: "NATIONAL RANK 9", featured: false };
   return null;
 }
 

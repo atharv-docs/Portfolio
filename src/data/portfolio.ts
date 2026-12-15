@@ -477,8 +477,8 @@ export const portfolio: PortfolioData = {
     {
       id: "district-fencing",
       title: "District-Level Fencing",
-      recognition: "District-Level Recognition",
-      description: "District-level recognition in fencing.",
+      recognition: "District-level 2nd prize and national 9th rank",
+      description: "District-level 2nd prize and national 9th rank in fencing.",
       year: null,
       featured: false,
       certificateImage: null,
