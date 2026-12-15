@@ -106,6 +106,21 @@ export function ProjectTelemetrySvg({ slug }: ProjectTelemetrySvgProps) {
           />
         ))}
 
+        {/* Bottom-left spectrum bars */}
+        <g opacity="0.35" fill="#787882">
+          {[8, 18, 28, 14, 24, 34, 16, 10, 20, 12, 6, 14, 8].map((h, i) => (
+            <rect key={i} x={10 + i * 6} y={162 - h} width="3" height={h} />
+          ))}
+        </g>
+
+        {/* Top-right inset mini waveform */}
+        <polyline
+          points="615,22 630,22 636,14 642,28 648,10 654,30 660,22 680,22 686,16 692,26 698,22 714,22"
+          fill="none"
+          stroke="#52525b"
+          strokeWidth="1"
+        />
+
         {/* Signal path */}
         <path
           d={spec.path}
