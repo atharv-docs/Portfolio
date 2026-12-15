@@ -303,7 +303,7 @@ export const portfolio: PortfolioData = {
       categories: ["Web Development"],
       techStack: ["Web Development", "Event Infrastructure", "Digital Systems"],
       overview:
-        "Built and maintained the web presence, event technology infrastructure, and supporting digital systems for Festum Informaticae, a large-scale school technology festival.",
+        "Organised Festum Informaticae as CEO and built the web presence, event technology infrastructure, and supporting digital systems for the technology festival.",
       // TODO: Add detailed problem statement, solution, architecture, and build notes.
       problemStatement: null,
       solution: null,
@@ -502,10 +502,10 @@ export const portfolio: PortfolioData = {
     {
       id: "festum-informaticae-team",
       organization: "Festum Informaticae",
-      role: "Technology & Organising Team",
+      role: "Chief Executive Officer (CEO) & Organiser",
       period: null,
       description:
-        "Built website infrastructure and digital systems for a large-scale school technology festival, coordinating technical execution during the event.",
+        "Organised Festum Informaticae as CEO, leading event operations alongside building website infrastructure and digital systems for the technology festival.",
       highlights: [
         "Festival website development and deployment",
         "Digital event infrastructure and operational tooling",
