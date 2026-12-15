@@ -51,16 +51,16 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                 <span>Back to projects</span>
               </Link>
 
-              <h1 className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 uppercase tracking-[-0.02em] text-[#F4F4F5]">
+              <h1 className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2 uppercase tracking-[-0.02em] text-[#F4F4F5]">
                 <span
-                  className="text-[clamp(3.6rem,9vw,7.5rem)] font-bold leading-[0.88]"
+                  className="text-[clamp(2.75rem,5.2vw,5.25rem)] font-bold leading-[0.9]"
                   style={{ fontFamily: "var(--font-oswald)" }}
                 >
                   {study.title}
                 </span>
                 {study.subtitle && (
                   <span
-                    className="text-[clamp(1.6rem,3.8vw,3.1rem)] font-bold leading-[0.92] text-[#D4D4D8]"
+                    className="text-[clamp(1.25rem,2.2vw,2.1rem)] font-bold leading-[0.95] text-[#D4D4D8]"
                     style={{ fontFamily: "var(--font-oswald)" }}
                   >
                     / {study.subtitle}

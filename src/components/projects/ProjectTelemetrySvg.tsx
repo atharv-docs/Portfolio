@@ -1,201 +1,323 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { ProjectCaseStudy } from "@/data/case-studies";
 
 interface ProjectTelemetrySvgProps {
   study: ProjectCaseStudy;
 }
 
-function WireframePreview({
-  kind,
-  color,
-}: {
-  kind: ProjectCaseStudy["crtTelemetry"]["wireframeKind"];
-  color: string;
-}) {
-  if (kind === "qr") {
-    return (
-      <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">
-        <rect x="2" y="2" width="12" height="12" fill="none" stroke={color} strokeWidth="1.5" />
-        <rect x="6" y="6" width="4" height="4" fill={color} />
-        <rect x="22" y="2" width="12" height="12" fill="none" stroke={color} strokeWidth="1.5" />
-        <rect x="26" y="6" width="4" height="4" fill={color} />
-        <rect x="2" y="22" width="12" height="12" fill="none" stroke={color} strokeWidth="1.5" />
-        <rect x="6" y="26" width="4" height="4" fill={color} />
-        <rect x="20" y="20" width="4" height="4" fill={color} />
-        <rect x="28" y="20" width="6" height="4" fill={color} />
-        <rect x="22" y="28" width="12" height="6" fill={color} opacity="0.65" />
-      </svg>
-    );
+const W = 380;
+const H = 240;
+const LUT_SIZE = W * H;
+
+const rLut = new Int32Array(LUT_SIZE);
+const gLut = new Int32Array(LUT_SIZE);
+const bLut = new Int32Array(LUT_SIZE);
+const vigLut = new Float32Array(LUT_SIZE);
+
+(() => {
+  for (let y = 0; y < H; y++) {
+    const ny = (y / (H - 1)) * 2 - 1;
+    for (let x = 0; x < W; x++) {
+      const nx = (x / (W - 1)) * 2 - 1;
+      const idx = y * W + x;
+      const r2 = nx * nx + ny * ny;
+
+      // Spherical convex fisheye barrel distortion
+      const warp = 0.78 + 0.27 * r2;
+      const sample = (scale: number) => {
+        const sx = Math.round(((nx * warp * scale + 1) * 0.5) * (W - 1));
+        const sy = Math.round(((ny * warp * scale + 1) * 0.5) * (H - 1));
+        if (sx < 0 || sx >= W || sy < 0 || sy >= H) return -1;
+        return (sy * W + sx) * 4;
+      };
+
+      rLut[idx] = sample(1 + 0.02 * r2);
+      gLut[idx] = sample(1);
+      bLut[idx] = sample(1 - 0.02 * r2);
+
+      const tube = Math.pow(Math.abs(nx), 4.4) + Math.pow(Math.abs(ny), 4.4);
+      const edgeFade = Math.max(0, Math.min(1, 1 - (tube - 0.86) * 3.4));
+      const scanline = y % 3 === 0 ? 0.58 : 1.0;
+      vigLut[idx] = edgeFade * scanline;
+    }
   }
-  if (kind === "face") {
-    return (
-      <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">
-        <rect x="2" y="2" width="32" height="32" fill="none" stroke={color} strokeWidth="1.2" opacity="0.5" />
-        <rect x="9" y="11" width="4" height="4" fill={color} />
-        <rect x="23" y="11" width="4" height="4" fill={color} />
-        <path d="M 10 23 Q 18 29 26 23" fill="none" stroke={color} strokeWidth="1.8" />
-      </svg>
-    );
+})();
+
+function drawTelemetryBuffer(
+  ctx: CanvasRenderingContext2D,
+  study: ProjectCaseStudy,
+  t: number
+) {
+  const { phosphorColor: fg, crtTelemetry } = study;
+
+  ctx.fillStyle = "#060708";
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle background grid
+  ctx.save();
+  ctx.strokeStyle = fg;
+  ctx.globalAlpha = 0.12;
+  ctx.lineWidth = 1;
+  for (let x = 20; x < W; x += 36) {
+    ctx.beginPath();
+    ctx.moveTo(x + 0.5, 34);
+    ctx.lineTo(x + 0.5, 150);
+    ctx.stroke();
   }
-  if (kind === "doc") {
-    return (
-      <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">
-        <rect x="5" y="3" width="26" height="30" fill="none" stroke={color} strokeWidth="1.2" opacity="0.65" />
-        <line x1="10" y1="11" x2="26" y2="11" stroke={color} strokeWidth="1.5" />
-        <line x1="10" y1="17" x2="24" y2="17" stroke={color} strokeWidth="1.2" opacity="0.7" />
-        <line x1="10" y1="23" x2="20" y2="23" stroke={color} strokeWidth="1.2" opacity="0.7" />
-      </svg>
-    );
+  for (let y = 44; y <= 140; y += 24) {
+    ctx.beginPath();
+    ctx.moveTo(16, y + 0.5);
+    ctx.lineTo(W - 16, y + 0.5);
+    ctx.stroke();
   }
-  return (
-    <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">
-      <rect x="2" y="4" width="32" height="28" fill="none" stroke={color} strokeWidth="1.2" opacity="0.5" />
-      <polyline
-        points="4,18 10,18 13,10 17,26 21,8 25,24 28,18 32,18"
-        fill="none"
-        stroke={color}
-        strokeWidth="1.5"
-      />
-    </svg>
-  );
+  ctx.restore();
+
+  ctx.fillStyle = fg;
+  ctx.strokeStyle = fg;
+  ctx.shadowColor = fg;
+  ctx.shadowBlur = 7;
+
+  // Top status bar
+  ctx.font = "bold 10px monospace";
+  ctx.fillText(`${crtTelemetry.pipelineId} // ${crtTelemetry.mode}`, 16, 22);
+  ctx.save();
+  ctx.globalAlpha = 0.65;
+  ctx.font = "9px monospace";
+  const subW = ctx.measureText(crtTelemetry.subtitle).width;
+  ctx.fillText(crtTelemetry.subtitle, W - 16 - subW, 22);
+  ctx.restore();
+
+  ctx.save();
+  ctx.globalAlpha = 0.25;
+  ctx.beginPath();
+  ctx.moveTo(16, 30);
+  ctx.lineTo(W - 16, 30);
+  ctx.stroke();
+  ctx.restore();
+
+  // Top-right mini inset waveform
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  const miniPts = [310, 44, 320, 44, 325, 38, 330, 50, 335, 35, 340, 52, 345, 44, 362, 44];
+  for (let i = 0; i < miniPts.length; i += 2) {
+    if (i === 0) ctx.moveTo(miniPts[i], miniPts[i + 1]);
+    else ctx.lineTo(miniPts[i], miniPts[i + 1]);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Bottom-left spectrum histogram
+  ctx.save();
+  ctx.globalAlpha = 0.32;
+  const bars = [6, 14, 22, 11, 18, 26, 12, 8, 16, 9, 5, 11];
+  bars.forEach((h, i) => {
+    ctx.fillRect(18 + i * 5, 134 - h, 3, h);
+  });
+  ctx.restore();
+
+  // Primary waveform (parsed from SVG path coordinates 0..360 x 0..100 mapped into 16..364 x 40..136)
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  const nums = crtTelemetry.path.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+  const shift = (t * 24) % 360;
+  if (crtTelemetry.wireframeKind === "ecg") {
+    // Animated live ECG sweep
+    for (let px = 0; px <= 344; px += 2) {
+      const p = (px + shift) % 115;
+      let y = 92;
+      if (p > 22 && p < 30) y = 86;
+      else if (p >= 30 && p < 36) y = 98;
+      else if (p >= 36 && p < 42) y = 46;
+      else if (p >= 42 && p < 48) y = 116;
+      else if (p >= 48 && p < 54) y = 92;
+      else if (p >= 66 && p < 78) y = 80;
+      if (px === 0) ctx.moveTo(18 + px, y);
+      else ctx.lineTo(18 + px, y);
+    }
+  } else {
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      const x = 18 + (nums[i] / 360) * 344;
+      const y = 40 + (nums[i + 1] / 100) * 92;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+  }
+  ctx.stroke();
+
+  // Step markers
+  ctx.font = "9px monospace";
+  ctx.save();
+  ctx.globalAlpha = 0.78;
+  const stepPositions = [18, 108, 206, 308];
+  crtTelemetry.steps.forEach((step, i) => {
+    const label = i < 3 ? `${step} ->` : step;
+    ctx.fillText(label, stepPositions[i], 152);
+  });
+  ctx.restore();
+
+  // Lower divider
+  ctx.save();
+  ctx.globalAlpha = 0.25;
+  ctx.beginPath();
+  ctx.moveTo(16, 162);
+  ctx.lineTo(W - 16, 162);
+  ctx.stroke();
+  ctx.restore();
+
+  // Lower-left wireframe icon
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(18, 174, 34, 34);
+  if (crtTelemetry.wireframeKind === "qr") {
+    ctx.fillRect(23, 179, 8, 8);
+    ctx.fillRect(39, 179, 8, 8);
+    ctx.fillRect(23, 195, 8, 8);
+    ctx.fillRect(35, 193, 6, 6);
+  } else if (crtTelemetry.wireframeKind === "face") {
+    ctx.fillRect(27, 184, 4, 4);
+    ctx.fillRect(39, 184, 4, 4);
+    ctx.beginPath();
+    ctx.arc(35, 193, 7, 0.2, Math.PI - 0.2);
+    ctx.stroke();
+  } else if (crtTelemetry.wireframeKind === "doc") {
+    ctx.fillRect(24, 181, 22, 2);
+    ctx.fillRect(24, 188, 18, 2);
+    ctx.fillRect(24, 195, 14, 2);
+    ctx.fillRect(24, 202, 20, 2);
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(21, 191);
+    ctx.lineTo(27, 191);
+    ctx.lineTo(31, 180);
+    ctx.lineTo(35, 202);
+    ctx.lineTo(39, 178);
+    ctx.lineTo(43, 196);
+    ctx.lineTo(49, 191);
+    ctx.stroke();
+  }
+
+  // Lower-center telemetry metrics + bar
+  ctx.font = "bold 9px monospace";
+  ctx.fillText(crtTelemetry.metricLeft, 64, 184);
+  ctx.fillText(crtTelemetry.metricRight, 64, 197);
+  ctx.save();
+  ctx.globalAlpha = 0.22;
+  ctx.fillRect(64, 204, 176, 6);
+  ctx.restore();
+  ctx.fillRect(64, 204, 140, 6);
+
+  // Lower-right secondary waveform
+  const sec = crtTelemetry.secondaryPath.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for (let i = 0; i + 1 < sec.length; i += 2) {
+    const x = 254 + (sec[i] / 120) * 108;
+    const y = 172 + (sec[i + 1] / 36) * 38;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.shadowBlur = 0;
 }
 
 export function ProjectTelemetrySvg({ study }: ProjectTelemetrySvgProps) {
-  const { phosphorColor, crtTelemetry } = study;
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const off = document.createElement("canvas");
+    off.width = W;
+    off.height = H;
+    const octx = off.getContext("2d", { willReadFrequently: true });
+    if (!octx) return;
+
+    const outImg = ctx.createImageData(W, H);
+    const out = outImg.data;
+    const reduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let raf = 0;
+    let lastDraw = 0;
+    let seed = 4242;
+
+    const renderFrame = (t: number) => {
+      drawTelemetryBuffer(octx, study, t);
+      const src = octx.getImageData(0, 0, W, H).data;
+
+      for (let i = 0; i < LUT_SIZE; i++) {
+        const vig = vigLut[i];
+        const o = i * 4;
+        if (vig <= 0.01) {
+          out[o] = 5;
+          out[o + 1] = 6;
+          out[o + 2] = 8;
+          out[o + 3] = 255;
+          continue;
+        }
+        seed = (seed * 1664525 + 1013904223) | 0;
+        const grain = ((seed >> 24) & 11) - 5;
+
+        const ri = rLut[i];
+        const gi = gLut[i];
+        const bi = bLut[i];
+
+        const r = ri >= 0 ? src[ri] : 0;
+        const g = gi >= 0 ? src[gi + 1] : 0;
+        const b = bi >= 0 ? src[bi + 2] : 0;
+
+        out[o] = Math.max(0, Math.min(255, r * vig + grain));
+        out[o + 1] = Math.max(0, Math.min(255, g * vig + grain));
+        out[o + 2] = Math.max(0, Math.min(255, b * vig + grain));
+        out[o + 3] = 255;
+      }
+      ctx.putImageData(outImg, 0, 0);
+    };
+
+    renderFrame(0);
+    if (reduced || study.crtTelemetry.wireframeKind !== "ecg") return;
+
+    const tick = (now: number) => {
+      if (now - lastDraw >= 66) {
+        lastDraw = now;
+        renderFrame(now / 1000);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [study]);
 
   return (
     <div className="flex h-full flex-col justify-center bg-[#080808] p-5 sm:p-7">
-      {/* Recessed CRT Monitor Bezel */}
-      <div className="relative overflow-hidden border border-[#2A2A2A] bg-[#040405] p-3 sm:p-4">
-        {/* Convex CRT Glass Frame */}
-        <div
-          className="relative overflow-hidden border border-[#1F1F1F] bg-[#060708] p-4"
-          style={{
-            boxShadow: `inset 0 0 36px rgba(0,0,0,0.92), inset 0 0 18px ${phosphorColor}14`,
-          }}
-        >
-          {/* Scanline & curved glass reflection overlay */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.42) 2px, rgba(0, 0, 0, 0.42) 4px)",
-            }}
+      <div className="relative overflow-hidden border border-[#2A2A2A] bg-[#050608] p-2">
+        <div className="relative aspect-[19/12] w-full overflow-hidden bg-[#050608]">
+          <canvas
+            ref={canvasRef}
+            width={W}
+            height={H}
+            role="img"
+            aria-label={`${study.title} CRT telemetry display`}
+            className="block size-full object-cover"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10"
+            className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 75% 55% at 25% 15%, rgba(255,255,255,0.06) 0%, transparent 65%), radial-gradient(ellipse 95% 95% at 50% 50%, transparent 58%, rgba(0,0,0,0.65) 100%)",
+                "radial-gradient(ellipse 72% 52% at 26% 16%, rgba(255,255,255,0.08) 0%, transparent 65%), radial-gradient(ellipse 95% 95% at 50% 50%, transparent 58%, rgba(0,0,0,0.62) 100%)",
             }}
           />
-
-          {/* Top CRT Status Bar */}
-          <div
-            className="relative z-0 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5 text-[11px] uppercase"
-            style={{ fontFamily: "var(--font-jetbrains)", color: phosphorColor }}
-          >
-            <span>
-              {crtTelemetry.pipelineId} {"//"} {crtTelemetry.mode}
-            </span>
-            <span className="text-[#71717A]">{crtTelemetry.subtitle}</span>
-          </div>
-
-          {/* Primary Waveform Plot */}
-          <div className="relative z-0 my-3">
-            <svg
-              viewBox="0 0 360 100"
-              className="h-28 w-full overflow-visible sm:h-32"
-              role="img"
-              aria-label={`${study.title} telemetry waveform`}
-            >
-              {[20, 45, 70, 90].map((y) => (
-                <line
-                  key={`h-${y}`}
-                  x1="0"
-                  y1={y}
-                  x2="360"
-                  y2={y}
-                  stroke="#18181B"
-                  strokeWidth="1"
-                />
-              ))}
-              {[0, 90, 180, 270, 360].map((x) => (
-                <line
-                  key={`v-${x}`}
-                  x1={x}
-                  y1="4"
-                  x2={x}
-                  y2="94"
-                  stroke="#18181B"
-                  strokeWidth="1"
-                />
-              ))}
-              <path
-                d={crtTelemetry.path}
-                fill="none"
-                stroke={phosphorColor}
-                strokeWidth="1.75"
-                strokeLinejoin="round"
-                style={{
-                  filter: `drop-shadow(0 0 6px ${phosphorColor}88)`,
-                }}
-              />
-            </svg>
-
-            <div
-              className="mt-1 flex items-center justify-between text-[10px] uppercase text-[#71717A]"
-              style={{ fontFamily: "var(--font-jetbrains)" }}
-            >
-              {crtTelemetry.steps.map((step, i) => (
-                <span key={step}>
-                  {step}
-                  {i < crtTelemetry.steps.length - 1 ? " →" : ""}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Lower 3-Part Readout */}
-          <div className="relative z-0 grid grid-cols-[auto_1fr_auto] items-center gap-4 border-t border-white/[0.08] pt-3">
-            <WireframePreview
-              kind={crtTelemetry.wireframeKind}
-              color={phosphorColor}
-            />
-
-            <div
-              className="space-y-1.5 text-[10px] uppercase"
-              style={{ fontFamily: "var(--font-jetbrains)" }}
-            >
-              <div className="flex flex-wrap justify-between gap-2 text-[#D4D4D8]">
-                <span>{crtTelemetry.metricLeft}</span>
-                <span style={{ color: phosphorColor }}>
-                  {crtTelemetry.metricRight}
-                </span>
-              </div>
-              <div className="h-1.5 w-full bg-[#141416]">
-                <div
-                  className="h-full w-4/5"
-                  style={{ backgroundColor: phosphorColor }}
-                />
-              </div>
-            </div>
-
-            <svg
-              viewBox="0 0 120 36"
-              className="hidden h-9 w-24 sm:block"
-              aria-hidden="true"
-            >
-              <path
-                d={crtTelemetry.secondaryPath}
-                fill="none"
-                stroke={phosphorColor}
-                strokeWidth="1.25"
-                opacity="0.85"
-              />
-            </svg>
-          </div>
         </div>
       </div>
     </div>
