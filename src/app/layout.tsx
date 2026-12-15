@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo_Black, IBM_Plex_Mono, Silkscreen, Space_Grotesk } from "next/font/google";
+import { Anton, Archivo_Black, IBM_Plex_Mono, Silkscreen, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { TerminalProvider } from "@/components/terminal/TerminalProvider";
@@ -35,6 +35,13 @@ const silkscreen = Silkscreen({
   display: "swap",
 });
 
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-condensed-face",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${portfolio.identity.name} — AI, Engineering & Imagination`,
@@ -62,7 +69,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${silkscreen.variable}`}
+      className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${silkscreen.variable} ${anton.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_PREPAINT_SCRIPT }} />
