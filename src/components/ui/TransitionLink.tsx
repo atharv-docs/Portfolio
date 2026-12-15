@@ -2,7 +2,13 @@
 
 import Link, { type LinkProps } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, type AnchorHTMLAttributes, type MouseEvent } from "react";
+import {
+  useEffect,
+  type AnchorHTMLAttributes,
+  type FocusEvent,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
 
 let resolvePending: (() => void) | null = null;
 let fallbackTimer = 0;
@@ -22,19 +28,42 @@ function finishPendingTransition() {
 type TransitionLinkProps = LinkProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps>;
 
+interface ViewTransitionLike {
+  finished?: Promise<unknown>;
+  ready?: Promise<unknown>;
+  updateCallbackDone?: Promise<unknown>;
+}
+
 export function TransitionLink({
   href,
   onClick,
+  onPointerEnter,
+  onFocus,
   onPointerMove,
   children,
   ...rest
 }: TransitionLinkProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const target = typeof href === "string" ? href : href.pathname ?? "";
 
   useEffect(() => {
     finishPendingTransition();
   }, [pathname]);
+
+  const prefetchTarget = () => {
+    if (target) router.prefetch(target);
+  };
+
+  const handlePointerEnter = (e: PointerEvent<HTMLAnchorElement>) => {
+    prefetchTarget();
+    onPointerEnter?.(e);
+  };
+
+  const handleFocus = (e: FocusEvent<HTMLAnchorElement>) => {
+    prefetchTarget();
+    onFocus?.(e);
+  };
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
@@ -49,12 +78,13 @@ export function TransitionLink({
       return;
     }
 
-    const target = typeof href === "string" ? href : href.pathname ?? "";
     const reduced = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     const doc = document as Document & {
-      startViewTransition?: (cb: () => Promise<void> | void) => void;
+      startViewTransition?: (
+        cb: () => Promise<void> | void
+      ) => ViewTransitionLike;
     };
 
     if (!target || reduced || typeof doc.startViewTransition !== "function") {
@@ -64,20 +94,30 @@ export function TransitionLink({
     e.preventDefault();
     finishPendingTransition();
 
-    doc.startViewTransition(
-      () =>
-        new Promise<void>((resolve) => {
-          resolvePending = resolve;
-          fallbackTimer = window.setTimeout(finishPendingTransition, 700);
-          router.push(target);
-        })
-    );
+    try {
+      const vt = doc.startViewTransition(
+        () =>
+          new Promise<void>((resolve) => {
+            resolvePending = resolve;
+            fallbackTimer = window.setTimeout(finishPendingTransition, 450);
+            router.push(target);
+          })
+      );
+      vt?.updateCallbackDone?.catch(() => {});
+      vt?.ready?.catch(() => {});
+      vt?.finished?.catch(() => {});
+    } catch {
+      finishPendingTransition();
+      router.push(target);
+    }
   };
 
   return (
     <Link
       href={href}
       onClick={handleClick}
+      onPointerEnter={handlePointerEnter}
+      onFocus={handleFocus}
       onPointerMove={onPointerMove}
       {...rest}
     >
