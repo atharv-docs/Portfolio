@@ -512,6 +512,18 @@ export const portfolio: PortfolioData = {
       ],
     },
     {
+      id: "newtonbotics",
+      organization: "NewtonBotics",
+      role: "Robotics Lab Involvement",
+      period: null,
+      description:
+        "Hands-on robotics lab work focused on embedded systems, electronics, and physical hardware integration.",
+      highlights: [
+        "Embedded systems and microcontroller prototyping",
+        "Electronics and robotics experimentation",
+      ],
+    },
+    {
       id: "socs",
       organization: "SOCS – Society of Computer Scientists",
       role: "Active Member & Technical Contributor",
@@ -524,15 +536,15 @@ export const portfolio: PortfolioData = {
       ],
     },
     {
-      id: "newtonbotics",
-      organization: "NewtonBotics",
-      role: "Robotics Lab Involvement",
+      id: "sage-club",
+      organization: "SAGE – Society of Advanced Gaming and Esports",
+      role: "Operations · Rishihood University",
       period: null,
       description:
-        "Hands-on robotics lab work focused on embedded systems, electronics, and physical hardware integration.",
+        "Operations team member at Rishihood University's official esports and gaming club, supporting tournament logistics and campus event execution.",
       highlights: [
-        "Embedded systems and microcontroller prototyping",
-        "Electronics and robotics experimentation",
+        "Esports tournament operations and event logistics",
+        "Campus gaming community coordination",
       ],
     },
     {

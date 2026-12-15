@@ -63,10 +63,10 @@ describe("portfolio central data schema", () => {
     }
   });
 
-  it("defines all 10 achievements with 5 featured Tier-1 items, 5 experience entries, and 6 lab topics", () => {
+  it("defines all 10 achievements with 5 featured Tier-1 items, 6 experience entries, and 6 lab topics", () => {
     expect(portfolio.achievements).toHaveLength(10);
     expect(portfolio.achievements.filter((a) => a.featured)).toHaveLength(5);
-    expect(portfolio.experience).toHaveLength(5);
+    expect(portfolio.experience).toHaveLength(6);
     expect(portfolio.lab).toHaveLength(6);
     expect(portfolio.education[0]?.institution).toBe(
       "Newton School of Technology, Rishihood University"

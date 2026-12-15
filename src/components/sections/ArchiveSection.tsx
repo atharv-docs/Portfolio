@@ -61,9 +61,12 @@ export function ArchiveSection() {
           </h3>
         </div>
 
-        <ol className="grid divide-y divide-[#1F1F1F] border-b border-[#1F1F1F] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-5">
+        <ol className="grid border-b border-[#1F1F1F] sm:grid-cols-2 lg:grid-cols-3">
           {portfolio.experience.map((exp, idx) => (
-            <li key={exp.id} className="relative px-6 pt-6 pb-7">
+            <li
+              key={exp.id}
+              className="relative border-t border-[#1F1F1F] px-6 pt-6 pb-7 first:border-t-0 sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(-n+3)]:border-t-0"
+            >
               <span
                 aria-hidden="true"
                 className="absolute top-0 left-6 h-2 w-2 -translate-y-1/2 bg-[#52525B]"
