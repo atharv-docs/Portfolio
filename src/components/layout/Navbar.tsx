@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useState, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
+import type Lenis from "lenis";
 
 const NAV_LINKS = [
   { label: "Index", href: "/#index" },
@@ -14,12 +16,40 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  const handleSectionClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    setMobileOpen(false);
+    if (pathname !== "/") return;
+    const hashIndex = href.indexOf("#");
+    if (hashIndex === -1) return;
+    const id = href.slice(hashIndex + 1);
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    e.preventDefault();
+    window.history.pushState(null, "", `#${id}`);
+
+    const reduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const lenis = (window as Window & { __lenis?: Lenis }).__lenis;
+    if (lenis && !reduced) {
+      lenis.scrollTo(target, { offset: id === "index" ? 0 : -56, duration: 1.0 });
+    } else {
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    }
+  };
 
   return (
     <header className="apple-glass fixed top-0 inset-x-0 z-40 h-14 border-b border-white/[0.08]">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link
           href="/#index"
+          onClick={(e) => handleSectionClick(e, "/#index")}
           className="text-sm font-medium tracking-tight text-[#F5F5F7] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
           Atharv Gupta
@@ -31,6 +61,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={(e) => handleSectionClick(e, item.href)}
                 className="rounded-full px-3 py-1.5 text-xs text-[#A0A0AB] transition-colors hover:bg-white/[0.07] hover:text-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 {item.label}
@@ -61,7 +92,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleSectionClick(e, item.href)}
                 className="text-sm text-[#A0A0AB] hover:text-[#F5F5F7]"
               >
                 {item.label}
