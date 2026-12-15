@@ -37,11 +37,15 @@ describe("portfolio central data schema", () => {
       expect(project.categories.length).toBeGreaterThan(0);
       expect(Array.isArray(project.techStack)).toBe(true);
       expect(Array.isArray(project.screenshots)).toBe(true);
-      expect(project.links).toEqual({
-        github: null,
-        demo: null,
-        docs: null,
-      });
+      if (project.slug === "medsimplify") {
+        expect(project.links.github).toBe(
+          "https://github.com/atharv-docs/Medical-Report-Summarizer"
+        );
+      } else {
+        expect(project.links.github).toBeNull();
+      }
+      expect(project.links.demo).toBeNull();
+      expect(project.links.docs).toBeNull();
     }
   });
 

@@ -217,8 +217,8 @@ export const portfolio: PortfolioData = {
       // TODO: Add project screenshots under public/images/projects/medsimplify/.
       screenshots: [],
       links: {
-        // TODO: Add verified GitHub repository, live demo, and documentation URLs.
-        github: null,
+        // TODO: Add verified live demo and documentation URLs.
+        github: "https://github.com/atharv-docs/Medical-Report-Summarizer",
         demo: null,
         docs: null,
       },
@@ -346,7 +346,15 @@ export const portfolio: PortfolioData = {
   skills: [
     {
       category: "Programming",
-      items: [{ name: "Python" }, { name: "C" }, { name: "JavaScript" }],
+      items: [
+        { name: "Python" },
+        { name: "C" },
+        { name: "C++" },
+        { name: "JavaScript" },
+        { name: "TypeScript" },
+        { name: "Bash" },
+        { name: "PowerShell" },
+      ],
     },
     {
       category: "AI & Machine Learning",
@@ -355,6 +363,11 @@ export const portfolio: PortfolioData = {
         { name: "Ollama" },
         { name: "Prompt Engineering" },
         { name: "Computer Vision" },
+        { name: "OpenCV" },
+        { name: "TensorFlow" },
+        { name: "Pandas" },
+        { name: "NumPy" },
+        { name: "Matplotlib" },
       ],
     },
     {
@@ -372,9 +385,17 @@ export const portfolio: PortfolioData = {
         { name: "HTML" },
         { name: "CSS" },
         { name: "JavaScript" },
+        { name: "TypeScript" },
         { name: "React" },
+        { name: "Next.js" },
+        { name: "Node.js" },
         { name: "Flask" },
         { name: "Tailwind CSS" },
+        { name: "Vite" },
+        { name: "Firebase" },
+        { name: "Supabase" },
+        { name: "MySQL" },
+        { name: "MongoDB" },
       ],
     },
     {
@@ -383,8 +404,13 @@ export const portfolio: PortfolioData = {
         { name: "Git" },
         { name: "GitHub" },
         { name: "Docker" },
+        { name: "Kubernetes" },
         { name: "Linux" },
         { name: "Cloudflare" },
+        { name: "Vercel" },
+        { name: "WireGuard" },
+        { name: "Pi-hole" },
+        { name: "FFmpeg" },
         { name: "Networking" },
       ],
     },
