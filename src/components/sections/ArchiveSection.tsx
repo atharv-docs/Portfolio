@@ -106,7 +106,7 @@ export function ArchiveSection() {
             return (
               <article
                 key={item.id}
-                className="grid items-baseline gap-2 px-6 py-3.5 sm:grid-cols-[44px_minmax(220px,1.1fr)_2fr_auto] sm:gap-6 sm:px-10"
+                className="grid items-baseline gap-2 px-6 py-3.5 sm:grid-cols-[44px_minmax(220px,1.1fr)_2fr_140px] sm:gap-6 sm:px-10"
               >
                 <span
                   className="text-[11px] tabular-nums text-[#52525B]"
