@@ -49,14 +49,14 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
 
           <h1 className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 uppercase tracking-[-0.02em] text-[#f5f5f7]">
             <span
-              className="text-[clamp(3.25rem,8.5vw,7rem)] leading-[0.86]"
+              className="text-[clamp(3.8rem,12vw,10.5rem)] leading-[0.92]"
               style={{ fontFamily: "var(--font-condensed)" }}
             >
               {primaryTitle}
             </span>
             {subtitle && (
               <span
-                className="text-[clamp(1.6rem,4vw,3.4rem)] leading-[0.92] text-[#e5e5ea]"
+                className="text-[clamp(1.75rem,4.5vw,3.8rem)] leading-[0.9] text-[#e5e5ea]"
                 style={{ fontFamily: "var(--font-condensed)" }}
               >
                 / {subtitle}
