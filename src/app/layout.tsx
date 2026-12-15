@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { TerminalProvider } from "@/components/terminal/TerminalProvider";
 import { CrtShaderCanvas } from "@/components/webgl/CrtShaderCanvas";
+import { CrtRouteWipe } from "@/components/ui/TransitionLink";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
@@ -99,6 +100,7 @@ export default function RootLayout({
         <TerminalProvider>
           <SmoothScrollProvider>
             <CrtShaderCanvas />
+            <CrtRouteWipe />
             <Navbar />
             <main className="relative">{children}</main>
           </SmoothScrollProvider>

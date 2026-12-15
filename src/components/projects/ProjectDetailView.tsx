@@ -51,10 +51,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                 <span>Back to projects</span>
               </TransitionLink>
 
-              <h1
-                className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2 uppercase tracking-[-0.02em] text-[#F4F4F5]"
-                style={{ viewTransitionName: `project-title-${study.slug}` }}
-              >
+              <h1 className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2 uppercase tracking-[-0.02em] text-[#F4F4F5]">
                 <span
                   className="text-[clamp(2.75rem,5.2vw,5.25rem)] font-bold leading-[0.9]"
                   style={{ fontFamily: "var(--font-oswald)" }}
@@ -100,10 +97,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </div>
 
           {/* Right Column (50%): Convex Fisheye CRT Telemetry Module */}
-          <div
-            className="lg:col-span-6"
-            style={{ viewTransitionName: `project-crt-${study.slug}` }}
-          >
+          <div className="lg:col-span-6">
             <ProjectTelemetrySvg study={study} />
           </div>
         </section>
