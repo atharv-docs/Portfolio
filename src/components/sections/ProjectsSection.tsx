@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECT_CATEGORIES, portfolio, type ProjectCategory } from "@/data/portfolio";
 import { CrtMonitorPreview } from "@/components/ui/CrtMonitorPreview";
+import { TransitionLink } from "@/components/ui/TransitionLink";
 
 export function ProjectsSection() {
   const [selected, setSelected] = useState<ProjectCategory>("All");
@@ -60,7 +60,7 @@ export function ProjectsSection() {
           {filtered.map((project, idx) => {
             const isLead = idx === 0 && selected === "All";
             return (
-              <Link
+              <TransitionLink
                 key={project.slug}
                 href={`/projects/${project.slug}`}
                 onPointerMove={(e) => {
@@ -83,7 +83,10 @@ export function ProjectsSection() {
                 <div className="relative z-10 flex flex-1 flex-col justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-xl font-semibold tracking-tight text-[#F5F5F7] sm:text-2xl">
+                      <h3
+                        className="text-xl font-semibold tracking-tight text-[#F5F5F7] sm:text-2xl"
+                        style={{ viewTransitionName: `project-title-${project.slug}` }}
+                      >
                         {project.title}
                       </h3>
                       <ArrowUpRight
@@ -113,10 +116,11 @@ export function ProjectsSection() {
                   className={`relative z-10 shrink-0 self-center ${
                     isLead ? "w-full sm:w-[320px] lg:w-[360px]" : "w-full sm:w-[210px] lg:w-[230px]"
                   }`}
+                  style={{ viewTransitionName: `project-crt-${project.slug}` }}
                 >
                   <CrtMonitorPreview slug={project.slug} />
                 </div>
-              </Link>
+              </TransitionLink>
             );
           })}
         </div>

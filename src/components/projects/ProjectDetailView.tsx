@@ -1,10 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowLeft, ArrowRight, Image as ImageIcon } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { getProjectCaseStudy } from "@/data/case-studies";
 import { ProjectArchDiagram } from "@/components/projects/ProjectArchDiagram";
 import { ProjectTelemetrySvg } from "@/components/projects/ProjectTelemetrySvg";
+import { TransitionLink } from "@/components/ui/TransitionLink";
 
 interface ProjectDetailViewProps {
   project: Project;
@@ -42,16 +42,19 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           {/* Left Column (50%) */}
           <div className="flex flex-col justify-between border-b border-[#1F1F1F] lg:col-span-6 lg:border-r lg:border-b-0">
             <div className="p-6 sm:p-8">
-              <Link
+              <TransitionLink
                 href="/#projects"
                 className="inline-flex items-center gap-2 text-xs text-[#71717A] transition-colors hover:text-[#F4F4F5]"
                 style={{ fontFamily: "var(--font-jetbrains)" }}
               >
                 <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Back to projects</span>
-              </Link>
+              </TransitionLink>
 
-              <h1 className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2 uppercase tracking-[-0.02em] text-[#F4F4F5]">
+              <h1
+                className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2 uppercase tracking-[-0.02em] text-[#F4F4F5]"
+                style={{ viewTransitionName: `project-title-${study.slug}` }}
+              >
                 <span
                   className="text-[clamp(2.75rem,5.2vw,5.25rem)] font-bold leading-[0.9]"
                   style={{ fontFamily: "var(--font-oswald)" }}
@@ -97,7 +100,10 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </div>
 
           {/* Right Column (50%): Convex Fisheye CRT Telemetry Module */}
-          <div className="lg:col-span-6">
+          <div
+            className="lg:col-span-6"
+            style={{ viewTransitionName: `project-crt-${study.slug}` }}
+          >
             <ProjectTelemetrySvg study={study} />
           </div>
         </section>
