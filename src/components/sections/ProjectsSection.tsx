@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECT_CATEGORIES, portfolio, type ProjectCategory } from "@/data/portfolio";
+import { CrtMonitorPreview } from "@/components/ui/CrtMonitorPreview";
 
 export function ProjectsSection() {
   const [selected, setSelected] = useState<ProjectCategory>("All");
@@ -67,8 +68,8 @@ export function ProjectsSection() {
                   e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
                   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
                 }}
-                className={`apple-surface pressable group relative flex flex-col justify-between overflow-hidden p-6 transition-[border-color,transform] duration-200 hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                  isLead ? "md:col-span-2 p-7 sm:p-8" : ""
+                className={`pressable group relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0e12] p-5 transition-[border-color,transform] duration-200 hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:flex-row sm:items-stretch sm:p-6 ${
+                  isLead ? "md:col-span-2" : ""
                 }`}
               >
                 <div
@@ -76,35 +77,45 @@ export function ProjectsSection() {
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   style={{
                     background:
-                      "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.08), transparent 70%)",
+                      "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.06), transparent 70%)",
                   }}
                 />
-                <div className="relative z-10">
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-xl font-semibold tracking-tight text-[#F5F5F7] sm:text-2xl">
-                      {project.title}
-                    </h3>
-                    <ArrowUpRight
-                      className="mt-1 h-4 w-4 shrink-0 text-[#686872] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky-300"
-                      strokeWidth={1.5}
-                    />
+                <div className="relative z-10 flex flex-1 flex-col justify-between">
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-xl font-semibold tracking-tight text-[#F5F5F7] sm:text-2xl">
+                        {project.title}
+                      </h3>
+                      <ArrowUpRight
+                        className="mt-1 h-4 w-4 shrink-0 text-[#686872] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5F5F7]"
+                        strokeWidth={1.5}
+                      />
+                    </div>
+
+                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#A0A0AB]">
+                      {project.summary}
+                    </p>
                   </div>
 
-                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#A0A0AB]">
-                    {project.summary}
-                  </p>
+                  <ul className="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px] text-[#A0A0AB]">
+                    {project.techStack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <ul className="relative z-10 mt-8 flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-4 font-mono text-[11px] text-[#A0A0AB]">
-                  {project.techStack.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+                <div
+                  className={`relative z-10 shrink-0 self-center ${
+                    isLead ? "w-full sm:w-[320px] lg:w-[360px]" : "w-full sm:w-[210px] lg:w-[230px]"
+                  }`}
+                >
+                  <CrtMonitorPreview slug={project.slug} />
+                </div>
               </Link>
             );
           })}
