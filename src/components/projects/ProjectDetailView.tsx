@@ -40,7 +40,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
         {/* Hero & Sub-Hero 50/50 Split Grid */}
         <section className="grid border-b border-[#1F1F1F] lg:grid-cols-12">
           {/* Left Column (50%) */}
-          <div className="flex flex-col justify-between border-b border-[#1F1F1F] lg:col-span-6 lg:border-r lg:border-b-0">
+          <div className="case-enter flex flex-col justify-between border-b border-[#1F1F1F] lg:col-span-6 lg:border-r lg:border-b-0">
             <div className="p-6 sm:p-8">
               <TransitionLink
                 href="/#projects"
@@ -97,7 +97,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </div>
 
           {/* Right Column (50%): Convex Fisheye CRT Telemetry Module */}
-          <div className="lg:col-span-6">
+          <div className="case-crt-enter lg:col-span-6">
             <ProjectTelemetrySvg study={study} />
           </div>
         </section>
@@ -105,7 +105,10 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
         {/* Bottom 3-Column Bento Grid */}
         <section className="grid lg:grid-cols-12">
           {/* Column 1: Narrative Stack */}
-          <div className="flex flex-col divide-y divide-[#1F1F1F] border-b border-[#1F1F1F] lg:col-span-4 lg:border-r lg:border-b-0">
+          <div
+            className="case-enter flex flex-col divide-y divide-[#1F1F1F] border-b border-[#1F1F1F] lg:col-span-4 lg:border-r lg:border-b-0"
+            style={{ animationDelay: "90ms" }}
+          >
             <div className="p-6 sm:p-8">
               <SectionHeading index="01" label="Overview" />
               <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
@@ -129,7 +132,10 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </div>
 
           {/* Column 2: System Architecture + Development Process */}
-          <div className="flex flex-col divide-y divide-[#1F1F1F] border-b border-[#1F1F1F] lg:col-span-4 lg:border-r lg:border-b-0">
+          <div
+            className="case-enter flex flex-col divide-y divide-[#1F1F1F] border-b border-[#1F1F1F] lg:col-span-4 lg:border-r lg:border-b-0"
+            style={{ animationDelay: "140ms" }}
+          >
             <div className="flex-1 p-6 sm:p-8">
               <SectionHeading index="04" label="Architecture" />
               <ProjectArchDiagram
@@ -152,7 +158,10 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </div>
 
           {/* Column 3: Technology Stack, Artifacts & Links, Screenshots Gallery */}
-          <div className="flex flex-col divide-y divide-[#1F1F1F] lg:col-span-4">
+          <div
+            className="case-enter flex flex-col divide-y divide-[#1F1F1F] lg:col-span-4"
+            style={{ animationDelay: "190ms" }}
+          >
             <div className="p-6 sm:p-8">
               <SectionHeading index="06" label="Technology Stack" />
               <dl className="mt-4 divide-y divide-[#1F1F1F] border-y border-[#1F1F1F] text-xs">

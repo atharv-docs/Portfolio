@@ -11,25 +11,24 @@ import {
   type PointerEvent,
 } from "react";
 
-const WIPE_EVENT = "portfolio:crt-wipe";
+const WIPE_EVENT = "portfolio:route-fade";
 
 let wipeTimer = 0;
 
-function emitWipe(phase: "in" | "out" | "idle") {
-  window.dispatchEvent(new CustomEvent(WIPE_EVENT, { detail: phase }));
+function emitFade(active: boolean) {
+  window.dispatchEvent(new CustomEvent(WIPE_EVENT, { detail: active }));
 }
 
 export function CrtRouteWipe() {
   const pathname = usePathname();
-  const [phase, setPhase] = useState<"idle" | "in" | "out">("idle");
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onWipe = (e: Event) => {
-      const next = (e as CustomEvent<"idle" | "in" | "out">).detail;
-      setPhase(next);
+    const onFade = (e: Event) => {
+      setVisible(Boolean((e as CustomEvent<boolean>).detail));
     };
-    window.addEventListener(WIPE_EVENT, onWipe);
-    return () => window.removeEventListener(WIPE_EVENT, onWipe);
+    window.addEventListener(WIPE_EVENT, onFade);
+    return () => window.removeEventListener(WIPE_EVENT, onFade);
   }, []);
 
   useEffect(() => {
@@ -37,30 +36,17 @@ export function CrtRouteWipe() {
       window.clearTimeout(wipeTimer);
       wipeTimer = 0;
     }
-    const t1 = window.setTimeout(() => setPhase("out"), 20);
-    const t2 = window.setTimeout(() => setPhase("idle"), 260);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
+    const id = requestAnimationFrame(() => setVisible(false));
+    return () => cancelAnimationFrame(id);
   }, [pathname]);
-
-  if (phase === "idle") return null;
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[95] flex items-center justify-center bg-[#050507] transition-opacity duration-200 ease-out ${
-        phase === "in" ? "opacity-100" : "opacity-0"
+      className={`pointer-events-none fixed inset-0 z-[95] bg-[#080808] transition-opacity duration-200 ease-out ${
+        visible ? "opacity-100" : "opacity-0"
       }`}
-    >
-      <div className="crt-scanlines absolute inset-0" />
-      <div
-        className={`h-[2px] w-full bg-[#B4FFE5] shadow-[0_0_24px_rgba(0,229,255,0.85)] transition-transform duration-200 ease-out ${
-          phase === "in" ? "scale-x-100" : "scale-x-0"
-        }`}
-      />
-    </div>
+    />
   );
 }
 
@@ -112,13 +98,13 @@ export function TransitionLink({
     if (!target || reduced) return;
 
     e.preventDefault();
-    emitWipe("in");
+    emitFade(true);
 
     if (wipeTimer) window.clearTimeout(wipeTimer);
     wipeTimer = window.setTimeout(() => {
       router.push(target);
-      wipeTimer = window.setTimeout(() => emitWipe("out"), 900);
-    }, 170);
+      wipeTimer = window.setTimeout(() => emitFade(false), 900);
+    }, 180);
   };
 
   return (

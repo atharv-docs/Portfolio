@@ -91,6 +91,43 @@ html[data-intro="pending"] body::before {
   }
 }
 
+@keyframes caseStudyRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes caseStudyCrtIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.case-enter {
+  animation: caseStudyRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.case-crt-enter {
+  animation: caseStudyCrtIn 480ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-enter,
+  .case-crt-enter {
+    animation: none;
+  }
+}
+
 .crt-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
