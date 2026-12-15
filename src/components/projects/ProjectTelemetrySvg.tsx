@@ -110,22 +110,22 @@ function drawTelemetryBuffer(
   ctx.stroke();
   ctx.restore();
 
-  // Bottom-left spectrum histogram
+  // Bottom-left spectrum histogram (subtle live pulse)
   ctx.save();
-  ctx.globalAlpha = 0.32;
-  const bars = [6, 14, 22, 11, 18, 26, 12, 8, 16, 9, 5, 11];
-  bars.forEach((h, i) => {
-    ctx.fillRect(18 + i * 5, 134 - h, 3, h);
+  ctx.globalAlpha = 0.36;
+  const baseBars = [6, 14, 22, 11, 18, 26, 12, 8, 16, 9, 5, 11];
+  baseBars.forEach((h, i) => {
+    const mod = Math.max(3, Math.round(h + Math.sin(t * 3.5 + i * 0.7) * 5));
+    ctx.fillRect(18 + i * 5, 134 - mod, 3, mod);
   });
   ctx.restore();
 
-  // Primary waveform (parsed from SVG path coordinates 0..360 x 0..100 mapped into 16..364 x 40..136)
+  // Primary waveform (animated per project mode)
   ctx.lineWidth = 1.8;
   ctx.beginPath();
   const nums = crtTelemetry.path.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
   const shift = (t * 24) % 360;
   if (crtTelemetry.wireframeKind === "ecg") {
-    // Animated live ECG sweep
     for (let px = 0; px <= 344; px += 2) {
       const p = (px + shift) % 115;
       let y = 92;
@@ -138,15 +138,31 @@ function drawTelemetryBuffer(
       if (px === 0) ctx.moveTo(18 + px, y);
       else ctx.lineTo(18 + px, y);
     }
+  } else if (crtTelemetry.wireframeKind === "face" || crtTelemetry.wireframeKind === "wave") {
+    for (let px = 0; px <= 344; px += 3) {
+      const env =
+        Math.sin(px * 0.05 + t * 4.5) * Math.sin(px * 0.14 - t * 2.5) * 26;
+      const y = 88 + env;
+      if (px === 0) ctx.moveTo(18 + px, y);
+      else ctx.lineTo(18 + px, y);
+    }
   } else {
     for (let i = 0; i + 1 < nums.length; i += 2) {
       const x = 18 + (nums[i] / 360) * 344;
-      const y = 40 + (nums[i + 1] / 100) * 92;
+      const wave = Math.sin(t * 2.2 + i * 0.45) * 3.5;
+      const y = 40 + (nums[i + 1] / 100) * 92 + wave;
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
   }
   ctx.stroke();
+
+  // Animated scan beam / live cursor dot along active step
+  const beamX = 18 + ((t * 52) % 344);
+  ctx.save();
+  ctx.globalAlpha = 0.18;
+  ctx.fillRect(beamX, 36, 2, 100);
+  ctx.restore();
 
   // Step markers
   ctx.font = "9px monospace";
@@ -177,8 +193,14 @@ function drawTelemetryBuffer(
     ctx.fillRect(23, 195, 8, 8);
     ctx.fillRect(35, 193, 6, 6);
   } else if (crtTelemetry.wireframeKind === "face") {
-    ctx.fillRect(27, 184, 4, 4);
-    ctx.fillRect(39, 184, 4, 4);
+    const blink = Math.sin(t * 2.2) > 0.94;
+    if (!blink) {
+      ctx.fillRect(27, 184, 4, 4);
+      ctx.fillRect(39, 184, 4, 4);
+    } else {
+      ctx.fillRect(27, 186, 4, 1.5);
+      ctx.fillRect(39, 186, 4, 1.5);
+    }
     ctx.beginPath();
     ctx.arc(35, 193, 7, 0.2, Math.PI - 0.2);
     ctx.stroke();
@@ -282,18 +304,36 @@ export function ProjectTelemetrySvg({ study }: ProjectTelemetrySvgProps) {
     };
 
     renderFrame(0);
-    if (reduced || study.crtTelemetry.wireframeKind !== "ecg") return;
+    if (reduced) return;
 
+    let visible = false;
     const tick = (now: number) => {
+      raf = 0;
+      if (!visible) return;
       if (now - lastDraw >= 66) {
         lastDraw = now;
         renderFrame(now / 1000);
       }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !raf) {
+          lastDraw = 0;
+          raf = requestAnimationFrame(tick);
+        } else if (!visible && raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { threshold: 0.1 }
+    );
+    io.observe(canvas);
 
     return () => {
+      io.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
   }, [study]);
