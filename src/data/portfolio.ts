@@ -257,45 +257,20 @@ export const portfolio: PortfolioData = {
       },
     },
     {
-      slug: "medsimplify",
-      title: "MedSimplify",
-      shortLabel: "Medical Report Analyzer",
-      summary:
-        "An AI-powered medical report analyzer that simplifies complex medical information using OCR and language models.",
-      categories: ["AI/ML", "Web Development"],
-      techStack: ["OCR", "Language Models", "AI/ML"],
+      slug: "valetos",
+      title: "ValetOS",
+      shortLabel: "Digital Valet System",
+      summary: "A QR-based digital valet management application.",
+      categories: ["Web Development"],
+      techStack: ["QR Systems", "Web Application"],
       overview:
-        "MedSimplify applies optical character recognition and language models to extract text from medical reports and translate dense clinical terminology into clearer, readable explanations.",
+        "ValetOS streamlines vehicle check-in and retrieval workflows through a QR-based digital valet management application.",
       // TODO: Add detailed problem statement, solution, architecture, and build notes.
       problemStatement: null,
       solution: null,
       architecture: null,
       developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/medsimplify/.
-      screenshots: [],
-      links: {
-        // TODO: Add verified live demo and documentation URLs.
-        github: "https://github.com/atharv-docs/Medical-Report-Summarizer",
-        demo: null,
-        docs: null,
-      },
-    },
-    {
-      slug: "emotion-buddy",
-      title: "Emotion Buddy",
-      shortLabel: "Interactive Pi Companion",
-      summary:
-        "A Raspberry Pi-powered interactive companion featuring expressive animations, voice interaction, and AI integration.",
-      categories: ["AI/ML", "Hardware & Robotics", "IoT"],
-      techStack: ["Raspberry Pi", "Voice Interaction", "AI Integration"],
-      overview:
-        "Emotion Buddy brings software intelligence into a physical desk companion running on Raspberry Pi—pairing expressive on-device animations with voice interaction and AI integration.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
-      problemStatement: null,
-      solution: null,
-      architecture: null,
-      developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/emotion-buddy/.
+      // TODO: Add project screenshots under public/images/projects/valetos/.
       screenshots: [],
       links: {
         // TODO: Add verified GitHub repository, live demo, and documentation URLs.
@@ -329,29 +304,6 @@ export const portfolio: PortfolioData = {
       },
     },
     {
-      slug: "valetos",
-      title: "ValetOS",
-      shortLabel: "Digital Valet System",
-      summary: "A QR-based digital valet management application.",
-      categories: ["Web Development"],
-      techStack: ["QR Systems", "Web Application"],
-      overview:
-        "ValetOS streamlines vehicle check-in and retrieval workflows through a QR-based digital valet management application.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
-      problemStatement: null,
-      solution: null,
-      architecture: null,
-      developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/valetos/.
-      screenshots: [],
-      links: {
-        // TODO: Add verified GitHub repository, live demo, and documentation URLs.
-        github: null,
-        demo: null,
-        docs: null,
-      },
-    },
-    {
       slug: "festum-informaticae",
       title: "Festum Informaticae",
       shortLabel: "Festival Tech Infrastructure",
@@ -371,6 +323,54 @@ export const portfolio: PortfolioData = {
       links: {
         // TODO: Add verified GitHub repository, live demo, and documentation URLs.
         github: null,
+        demo: null,
+        docs: null,
+      },
+    },
+    {
+      slug: "emotion-buddy",
+      title: "Emotion Buddy",
+      shortLabel: "Interactive Pi Companion",
+      summary:
+        "A Raspberry Pi-powered interactive companion featuring expressive animations, voice interaction, and AI integration.",
+      categories: ["AI/ML", "Hardware & Robotics", "IoT"],
+      techStack: ["Raspberry Pi", "Voice Interaction", "AI Integration"],
+      overview:
+        "Emotion Buddy brings software intelligence into a physical desk companion running on Raspberry Pi—pairing expressive on-device animations with voice interaction and AI integration.",
+      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+      problemStatement: null,
+      solution: null,
+      architecture: null,
+      developmentProcess: null,
+      // TODO: Add project screenshots under public/images/projects/emotion-buddy/.
+      screenshots: [],
+      links: {
+        // TODO: Add verified GitHub repository, live demo, and documentation URLs.
+        github: null,
+        demo: null,
+        docs: null,
+      },
+    },
+    {
+      slug: "medsimplify",
+      title: "MedSimplify",
+      shortLabel: "Medical Report Analyzer",
+      summary:
+        "An AI-powered medical report analyzer that simplifies complex medical information using OCR and language models.",
+      categories: ["AI/ML", "Web Development"],
+      techStack: ["OCR", "Language Models", "AI/ML"],
+      overview:
+        "MedSimplify applies optical character recognition and language models to extract text from medical reports and translate dense clinical terminology into clearer, readable explanations.",
+      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+      problemStatement: null,
+      solution: null,
+      architecture: null,
+      developmentProcess: null,
+      // TODO: Add project screenshots under public/images/projects/medsimplify/.
+      screenshots: [],
+      links: {
+        // TODO: Add verified live demo and documentation URLs.
+        github: "https://github.com/atharv-docs/Medical-Report-Summarizer",
         demo: null,
         docs: null,
       },

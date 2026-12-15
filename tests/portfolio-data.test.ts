@@ -25,11 +25,11 @@ describe("portfolio central data schema", () => {
       "beatiq",
       "who-touched-my-tarball",
       "urvara",
-      "medsimplify",
-      "emotion-buddy",
-      "karigar",
       "valetos",
+      "karigar",
       "festum-informaticae",
+      "emotion-buddy",
+      "medsimplify",
       "mindmantra",
     ]);
 
