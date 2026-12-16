@@ -34,7 +34,7 @@ export function ProjectsSection() {
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap gap-1 rounded-full border border-white/[0.09] bg-[#0D0D11] p-1 font-mono text-xs">
+          <div role="group" aria-label="Filter projects" className="inline-flex flex-wrap gap-1 rounded-full border border-white/[0.09] bg-[#0D0D11] p-1 font-mono text-xs">
             {PROJECT_CATEGORIES.map((category) => {
               const active = selected === category;
               return (
@@ -43,7 +43,7 @@ export function ProjectsSection() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelected(category)}
-                  className={`pressable rounded-full px-3.5 py-1.5 transition-colors ${
+                  className={`pressable rounded-full px-3.5 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D11] ${
                     active
                       ? "bg-[#F5F5F7] text-[#070709] font-medium"
                       : "text-[#8E8E98] hover:text-[#F5F5F7]"
@@ -55,6 +55,15 @@ export function ProjectsSection() {
             })}
           </div>
         </div>
+
+        <p
+          aria-live="polite"
+          aria-atomic="true"
+          className="mb-3 font-mono text-[11px] text-[#686872]"
+        >
+          Showing {filtered.length} {filtered.length === 1 ? "project" : "projects"}
+          {selected !== "All" ? ` in ${selected}` : ""}
+        </p>
 
         <div className="grid gap-4 md:grid-cols-2">
           {filtered.map((project, idx) => {
