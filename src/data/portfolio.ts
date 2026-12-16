@@ -210,7 +210,7 @@ export const portfolio: PortfolioData = {
     },
     {
       slug: "who-touched-my-tarball",
-      title: "who-touched-my-tarball",
+      title: "Who Touched My Tarball",
       shortLabel: "Hacktoberfest 2026",
       summary:
         "Team HardCarry project built for Hacktoberfest 2026 (Problem Statement 4).",
