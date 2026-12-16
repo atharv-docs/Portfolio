@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Image as ImageIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { getProjectCaseStudy } from "@/data/case-studies";
 import { ProjectArchDiagram } from "@/components/projects/ProjectArchDiagram";
@@ -14,7 +14,7 @@ function SectionHeading({ index, label }: { index: string; label: string }) {
   return (
     <h2
       className="text-xs uppercase tracking-[0.06em] text-[#71717A]"
-      style={{ fontFamily: "var(--font-jetbrains)" }}
+      style={{ fontFamily: "var(--font-mono-face)" }}
     >
       <span>{index} / </span>
       <span className="text-[#F4F4F5]">{label}</span>
@@ -34,7 +34,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
   return (
     <div
       className="relative z-10 min-h-screen bg-[#080808] pt-14 text-[#F4F4F5]"
-      style={{ fontFamily: "var(--font-inter)" }}
+      style={{ fontFamily: "var(--font-body-face)" }}
     >
       <article className="mx-auto max-w-[1440px] border-x border-[#1F1F1F]">
         {/* Hero & Sub-Hero 50/50 Split Grid */}
@@ -45,7 +45,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               <TransitionLink
                 href="/#projects"
                 className="inline-flex items-center gap-2 text-xs text-[#71717A] transition-colors hover:text-[#F4F4F5]"
-                style={{ fontFamily: "var(--font-jetbrains)" }}
+                style={{ fontFamily: "var(--font-mono-face)" }}
               >
                 <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Back to projects</span>
@@ -54,14 +54,14 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               <h1 className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2 uppercase tracking-[-0.02em] text-[#F4F4F5]">
                 <span
                   className="text-[clamp(2.75rem,5.2vw,5.25rem)] font-bold leading-[0.9]"
-                  style={{ fontFamily: "var(--font-oswald)" }}
+                  style={{ fontFamily: "var(--font-display-face)" }}
                 >
                   {study.title}
                 </span>
                 {study.subtitle && (
                   <span
                     className="text-[clamp(1.25rem,2.2vw,2.1rem)] font-bold leading-[0.95] text-[#D4D4D8]"
-                    style={{ fontFamily: "var(--font-oswald)" }}
+                    style={{ fontFamily: "var(--font-display-face)" }}
                   >
                     / {study.subtitle}
                   </span>
@@ -79,7 +79,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                   <span
                     key={tag}
                     className="border border-[#2A2A2A] bg-[#0D0D0D] px-2.5 py-1 text-[11px] uppercase tracking-[0.04em] text-[#A1A1AA]"
-                    style={{ fontFamily: "var(--font-jetbrains)" }}
+                    style={{ fontFamily: "var(--font-mono-face)" }}
                   >
                     {tag}
                   </span>
@@ -87,7 +87,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                 {study.slug === "beatiq" && (
                   <span
                     className="border border-[#2A2A2A] bg-[#0D0D0D] px-2.5 py-1 text-[11px] uppercase tracking-[0.04em] text-[#F4F4F5]"
-                    style={{ fontFamily: "var(--font-jetbrains)" }}
+                    style={{ fontFamily: "var(--font-mono-face)" }}
                   >
                     IEEE YESIST12 2024 · SPECIAL AWARD
                   </span>
@@ -116,19 +116,23 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               </p>
             </div>
 
-            <div className="p-6 sm:p-8">
-              <SectionHeading index="02" label="Problem Statement" />
-              <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
-                {study.problem ?? "Write-up pending."}
-              </p>
-            </div>
+            {study.problem && (
+              <div className="p-6 sm:p-8">
+                <SectionHeading index="02" label="Problem Statement" />
+                <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
+                  {study.problem}
+                </p>
+              </div>
+            )}
 
-            <div className="p-6 sm:p-8">
-              <SectionHeading index="03" label="Solution" />
-              <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
-                {study.solution ?? "Write-up pending."}
-              </p>
-            </div>
+            {study.solution && (
+              <div className="p-6 sm:p-8">
+                <SectionHeading index="03" label="Solution" />
+                <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
+                  {study.solution}
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Column 2: System Architecture + Development Process */}
@@ -149,12 +153,14 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               )}
             </div>
 
-            <div className="p-6 sm:p-8">
-              <SectionHeading index="05" label="Development Process" />
-              <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
-                {study.developmentProcess ?? "Write-up pending."}
-              </p>
-            </div>
+            {study.developmentProcess && (
+              <div className="p-6 sm:p-8">
+                <SectionHeading index="05" label="Development Process" />
+                <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
+                  {study.developmentProcess}
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Column 3: Technology Stack, Artifacts & Links, Screenshots Gallery */}
@@ -168,7 +174,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                 <div className="grid grid-cols-3 gap-2 py-2.5">
                   <dt
                     className="text-[#71717A]"
-                    style={{ fontFamily: "var(--font-jetbrains)" }}
+                    style={{ fontFamily: "var(--font-mono-face)" }}
                   >
                     Categories
                   </dt>
@@ -179,7 +185,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                 <div className="grid grid-cols-3 gap-2 py-2.5">
                   <dt
                     className="text-[#71717A]"
-                    style={{ fontFamily: "var(--font-jetbrains)" }}
+                    style={{ fontFamily: "var(--font-mono-face)" }}
                   >
                     Stack
                   </dt>
@@ -190,7 +196,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                 <div className="grid grid-cols-3 gap-2 py-2.5">
                   <dt
                     className="text-[#71717A]"
-                    style={{ fontFamily: "var(--font-jetbrains)" }}
+                    style={{ fontFamily: "var(--font-mono-face)" }}
                   >
                     Domain
                   </dt>
@@ -201,17 +207,17 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               </dl>
             </div>
 
-            <div className="p-6 sm:p-8">
-              <SectionHeading index="07" label="Artifacts & Links" />
-              <div
-                className="mt-4 divide-y divide-[#1F1F1F] border-y border-[#1F1F1F]"
-                style={{ fontFamily: "var(--font-jetbrains)" }}
-              >
-                {linkItems.map((item) =>
-                  item.href ? (
+            {linkItems.some((item) => item.href) && (
+              <div className="p-6 sm:p-8">
+                <SectionHeading index="07" label="Artifacts & Links" />
+                <div
+                  className="mt-4 divide-y divide-[#1F1F1F] border-y border-[#1F1F1F]"
+                  style={{ fontFamily: "var(--font-mono-face)" }}
+                >
+                  {linkItems.filter((item) => item.href).map((item) => (
                     <a
                       key={item.label}
-                      href={item.href}
+                      href={item.href!}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex items-center justify-between py-3 text-xs text-[#F4F4F5] transition-colors hover:text-white"
@@ -225,25 +231,14 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                       </span>
                       <span className="text-[11px] text-[#71717A]">Open</span>
                     </a>
-                  ) : (
-                    <div
-                      key={item.label}
-                      className="flex items-center justify-between py-3 text-xs text-[#71717A]"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                        <span>{item.label}</span>
-                      </span>
-                      <span className="text-[11px]">Coming Soon</span>
-                    </div>
-                  )
-                )}
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
-            <div className="p-6 sm:p-8">
-              <SectionHeading index="08" label="Screenshots Gallery" />
-              {study.screenshots.length > 0 ? (
+            {study.screenshots.length > 0 && (
+              <div className="p-6 sm:p-8">
+                <SectionHeading index="08" label="Screenshots Gallery" />
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {study.screenshots.map((shot) => (
                     <figure
@@ -261,7 +256,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                       {shot.caption && (
                         <figcaption
                           className="border-t border-[#1F1F1F] px-2.5 py-1.5 text-[11px] text-[#71717A]"
-                          style={{ fontFamily: "var(--font-jetbrains)" }}
+                          style={{ fontFamily: "var(--font-mono-face)" }}
                         >
                           {shot.caption}
                         </figcaption>
@@ -269,28 +264,9 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                     </figure>
                   ))}
                 </div>
-              ) : (
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {[1, 2].map((slot) => (
-                    <div
-                      key={slot}
-                      className="flex aspect-video flex-col items-center justify-center border border-dashed border-[#2A2A2A] bg-[#0B0B0B] p-3 text-center"
-                    >
-                      <ImageIcon
-                        className="h-4 w-4 text-[#71717A]"
-                        strokeWidth={1.5}
-                      />
-                      <span
-                        className="mt-1.5 text-[10px] text-[#71717A]"
-                        style={{ fontFamily: "var(--font-jetbrains)" }}
-                      >
-                        {`SLOT 0${slot} // PENDING`}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+              </div>
+            )}
+
           </div>
         </section>
       </article>
