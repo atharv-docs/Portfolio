@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 gsap.registerPlugin(useGSAP);
 
@@ -123,13 +123,22 @@ export function HeroSection() {
             AI • Robotics • Embedded Systems
           </p>
         </div>
-        <a
-          href="#about"
-          className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-[#A0A0AB] transition-colors hover:text-[#B4FFE5]"
-        >
-          <span>Scroll</span>
-          <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="#projects"
+            className="pressable inline-flex min-h-10 items-center gap-2 rounded-full bg-[#B4FFE5] px-4 py-2 font-mono text-xs font-medium text-[#070709] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4FFE5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070709]"
+          >
+            <span>Browse projects</span>
+            <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />
+          </a>
+          <a
+            href="#contact"
+            className="pressable inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/[0.14] px-4 py-2 font-mono text-xs text-[#D7D7DE] transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4FFE5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070709]"
+          >
+            <span>Contact</span>
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+          </a>
+        </div>
       </div>
     </section>
   );
