@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Archivo_Black, IBM_Plex_Mono, Inter, JetBrains_Mono, Oswald, Silkscreen, Space_Grotesk } from "next/font/google";
+import { Archivo_Black, IBM_Plex_Mono, Silkscreen, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { TerminalProvider } from "@/components/terminal/TerminalProvider";
@@ -36,35 +36,11 @@ const silkscreen = Silkscreen({
   display: "swap",
 });
 
-const anton = Anton({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-condensed-face",
-  display: "swap",
-});
-
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: "700",
-  variable: "--font-oswald-face",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-inter-face",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-jetbrains-face",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL("https://atharv-portflio.vercel.app"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: `${portfolio.identity.name} — AI, Engineering & Imagination`,
     template: `%s · ${portfolio.identity.name}`,
@@ -77,6 +53,7 @@ export const metadata: Metadata = {
       "Experimental retro-futuristic developer portfolio of Atharv Gupta.",
     type: "website",
     locale: "en_US",
+    url: "/",
   },
 };
 
@@ -91,7 +68,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${silkscreen.variable} ${anton.variable} ${oswald.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${silkscreen.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_PREPAINT_SCRIPT }} />
