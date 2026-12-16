@@ -95,17 +95,7 @@ export function ContactSection({ hasResumeFile = false }: { hasResumeFile?: bool
               <Download className="h-4 w-4 text-[#8E8E98]" strokeWidth={1.5} />
               <span>Resume</span>
             </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/[0.07] bg-[#0B0B0E] px-4 py-2.5 text-[#686872]"
-            >
-              <Download className="h-4 w-4" strokeWidth={1.5} />
-              <span>Resume (Pending)</span>
-            </button>
-          )}
+          ) : null}
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-6 font-mono text-xs text-[#686872]">
