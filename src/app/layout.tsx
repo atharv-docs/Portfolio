@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Archivo_Black, IBM_Plex_Mono, Inter, JetBrains_Mono, Oswald, Silkscreen, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
+import { ProjectNavigationProvider } from "@/components/projects/ProjectNavigation";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { TerminalProvider } from "@/components/terminal/TerminalProvider";
-import { CrtShaderCanvas } from "@/components/webgl/CrtShaderCanvas";
 import { CrtRouteWipe } from "@/components/ui/TransitionLink";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
@@ -64,6 +64,11 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#070709",
+};
+
 export const metadata: Metadata = {
   title: {
     default: `${portfolio.identity.name} — AI, Engineering & Imagination`,
@@ -99,10 +104,11 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#070709] text-[#F5F5F7] antialiased">
         <TerminalProvider>
           <SmoothScrollProvider>
-            <CrtShaderCanvas />
             <CrtRouteWipe />
             <Navbar />
-            <main className="relative">{children}</main>
+            <main className="relative">
+              <ProjectNavigationProvider>{children}</ProjectNavigationProvider>
+            </main>
           </SmoothScrollProvider>
         </TerminalProvider>
       </body>

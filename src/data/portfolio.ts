@@ -187,22 +187,20 @@ export const portfolio: PortfolioData = {
     {
       slug: "beatiq",
       title: "BeatIQ / Heart Guard Glove",
-      shortLabel: "Preventive Health Wearable",
+      shortLabel: "Wearable health concept",
       summary:
-        "An AI and IoT-based wearable health monitoring system focused on preventive healthcare.",
+        "A smart glove concept that lets people choose which health updates to share with family and ask for help without unlocking a phone.",
       categories: ["AI/ML", "Hardware & Robotics", "IoT"],
-      techStack: ["AI/ML", "IoT", "Wearable Sensors"],
+      techStack: ["ESP32", "MAX30102", "Bluetooth LE"],
       overview:
-        "BeatIQ (Heart Guard Glove) is an AI and IoT-based wearable health monitoring system designed around preventive healthcare, combining wearable sensing with intelligent analysis. Recognized with a Special Award at IEEE YESIST12 2024.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+        "Imagine a parent in Pune and a daughter in Bengaluru. The parent wants to live independently. The daughter wants to know when to call. With BeatIQ, the parent could send her an SOS while keeping everyday readings private.",
       problemStatement: null,
       solution: null,
-      architecture: null,
+      architecture:
+        "The design pairs a washable, fingerless glove with a removable ESP32 wrist module. A MAX30102 optical sensor picks up pulse signals. A recessed button and vibration motor let the wearer request help and feel confirmation without looking at a screen.",
       developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/beatiq/ and list them here.
       screenshots: [],
       links: {
-        // TODO: Add verified GitHub repository, live demo, and documentation URLs.
         github: null,
         demo: null,
         docs: null,
@@ -210,24 +208,21 @@ export const portfolio: PortfolioData = {
     },
     {
       slug: "who-touched-my-tarball",
-      title: "who-touched-my-tarball",
-      shortLabel: "Hacktoberfest 2026",
+      title: "Who Touched My Tarball",
+      shortLabel: "Supply Chain Security",
       summary:
-        "Team HardCarry project built for Hacktoberfest 2026 (Problem Statement 4).",
+        "A Python security tool that compares npm and PyPI release packages with their claimed source and flags unexplained changes.",
       categories: ["Web Development"],
-      techStack: ["GitHub", "Team HardCarry", "Hacktoberfest 2026"],
+      techStack: ["Python", "Typer", "npm + PyPI", "SLSA / PEP 740", "Ollama", "SQLite"],
       overview:
-        "Collaborative project by Team HardCarry created for Hacktoberfest 2026 under Problem Statement 4.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+        "Built by HardCarry teammates Aryansh Agarwal and Atharv Gupta for Hacktoberfest 2026, WhoTouchedMyTarball compares published packages with the source they claim to come from and reports evidence-backed risk.",
       problemStatement: null,
       solution: null,
       architecture: null,
       developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/who-touched-my-tarball/.
       screenshots: [],
       links: {
-        // TODO: Add verified live demo and documentation URLs.
-        github: "https://github.com/atharv-docs/who-touched-my-tarball",
+        github: "https://github.com/atharv-docs/who-touched-my-tarball/tree/production",
         demo: null,
         docs: null,
       },
@@ -237,20 +232,17 @@ export const portfolio: PortfolioData = {
       title: "Urvara",
       shortLabel: "Hackoween Project",
       summary:
-        "Urvara — Hackoween hackathon project built with TypeScript.",
+        "A voice-first farm operations platform coordinating field work, reports, and resources across owner and farmer portals.",
       categories: ["Web Development"],
-      techStack: ["TypeScript", "Hackoween"],
+      techStack: ["Next.js", "TypeScript", "Firebase", "Sarvam AI", "n8n"],
       overview:
-        "Built Urvara (laalkabutar-urvara-hackoween) in TypeScript for the Hackoween hackathon.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+        "Built by team Laal Kabutar for Hackoween 2026, Urvara gives farm owners and farmers a shared place to track tasks, reports, weather, and equipment. Its demo uses synthetic farm data.",
       problemStatement: null,
       solution: null,
       architecture: null,
       developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/urvara/.
       screenshots: [],
       links: {
-        // TODO: Add verified live demo and documentation URLs.
         github: "https://github.com/atharv-docs/laalkabutar-urvara-hackoween",
         demo: null,
         docs: null,
@@ -259,93 +251,110 @@ export const portfolio: PortfolioData = {
     {
       slug: "valetos",
       title: "ValetOS",
-      shortLabel: "Digital Valet System",
-      summary: "A QR-based digital valet management application.",
+      shortLabel: "QR Valet Parking Prototype",
+      summary:
+        "A mobile-oriented QR valet prototype for vehicle check-in, parking status, and customer retrieval, with a separate Express API scaffold.",
       categories: ["Web Development"],
-      techStack: ["QR Systems", "Web Application"],
+      techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Express", "Socket.IO"],
       overview:
-        "ValetOS streamlines vehicle check-in and retrieval workflows through a QR-based digital valet management application.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
-      problemStatement: null,
-      solution: null,
+        "ValetOS is a mobile-oriented QR valet prototype that guides customers through vehicle details, demo phone verification, parking status, and pickup screens. The repository also contains an Express and Socket.IO API scaffold, but the deployed customer interface uses demo state and is not connected to those endpoints. Data is not persistent and OTP delivery is simulated.",
+      problemStatement:
+        "Paper tickets and manual memory make it harder for valet teams and customers to track where a vehicle is parked and when it is ready for pickup.",
+      solution:
+        "The prototype sketches a QR-led customer journey for identifying a vehicle, viewing parking details, and requesting its return, with phone verification screens and a retrieval timeline.",
       architecture: null,
       developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/valetos/.
       screenshots: [],
       links: {
-        // TODO: Add verified GitHub repository, live demo, and documentation URLs.
-        github: null,
-        demo: null,
+        github: "https://github.com/zeniqen/ValetOS",
+        demo: "https://valetos-by-bet.vercel.app",
         docs: null,
       },
     },
     {
       slug: "karigar",
       title: "Karigar",
-      shortLabel: "Voice AI Assistant",
+      shortLabel: "Voice-first Artisan Prototype",
       summary:
-        "A voice-based AI assistant using modern language models and speech technologies.",
-      categories: ["AI/ML"],
-      techStack: ["Language Models", "Speech Technologies", "Voice AI"],
+        "A voice-first artisan platform prototype with guided skill onboarding, a generated passport, a marketplace, and lending-circle demos.",
+      categories: ["Web Development"],
+      techStack: ["HTML", "CSS", "JavaScript", "Express", "Web Speech API", "Multer"],
       overview:
-        "Karigar is a voice-first AI assistant built around modern language models and speech processing pipelines to enable natural spoken interactions.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
-      problemStatement: null,
-      solution: null,
+        "Karigar explores how informal skills and community relationships might be represented through a voice-first artisan profile. The live prototype includes browser-speech onboarding, an in-browser Skill Passport, an artisan marketplace, and lending-circle screens. AI replies, IVR, real lending operations, and a persistent financial backend are not implemented.",
+      problemStatement:
+        "Artisans may have valuable skills and trusted community relationships without a simple digital way to present their work or build a portable profile. Karigar prototypes a voice-led path for capturing that information.",
+      solution:
+        "The prototype guides an artisan through a scripted browser voice flow, builds a Skill Passport in the browser, and presents sample artisan profiles and lending-circle screens.",
       architecture: null,
       developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/karigar/.
       screenshots: [],
       links: {
-        // TODO: Add verified GitHub repository, live demo, and documentation URLs.
-        github: null,
-        demo: null,
+        github: "https://github.com/zeniqen/karigar",
+        demo: "https://karigar-jet.vercel.app",
         docs: null,
       },
     },
     {
       slug: "festum-informaticae",
-      title: "Festum Informaticae",
-      shortLabel: "Festival Tech Infrastructure",
+      title: "Festum Aura System",
+      shortLabel: "Festum Informaticae · Event Operations",
       summary:
-        "Event technology infrastructure, website development, and digital systems for a technology festival.",
+        "A Firestore-backed event operations system for team points, voting, buzzer rounds, auctions, results, and projector displays.",
       categories: ["Web Development"],
-      techStack: ["Web Development", "Event Infrastructure", "Digital Systems"],
+      techStack: ["React", "Vite", "Firebase Firestore", "Framer Motion", "Recharts"],
       overview:
-        "Organised Festum Informaticae as CEO and built the web presence, event technology infrastructure, and supporting digital systems for the technology festival.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+        "The Aura System supports Festum Informaticae operations with team portals, an admin panel, live point and transaction tracking, voting, buzzer and auction features, and projector views. It uses Firebase Firestore for shared event state. The repository and deployment show the system; no event impact metrics are documented.",
+      problemStatement:
+        "A multi-team festival needs organizers to manage points, competitions, and live results while participants and the audience see consistent updates.",
+      solution:
+        "The system separates team actions, admin controls, and projector displays, with Firestore-backed event data for point transactions, votes, auctions, buzzer rounds, and competition results.",
+      architecture: null,
+      developmentProcess: null,
+      screenshots: [],
+      links: {
+        github: "https://github.com/atharv-docs/Festum_Aura_System",
+        demo: "https://festum-aura-system.vercel.app/team-login",
+        docs: null,
+      },
+    },
+    {
+      slug: "sangam",
+      title: "Sangam",
+      shortLabel: "Campus collaboration platform",
+      summary:
+        "A campus platform where students find teammates, apply to projects, and coordinate work in a shared workspace.",
+      categories: ["Web Development"],
+      techStack: ["React", "Vite", "Express", "Sequelize", "PostgreSQL"],
+      overview:
+        "Sangam brings student profiles, project pitches and open roles into one campus directory. Students can connect with peers, apply to projects and use a workspace to organize their team once they join.",
       problemStatement: null,
       solution: null,
       architecture: null,
       developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/festum-informaticae/.
       screenshots: [],
       links: {
-        // TODO: Add verified GitHub repository, live demo, and documentation URLs.
-        github: null,
-        demo: null,
+        github: "https://github.com/ARRAEYY/sangam",
+        demo: "https://sangamspace.vercel.app/",
         docs: null,
       },
     },
     {
       slug: "emotion-buddy",
       title: "Emotion Buddy",
-      shortLabel: "Interactive Pi Companion",
+      shortLabel: "Raspberry Pi voice companion",
       summary:
-        "A Raspberry Pi-powered interactive companion featuring expressive animations, voice interaction, and AI integration.",
+        "A Raspberry Pi desk companion that pairs spoken replies with animated expressions.",
       categories: ["AI/ML", "Hardware & Robotics", "IoT"],
-      techStack: ["Raspberry Pi", "Voice Interaction", "AI Integration"],
+      techStack: ["Raspberry Pi", "FastAPI", "Whisper", "Ollama", "Indic Parler-TTS", "Sarvam AI"],
       overview:
-        "Emotion Buddy brings software intelligence into a physical desk companion running on Raspberry Pi—pairing expressive on-device animations with voice interaction and AI integration.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+        "Emotion Buddy uses a Raspberry Pi for the companion interface and a FastAPI backend that calls self-hosted speech and language models. It turns microphone recordings into short spoken replies and sends the Pi an expression to display alongside each reply.",
       problemStatement: null,
       solution: null,
-      architecture: null,
+      architecture:
+        "FastAPI accepts an audio recording or a text message. Audio goes through Whisper before Ollama generates the reply. The backend then synthesizes speech and returns the transcript, reply, language, expression and audio in one response.",
       developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/emotion-buddy/.
       screenshots: [],
       links: {
-        // TODO: Add verified GitHub repository, live demo, and documentation URLs.
         github: null,
         demo: null,
         docs: null,
@@ -356,20 +365,17 @@ export const portfolio: PortfolioData = {
       title: "MedSimplify",
       shortLabel: "Medical Report Analyzer",
       summary:
-        "An AI-powered medical report analyzer that simplifies complex medical information using OCR and language models.",
+        "A Flask web app that turns report text or scans into structured English and Hindi explanations using OCR and Ollama.",
       categories: ["AI/ML", "Web Development"],
-      techStack: ["OCR", "Language Models", "AI/ML"],
+      techStack: ["Flask", "Python", "Tesseract OCR", "Ollama", "HTML / JavaScript"],
       overview:
-        "MedSimplify applies optical character recognition and language models to extract text from medical reports and translate dense clinical terminology into clearer, readable explanations.",
-      // TODO: Add detailed problem statement, solution, architecture, and build notes.
+        "MedSimplify is a local web app for entering a medical report as text or an image, extracting image text with Tesseract OCR, and requesting an English and Hindi explanation from an Ollama model.",
       problemStatement: null,
       solution: null,
       architecture: null,
       developmentProcess: null,
-      // TODO: Add project screenshots under public/images/projects/medsimplify/.
       screenshots: [],
       links: {
-        // TODO: Add verified live demo and documentation URLs.
         github: "https://github.com/atharv-docs/Medical-Report-Summarizer",
         demo: null,
         docs: null,
@@ -494,8 +500,8 @@ export const portfolio: PortfolioData = {
       id: "sangam",
       repo: "sangam",
       language: "JavaScript",
-      description: "JavaScript project contributions in the sangam repository.",
-      url: "https://github.com/atharv-docs/sangam",
+      description: "Shared project workspace and team management for Sangam.",
+      url: "https://github.com/ARRAEYY/sangam/pull/19",
     },
   ],
   achievements: [

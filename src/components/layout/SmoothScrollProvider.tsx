@@ -13,10 +13,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    const reduced = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)"
+    const nativeScroll = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce), (pointer: coarse)"
     ).matches;
-    if (reduced) return;
+    if (nativeScroll) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -43,7 +43,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (window.location.hash) return;
+    // Let the browser restore a phone's scroll position on Back.
+    if (window.location.hash || window.matchMedia?.("(pointer: coarse)").matches) return;
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true, force: true });
     }

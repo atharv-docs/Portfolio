@@ -6,6 +6,7 @@ import { ArchiveSection } from "@/components/sections/ArchiveSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { CrtShaderCanvas } from "@/components/webgl/CrtShaderCanvas";
 import { portfolio } from "@/data/portfolio";
 
 export default function HomePage() {
@@ -16,6 +17,7 @@ export default function HomePage() {
   return (
     <>
       <PhaseZeroGate />
+      <CrtShaderCanvas />
       <HeroSection />
       <AboutSection />
       <ProjectsSection />

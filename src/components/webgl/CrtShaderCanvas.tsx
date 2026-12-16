@@ -14,19 +14,20 @@ export function CrtShaderCanvas() {
     const reducedMotion = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const touch = window.matchMedia?.("(pointer: coarse)").matches;
 
     let renderer: THREE.WebGLRenderer | null = null;
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: false,
         alpha: false,
-        powerPreference: "high-performance",
+        powerPreference: touch ? "low-power" : "high-performance",
       });
     } catch {
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, touch ? 1 : 1.5);
     renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.domElement.style.width = "100%";
@@ -75,39 +76,48 @@ export function CrtShaderCanvas() {
       }
     };
 
-    const onScroll = () => {
-      const h = Math.max(window.innerHeight, 1);
-      uniforms.uHeroWeight.value = Math.max(0, 1 - window.scrollY / (h * 0.9));
-    };
-
-    const onResize = () => {
-      if (!renderer) return;
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
-    };
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    onScroll();
-
     let rafId = 0;
-    const clock = new THREE.Clock();
-
-    const renderLoop = () => {
-      uniforms.uTime.value = clock.getElapsedTime();
+    let lastFrame = 0;
+    const start = performance.now();
+    const renderLoop = (now: number) => {
+      rafId = 0;
+      if (!reducedMotion) rafId = window.requestAnimationFrame(renderLoop);
+      if (touch && !reducedMotion && lastFrame > 0 && now - lastFrame < 32) return;
+      lastFrame = now;
+      uniforms.uTime.value = (now - start) / 1000;
       uniforms.uMouse.value.x += (targetMouseX - uniforms.uMouse.value.x) * 0.08;
       uniforms.uMouse.value.y += (targetMouseY - uniforms.uMouse.value.y) * 0.08;
       glitch *= 0.92;
       uniforms.uGlitch.value = glitch;
 
       renderer?.render(scene, camera);
-      if (!reducedMotion) {
+    };
+
+    const onScroll = () => {
+      const h = Math.max(window.innerHeight, 1);
+      uniforms.uHeroWeight.value = Math.max(0, 1 - window.scrollY / (h * 0.9));
+      // The opaque sections below the hero completely cover this canvas.
+      if (window.scrollY >= h) {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!rafId && !reducedMotion) {
         rafId = window.requestAnimationFrame(renderLoop);
       }
     };
 
-    renderLoop();
+    const onResize = () => {
+      if (!renderer) return;
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
+      onScroll();
+      if (reducedMotion) renderLoop(performance.now());
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    onScroll();
+    if (reducedMotion) renderLoop(start);
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);

@@ -54,7 +54,7 @@ export function AchievementsSection() {
                     <span>Featured Recognition</span>
                   </div>
                   {item.year && (
-                    <span className="font-mono text-xs tabular-nums text-[#686872]">
+                    <span className="font-mono text-xs tabular-nums text-[#A1A1AA]">
                       {item.year}
                     </span>
                   )}
@@ -82,7 +82,7 @@ export function AchievementsSection() {
                     <span>View Certificate</span>
                   </button>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#686872]">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#A1A1AA]">
                     <ImageIcon className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>Certificate image slot ready</span>
                   </span>
@@ -103,7 +103,7 @@ export function AchievementsSection() {
                 <div className="flex items-center justify-between gap-2">
                   <Award className="h-4 w-4 text-[#8E8E98]" strokeWidth={1.5} />
                   {item.year && (
-                    <span className="font-mono text-xs tabular-nums text-[#686872]">
+                    <span className="font-mono text-xs tabular-nums text-[#A1A1AA]">
                       {item.year}
                     </span>
                   )}

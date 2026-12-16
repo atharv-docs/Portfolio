@@ -14,7 +14,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#8E8E98]">
           <span className="font-medium text-[#ECECEF]">{portfolio.identity.name}</span>
-          <span className="text-[#686872]">·</span>
+          <span className="text-[#A1A1AA]">·</span>
           <span>{portfolio.education[0]?.institution}</span>
         </div>
 

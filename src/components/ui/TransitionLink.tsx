@@ -70,7 +70,7 @@ export function TransitionLink({
   };
 
   const handlePointerEnter = (e: PointerEvent<HTMLAnchorElement>) => {
-    prefetchTarget();
+    if (e.pointerType !== "touch") prefetchTarget();
     onPointerEnter?.(e);
   };
 

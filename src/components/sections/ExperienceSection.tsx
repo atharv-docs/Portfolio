@@ -35,7 +35,7 @@ export function ExperienceSection() {
                     </p>
                   </div>
                   {item.period && (
-                    <span className="font-mono text-xs tabular-nums text-[#686872]">
+                    <span className="font-mono text-xs tabular-nums text-[#A1A1AA]">
                       {item.period}
                     </span>
                   )}

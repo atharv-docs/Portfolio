@@ -261,7 +261,7 @@ export function AsciiInk({
       o.drawImage(
         picture,
         (picture.naturalWidth - sw) / 2,
-        (picture.naturalHeight - sh) / 2,
+        0, // Match the portrait's object-top crop.
         sw,
         sh,
         0,
@@ -355,7 +355,7 @@ export function AsciiInk({
 
     host.addEventListener("pointermove", move, { passive: true });
     host.addEventListener("pointerleave", leave);
-    host.addEventListener("pointerdown", tap, { passive: true });
+    host.addEventListener("pointerup", tap, { passive: true });
 
     const pass = { from: -1, x: -0.05, y: 0.5 };
     const io =
@@ -468,7 +468,7 @@ export function AsciiInk({
       io?.disconnect();
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);
-      host.removeEventListener("pointerdown", tap);
+      host.removeEventListener("pointerup", tap);
       if (picture) picture.onload = null;
     };
   }, [image, characters, c0, c1, c2, ground, cell, reach, trail, sweep, font]);

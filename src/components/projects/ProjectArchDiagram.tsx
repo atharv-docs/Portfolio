@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import type { CaseStudyNode } from "@/data/case-studies";
 
 interface ProjectArchDiagramProps {
@@ -22,7 +23,7 @@ function ArchNode({ node }: { node: CaseStudyNode }) {
         {node.title}
       </p>
       <p
-        className="mt-1 text-[10px] leading-tight text-[#71717A]"
+        className="mt-1 text-[10px] leading-tight text-[#8E8E98]"
         style={{ fontFamily: "var(--font-jetbrains)" }}
       >
         {node.sub}
@@ -31,9 +32,33 @@ function ArchNode({ node }: { node: CaseStudyNode }) {
   );
 }
 
-export function ProjectArchDiagram({ nodes: n, comment }: ProjectArchDiagramProps) {
+export function ProjectArchDiagram({ nodes, comment }: ProjectArchDiagramProps) {
   return (
-    <div className="mt-5 select-none">
+    <div className="@container mt-5">
+      <ol className="font-jetbrains sm:@min-[23rem]:hidden">
+        {nodes.map((node, index) => (
+          <li key={node.title}>
+            {index > 0 && (
+              <ArrowDown aria-hidden="true" className="ml-2 size-4 text-[#8E8E98]" />
+            )}
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border border-[#333333] bg-[#111111] px-3 py-2">
+              <span className="text-sm text-[#F4F4F5]">{node.title}</span>
+              <span className="text-xs text-[#A1A1AA]">{node.sub}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <WideDiagram nodes={nodes} />
+      <p className="mt-4 font-jetbrains text-xs leading-relaxed text-[#A1A1AA]">
+        {comment}
+      </p>
+    </div>
+  );
+}
+
+function WideDiagram({ nodes: n }: Pick<ProjectArchDiagramProps, "nodes">) {
+  return (
+    <div className="hidden sm:@min-[23rem]:block">
       {/* Row 1: Node 0 -> Node 1 -> Node 2 */}
       <div className="grid grid-cols-[1fr_18px_1fr_18px_1fr] items-center">
         <ArchNode node={n[0]} />
@@ -61,21 +86,9 @@ export function ProjectArchDiagram({ nodes: n, comment }: ProjectArchDiagramProp
 
       {/* Row 2: orthogonal elbow + Node 3 on right */}
       <div className="grid grid-cols-[1fr_18px_1fr_18px_1fr] items-stretch">
-        <div className="col-span-3 flex items-end pb-1">
-          <svg
-            viewBox="0 0 220 36"
-            className="h-9 w-full text-[#52525b]"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <polyline
-              points="220,18 65,18 65,33"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
+        <div aria-hidden="true" className="col-span-4 grid grid-cols-subgrid items-end">
+          <div className="ml-[50%] h-1/2 border-t border-l border-[#52525b]" />
+          <div className="col-span-3 h-1/2 border-t border-[#52525b]" />
         </div>
         <div className="col-start-5">
           <ArchNode node={n[3]} />
@@ -102,12 +115,6 @@ export function ProjectArchDiagram({ nodes: n, comment }: ProjectArchDiagramProp
         <ArchNode node={n[5]} />
       </div>
 
-      <p
-        className="mt-4 text-[11px] text-[#71717A]"
-        style={{ fontFamily: "var(--font-jetbrains)" }}
-      >
-        {comment}
-      </p>
     </div>
   );
 }

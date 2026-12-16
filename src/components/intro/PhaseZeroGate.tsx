@@ -60,7 +60,7 @@ function TVBootOverlay({ closeIntro }: { closeIntro: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="Television signal boot sequence"
-      className={`fixed inset-0 z-[100] flex h-dvh w-full flex-col justify-between bg-[#050507] p-6 font-mono text-[#F5F5F7] transition-opacity duration-200 sm:p-10 ${
+      className={`fixed inset-0 z-[100] flex h-dvh w-full flex-col justify-between gap-4 overflow-y-auto overscroll-contain bg-[#050507] px-[max(1rem,env(safe-area-inset-left),env(safe-area-inset-right))] pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] font-mono text-[#F5F5F7] transition-opacity duration-200 lg:p-10 ${
         fading ? "opacity-0" : "opacity-100"
       }`}
     >
@@ -71,7 +71,7 @@ function TVBootOverlay({ closeIntro }: { closeIntro: () => void }) {
         <button
           type="button"
           onClick={closeIntro}
-          className="pressable border border-white/20 px-2.5 py-1 text-[11px] text-[#F5F5F7] hover:border-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="pressable min-h-11 shrink-0 border border-white/20 px-3 text-xs text-[#F5F5F7] hover:border-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
           [ SKIP ]
         </button>
@@ -88,8 +88,9 @@ function TVBootOverlay({ closeIntro }: { closeIntro: () => void }) {
         </div>
       </div>
 
-      <div className="relative z-10 text-[11px] tracking-[0.18em] text-[#686872]">
-        PRESS ESC OR ENTER TO BYPASS
+      <div className="relative z-10 text-[11px] tracking-[0.18em] text-[#A1A1AA]">
+        <span className="pointer-coarse:hidden">PRESS ESC OR ENTER TO BYPASS</span>
+        <span className="hidden pointer-coarse:inline">TAP SKIP TO BYPASS</span>
       </div>
     </div>
   );

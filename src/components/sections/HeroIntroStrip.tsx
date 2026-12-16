@@ -50,7 +50,7 @@ export function HeroIntroStrip({ hasResumeFile }: { hasResumeFile: boolean }) {
           )}
 
           <div className="flex flex-wrap items-center gap-2.5 pt-1 lg:justify-end">
-            {hasResumeFile ? (
+            {hasResumeFile && (
               <a
                 href={portfolio.identity.resumePath}
                 download
@@ -59,16 +59,6 @@ export function HeroIntroStrip({ hasResumeFile }: { hasResumeFile: boolean }) {
                 <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Download Resume</span>
               </a>
-            ) : (
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                className="inline-flex cursor-not-allowed items-center gap-2 rounded-md border border-white/[0.08] bg-[#141417] px-3.5 py-2 text-xs text-[#686872]"
-              >
-                <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Resume (Coming Soon)</span>
-              </button>
             )}
 
             <a
@@ -79,7 +69,7 @@ export function HeroIntroStrip({ hasResumeFile }: { hasResumeFile: boolean }) {
             >
               <GitHubIcon className="h-3.5 w-3.5 text-[#8E8E98]" />
               <span>GitHub</span>
-              <ArrowUpRight className="h-3 w-3 text-[#686872]" strokeWidth={1.5} />
+              <ArrowUpRight className="h-3 w-3 text-[#A1A1AA]" strokeWidth={1.5} />
             </a>
 
             <a
@@ -90,7 +80,7 @@ export function HeroIntroStrip({ hasResumeFile }: { hasResumeFile: boolean }) {
             >
               <LinkedInIcon className="h-3.5 w-3.5 text-[#8E8E98]" />
               <span>LinkedIn</span>
-              <ArrowUpRight className="h-3 w-3 text-[#686872]" strokeWidth={1.5} />
+              <ArrowUpRight className="h-3 w-3 text-[#A1A1AA]" strokeWidth={1.5} />
             </a>
 
             <button
@@ -107,7 +97,7 @@ export function HeroIntroStrip({ hasResumeFile }: { hasResumeFile: boolean }) {
                 <>
                   <Mail className="h-3.5 w-3.5 text-[#8E8E98]" strokeWidth={1.5} />
                   <span>{portfolio.identity.email}</span>
-                  <Copy className="h-3 w-3 text-[#686872]" strokeWidth={1.5} />
+                  <Copy className="h-3 w-3 text-[#A1A1AA]" strokeWidth={1.5} />
                 </>
               )}
             </button>

@@ -72,6 +72,12 @@ const PALETTES: Record<string, Palette> = {
     dim: "#145D73",
     glow: "rgba(34, 230, 255, 0.65)",
   },
+  sangam: {
+    bg: "#090916",
+    fg: "#A5B4FC",
+    dim: "#474A85",
+    glow: "rgba(129, 140, 248, 0.55)",
+  },
 };
 
 function drawGrid(ctx: CanvasRenderingContext2D, color: string, step = 16) {
@@ -112,7 +118,7 @@ function drawTerminalScreen(
   ctx.font = "bold 9px monospace";
 
   if (slug === "beatiq") {
-    ctx.fillText("BSAT_IQ v1.2 // ECG MONITOR", 12, 20);
+    ctx.fillText("BEATIQ // GLOVE CONCEPT", 12, 20);
     ctx.strokeStyle = pal.dim;
     ctx.strokeRect(12, 28, W - 24, 72);
 
@@ -135,11 +141,10 @@ function drawTerminalScreen(
     }
     ctx.stroke();
 
-    // Telemetry readouts
+    // The proposal lists ECG as an optional module.
     ctx.font = "bold 10px monospace";
-    ctx.fillText("BPM: 74", 14, 120);
-    ctx.fillText("HRV: 68ms", 82, 120);
-    ctx.fillText("SYS_OK", 168, 120);
+    ctx.fillText("SIMULATED ECG", 14, 120);
+    ctx.fillText("OPTIONAL AD8232", 132, 120);
 
     // Block schematic
     ctx.lineWidth = 1;
@@ -150,7 +155,7 @@ function drawTerminalScreen(
     ctx.font = "8px monospace";
     ctx.fillText("SENSOR", 24, 149);
     ctx.fillText("ESP32", 104, 149);
-    ctx.fillText("BLE_AI", 180, 149);
+    ctx.fillText("PHONE", 185, 149);
     ctx.beginPath();
     ctx.moveTo(66, 146);
     ctx.lineTo(92, 146);
@@ -183,7 +188,7 @@ function drawTerminalScreen(
     const blink = Math.floor(t * 2) % 2 === 0 ? "_" : " ";
     ctx.fillText(`SUMMARY_READY // 99.1%${blink}`, 18, 152);
   } else if (slug === "emotion-buddy") {
-    ctx.fillText("AUDIO_IN: 16kHz // EMOTION: ENGAGED", 12, 20);
+    ctx.fillText("EMOTION BUDDY // FACE PREVIEW", 12, 20);
 
     // Dot-matrix face
     const cx = W / 2;
@@ -283,6 +288,16 @@ function drawTerminalScreen(
     ctx.fillText("TICKET #9402 // CHECK-IN SUCCESS", 18, 132);
     const blink = Math.floor(t * 2) % 2 === 0 ? "_" : " ";
     ctx.fillText(`QR_TOKEN_VERIFIED // 12ms${blink}`, 18, 148);
+  } else if (slug === "sangam") {
+    ctx.fillText("SANGAM // CAMPUS WORKSPACE", 12, 20);
+    ctx.strokeStyle = pal.dim;
+    ["EXPLORE", "APPLY", "JOIN", "BUILD"].forEach((label, step) => {
+      const x = 16 + step * 51;
+      const y = 44 + step * 25;
+      ctx.strokeRect(x, y, 54, 24);
+      ctx.fillText(label, x + 6, y + 15);
+    });
+    ctx.fillText("TEAM / TASKS / MILESTONES", 16, 162);
   } else {
     ctx.fillText(`${slug.toUpperCase()} // NODE_READY`, 12, 22);
     ctx.strokeStyle = pal.dim;
@@ -408,13 +423,19 @@ export function CrtMonitorPreview({
       raf = requestAnimationFrame(tick);
     };
 
-    renderFrame(0);
-
-    if (reduced) return;
+    if (typeof IntersectionObserver === "undefined") {
+      renderFrame(0);
+      return;
+    }
 
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
+        if (visible && reduced) {
+          renderFrame(0);
+          io.disconnect();
+          return;
+        }
         if (visible && !raf) {
           lastDraw = 0;
           raf = requestAnimationFrame(tick);
@@ -423,7 +444,7 @@ export function CrtMonitorPreview({
           raf = 0;
         }
       },
-      { threshold: 0.1 }
+      { rootMargin: "96px 0px" }
     );
     io.observe(canvas);
 
