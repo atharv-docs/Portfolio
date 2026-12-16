@@ -22,7 +22,7 @@ export function ArchiveSection() {
       id="experience"
       aria-labelledby="archive-heading"
       className="relative z-10 scroll-mt-14 border-b border-[#1F1F1F] bg-[#080808] text-[#F4F4F5]"
-      style={{ fontFamily: "var(--font-inter)" }}
+      style={{ fontFamily: "var(--font-body-face)" }}
     >
       <div className="mx-auto max-w-[1440px] border-x border-[#1F1F1F]">
         {/* Top Split Header */}
@@ -31,7 +31,7 @@ export function ArchiveSection() {
             <h2
               id="archive-heading"
               className="text-[clamp(2.8rem,5.8vw,5.25rem)] font-bold uppercase leading-[0.88] tracking-[-0.02em] text-[#F4F4F5]"
-              style={{ fontFamily: "var(--font-oswald)" }}
+              style={{ fontFamily: "var(--font-display-face)" }}
             >
               EXPERIENCE &amp;
               <br />
@@ -41,7 +41,7 @@ export function ArchiveSection() {
 
           <div
             className="flex flex-col justify-center px-6 py-8 sm:px-10 lg:col-span-4 lg:items-end lg:text-right"
-            style={{ fontFamily: "var(--font-oswald)" }}
+            style={{ fontFamily: "var(--font-display-face)" }}
           >
             <p className="text-[clamp(2rem,3.6vw,3.4rem)] font-bold uppercase leading-[0.92] tracking-[-0.02em] text-[#A1A1AA]">
               {totalRecords} / RECORDS
@@ -56,7 +56,7 @@ export function ArchiveSection() {
         <div className="border-b border-[#1F1F1F] px-6 py-4 sm:px-10">
           <h3
             className="text-xs uppercase tracking-[0.06em] text-[#71717A]"
-            style={{ fontFamily: "var(--font-jetbrains)" }}
+            style={{ fontFamily: "var(--font-mono-face)" }}
           >
             01 {"//"} LEADERSHIP &amp; ENGINEERING EXPERIENCE
           </h3>
@@ -74,7 +74,7 @@ export function ArchiveSection() {
               />
               <span
                 className="block text-3xl font-bold leading-none tabular-nums text-[#F4F4F5]"
-                style={{ fontFamily: "var(--font-oswald)" }}
+                style={{ fontFamily: "var(--font-display-face)" }}
               >
                 {String(idx + 1).padStart(2, "0")}
               </span>
@@ -83,7 +83,7 @@ export function ArchiveSection() {
               </h4>
               <p
                 className="mt-1 text-[10px] uppercase tracking-[0.04em] text-[#71717A]"
-                style={{ fontFamily: "var(--font-jetbrains)" }}
+                style={{ fontFamily: "var(--font-mono-face)" }}
               >
                 {exp.role}
               </p>
@@ -98,7 +98,7 @@ export function ArchiveSection() {
         <div className="border-b border-[#1F1F1F] px-6 py-4 sm:px-10">
           <h3
             className="text-xs uppercase tracking-[0.06em] text-[#71717A]"
-            style={{ fontFamily: "var(--font-jetbrains)" }}
+            style={{ fontFamily: "var(--font-mono-face)" }}
           >
             02 {"//"} COMPETITIVE HONORS, GRANTS &amp; OLYMPIADS
           </h3>
@@ -114,7 +114,7 @@ export function ArchiveSection() {
               >
                 <span
                   className="text-[11px] tabular-nums text-[#52525B]"
-                  style={{ fontFamily: "var(--font-jetbrains)" }}
+                  style={{ fontFamily: "var(--font-mono-face)" }}
                 >
                   {String(idx + 1).padStart(2, "0")}
                 </span>
@@ -132,7 +132,7 @@ export function ArchiveSection() {
                     className={`text-[11px] tabular-nums sm:text-right ${
                       badge.featured ? "text-[#4ADE80]" : "text-[#71717A]"
                     }`}
-                    style={{ fontFamily: "var(--font-jetbrains)" }}
+                    style={{ fontFamily: "var(--font-mono-face)" }}
                   >
                     {badge.text}
                   </span>
@@ -146,7 +146,7 @@ export function ArchiveSection() {
         <div className="border-y border-[#1F1F1F] px-6 py-4 sm:px-10">
           <h3
             className="text-xs uppercase tracking-[0.06em] text-[#71717A]"
-            style={{ fontFamily: "var(--font-jetbrains)" }}
+            style={{ fontFamily: "var(--font-mono-face)" }}
           >
             03 {"//"} OPEN SOURCE CONTRIBUTIONS
           </h3>
@@ -163,7 +163,7 @@ export function ArchiveSection() {
             >
               <span
                 className="text-[11px] tabular-nums text-[#52525B]"
-                style={{ fontFamily: "var(--font-jetbrains)" }}
+                style={{ fontFamily: "var(--font-mono-face)" }}
               >
                 {`C-${String(idx + 1).padStart(2, "0")}`}
               </span>
@@ -178,7 +178,7 @@ export function ArchiveSection() {
 
               <span
                 className="inline-flex items-center justify-end gap-1 text-[11px] text-[#71717A] group-hover:text-[#F4F4F5]"
-                style={{ fontFamily: "var(--font-jetbrains)" }}
+                style={{ fontFamily: "var(--font-mono-face)" }}
               >
                 <span>{item.language}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
